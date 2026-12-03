@@ -37,8 +37,8 @@ backend-atlas/
 - **Relatório datado em `research/`:** um arquivo por pesquisa (`AAAA-MM-<recorte>.md`), para que a pesquisa do pleno não apague a do júnior.
 - **Tutores:** `tutors/<assunto>.md` na raiz, mais um atalho `/tutor` por agente ao lado dos atalhos do `/forja` e um `.mcp.json` com os canais MCP ([ADR-0004](0004-tool-tutors.md)). A BR-08 já inclui os tutores.
 - **README com duas tabelas por nível:**
-  - Mapa: `Tema | O que praticar | Fontes | Front-end`.
-  - Progresso: `Tema | Status | Desde | Nota`. O status vive só aqui (NFR-05), e "Desde" é a data em que o tema virou "estudando" ([S-15](../questions.md)).
+  - Mapa: `Tema | O que praticar | Stack | Fontes | Front-end`. "Stack" é Laravel, Express ou as duas (BR-30).
+  - Progresso: `Tema | Status | Laravel | Express | Desde | Nota`. O status vive só aqui (NFR-05). As colunas Laravel e Express marcam qual exercício já passou: num tema comum, o status só vira "feito" com as duas marcadas (BR-30); num tema de uma ferramenta só, a outra coluna fica "—". "Desde" é a data em que o tema virou "estudando" ([S-15](../questions.md)).
   - Projetos reais: `Nível | Projeto | Repositório | Deploy | Status`.
 
 ## Alternativas consideradas

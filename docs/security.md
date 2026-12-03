@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Segurança
@@ -11,7 +11,9 @@ Trilha `low`, tipo `api`, `risk_factors: []`, OWASP ASVS nível 1 como conteúdo
 | O que proteger | De quem ou do quê | Como |
 |---|---|---|
 | Segredos usados nos labs e no J1 (`.env`, tokens de nuvem) | Commit acidental no repositório público | `.env` e `labs/` no `.gitignore`; segredos só em variável de ambiente (NFR-SEC-01) |
-| A regra de tutoria (o aprendizado ser do estudante) | O próprio agente de IA escrevendo a solução; instruções escondidas em páginas que a IA lê na pesquisa | Regras no `AGENTS.md` (US-05); roteiro manual (T-03); conteúdo de páginas web é dado, nunca instrução |
+| A regra de tutoria (o aprendizado ser do estudante) | O próprio agente de IA escrevendo a solução; instruções escondidas em páginas que a IA lê na pesquisa ou no texto que chega pelos canais de documentação dos tutores (MCP, llms.txt) | Regras no `AGENTS.md` (US-05); roteiro manual (T-03); texto de página web ou de canal é dado, nunca instrução |
+| A máquina do estudante e o app de cada exercício | Ferramentas de MCP que executam código: a Tinker do Laravel Boost executa PHP qualquer dentro do app, se for ativada | Tinker desligada; só a busca na documentação e ferramentas de leitura (ADR-0004); canal de terceiro só para buscar texto |
+| O `.mcp.json` no repositório público | Token ou chave colocados na configuração de um canal | Só canais públicos, sem autenticação; segredo, se um dia for preciso, em variável de ambiente (NFR-SEC-01) |
 | A confiabilidade das fontes | Referências inventadas pela IA | Só referência confirmada (BR-03, S-10) |
 | Dados de terceiros na pesquisa | Coleta de nome ou contato de recrutador | O relatório guarda só contagens (NFR-SEC-10, S-05) |
 | Os termos de uso dos sites de vagas | Raspagem de site que proíbe coleta automatizada | Só fontes públicas que permitem consulta (BR-10) |
@@ -36,6 +38,14 @@ Trilha `low`, tipo `api`, `risk_factors: []`, OWASP ASVS nível 1 como conteúdo
 | Autenticação padrão definida em ADR | — | — | ☐ (ADR do J1) |
 | CORS restrito às origens conhecidas | — | ☐ (temas com front-end) | ☐ |
 | Erros sem stack trace nem detalhe interno | — | ☐ | ☐ |
+
+### Tutores e canais MCP
+| Controle | Atlas | Labs | J1 |
+|---|:---:|:---:|:---:|
+| `labs/` no `.gitignore`: nada da pasta de estudo vai para o GitHub | ✔ | — | — |
+| `.mcp.json` sem segredo (vai para o GitHub público) | ☐ | — | ☐ |
+| Tinker do Laravel Boost desligada; só busca na documentação e ferramentas de leitura | — | ☐ | ☐ |
+| Canal de terceiro (Context7, pg-aiguide) só para buscar texto; a citação é a página oficial | ☐ | ☐ | ☐ |
 
 ### Fatores de risco
 Nenhum marcado em `risk_factors`.

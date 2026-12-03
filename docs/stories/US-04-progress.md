@@ -21,3 +21,4 @@ covers: [FR-08, FR-10, BR-04, BR-06, BR-07, BR-18, BR-19, BR-30, NFR-05]
 - **US-04.AC-6** Dado um lab que estoura o limite, quando o estudante para, então a nota registra o que faltou, o tema volta para "a fazer" e precisa virar "feito" antes do projeto real do nível (BR-07).
 - **US-04.AC-7** Dado um projeto real, quando aparece no checklist, então tem o link do repositório, o link do deploy (quando houver) e o status (FR-10).
 - **US-04.AC-8** Dado o status de um tema, quando consultado, então existe só no checklist do README (NFR-05).
+- **US-04.AC-9** Dado um tema comum, quando um dos exercícios passa, então o checklist marca a coluna da stack (Laravel ou Express) e o tema continua "estudando" até as duas estarem marcadas (BR-30, [ADR-0002](../adr/0002-repository-layout.md)).

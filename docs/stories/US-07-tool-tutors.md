@@ -24,8 +24,10 @@ covers: [FR-12, FR-13, FR-14, BR-01, BR-02, BR-03, BR-08, BR-12, BR-26, BR-27, B
 - **US-07.AC-9** Dado o pedido de uma prova, quando o tutor a aplica, então cria as questões em `labs/<ferramenta>/exams/`; o estudante responde e o tutor corrige citando a fonte de cada correção (BR-29).
 - **US-07.AC-10** (negativo) Dado o pedido de um projeto que não é real (problema plausível e publicável, com dados fictícios) ou de um nível com temas por fazer, quando avaliado, então o tutor não cria nada em `projects/` (BR-12, BR-13, BR-28).
 - **US-07.AC-11** (negativo) Dado um app Laravel com o Boost instalado, quando o Boost gera as guidelines do agente, então a regra de tutoria (BR-01) também está em `.ai/guidelines` e prevalece: o agente não escreve o código do estudante.
-- **US-07.AC-12** Dado cada agente que o estudante usa (Claude Code, Codex, Gemini CLI, Copilot, Cursor, Antigravity), quando ele procura o comando, então há um atalho `/tutor` que aponta para os mesmos arquivos em `tutors/`, como os atalhos do `/forja`.
+- **US-07.AC-12** Dado um agente com comando de projeto (Claude Code, Gemini CLI, Copilot, Cursor, Antigravity), quando o estudante procura o comando, então há um atalho `/tutor` que aponta para os mesmos arquivos em `tutors/`, como os atalhos do `/forja`.
 - **US-07.AC-13** Dada uma pergunta de teste por assunto, quando feita depois de ativar o tutor, então a resposta cita a URL oficial e a versão; se não citar, o tutor é ajustado.
+- **US-07.AC-14** Dado um agente sem comando de projeto (como o Codex), quando o estudante pede "ative o tutor de php", então o agente faz o mesmo que `/tutor php`, seguindo a seção "Tutor" do `AGENTS.md`.
+- **US-07.AC-15** (negativo) Dado um app Laravel com o Boost, quando os canais são configurados, então a Tinker fica desligada, e o agente não executa código no app do estudante; o `.mcp.json` não tem segredo ([ADR-0004](../adr/0004-tool-tutors.md)).
 
 ## Notas
 - Na stack atual, nenhuma ferramenta tem tutor próprio. O Angular tinha (`ai_tutor`), mas saiu da stack. O que existe são canais oficiais de documentação (Laravel Boost, llms.txt do Node, do Express, do React e do Docker, MCP do MDN e da AWS), e os nossos tutores usam esses canais.

@@ -47,6 +47,8 @@ erDiagram
     }
     PROGRESS_ENTRY {
         string status "a fazer, estudando, feito"
+        bool laravel_done "exercício em Laravel passou; vazio se o tema não usa Laravel"
+        bool express_done "exercício em Express passou; vazio se o tema não usa Express"
         date since "quando virou estudando (S-15)"
         string note "uma linha: o que aprendi ou divergência da IA"
     }
@@ -84,5 +86,6 @@ Nenhum campo é sensível no sentido da LGPD (art. 5º, II).
 ## Regras de integridade
 - No máximo um `PROGRESS_ENTRY` com status "estudando" por vez (BR-19).
 - `since` só é preenchido enquanto o status é "estudando".
+- Num tema comum, o status só vira "feito" com `laravel_done` e `express_done` marcados (BR-30).
 - Um `REAL_PROJECT` só aparece com status diferente de "a fazer" quando todos os `THEME` do nível estão "feito" (BR-12).
 - Todo `THEME` do júnior tem ao menos uma `SOURCE` (FR-06).

@@ -13,3 +13,6 @@ desktop.ini
 node_modules/
 dist/
 build/
+
+# Pastas de estudo: ficam só na máquina (BR-05, BR-28)
+labs/

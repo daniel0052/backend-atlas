@@ -46,8 +46,8 @@ Eu aprendo praticando em **labs**: exercícios pequenos, um por tema (ex.: fazer
 - Labs ficam só no meu computador, numa pasta fora do repositório (ou ignorada pelo git). Nada de lab no GitHub, nada de CI de lab
 - Um tema é marcado como feito quando o lab dele funciona com testes passando na minha máquina e eu escrevi a nota. Conferência minha, sem checagem automática
 - Cada lab tem um limite de 1 a 3 semanas de estudo. Estourou: paro, anoto o que faltou e sigo para o próximo tema
-- O repositório é mínimo: README com mapa, progresso e regras; relatório da pesquisa; regras de tutoria no AGENTS.md; os tutores (`tutors/` e o atalho `/tutor` de cada agente). Nada além disso
-- A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, progresso e o relatório da pesquisa
+- O repositório é mínimo: README com mapa, progresso e regras; relatório da pesquisa; regras de tutoria no AGENTS.md; os tutores (`tutors/`, o atalho `/tutor` de cada agente e o `.mcp.json`). Nada além disso
+- A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, progresso, o relatório da pesquisa e os tutores
 - A pesquisa de mercado é feita pela IA em fontes públicas (sites de vagas que permitem consulta, relatórios e pesquisas salariais publicadas), sem raspar sites que proíbem coleta automatizada, como o LinkedIn. Prazo de 1 semana; os primeiros temas (HTTP, SQL, testes, Docker) quase não dependem da linguagem
 - A primeira versão foca nas ferramentas que mais têm vaga na região. A ordem dos temas sai da pesquisa de mercado, não do gosto da IA
 - Cada ferramenta ou conteúdo tem um tutor, ativado por comando (ex.: `/tutor php`, `/tutor laravel`). Se a ferramenta tem tutor próprio, usamos; senão, criamos um para forçar a IA a ser precisa e ensinar o conteúdo corretamente

@@ -133,8 +133,8 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 | BR-05 | Labs ficam só no computador do estudante, numa pasta fora do repositório (ou ignorada pelo git). Nada de lab no GitHub, nada de CI de lab. Escolha (Q-14): pasta `labs/` na raiz do Atlas, listada no `.gitignore`, para que o agente aberto ali leia o `AGENTS.md` da raiz. A organização interna está na BR-28. |
 | BR-06 | Um tema é marcado como feito quando o lab dele funciona com testes passando na máquina do estudante e a nota está escrita. Conferência do estudante, sem checagem automática. |
 | BR-07 | Cada lab tem um limite de 1 a 3 semanas de estudo. Estourou: para, anota o que faltou e segue para o próximo tema. O tema volta para "a fazer", com o que faltou na nota, e precisa virar "feito" antes do projeto real do nível (Q-05). |
-| BR-08 | O repositório é mínimo: README com mapa, progresso e regras; relatório da pesquisa; regras de tutoria no `AGENTS.md`; os tutores (`tutors/` e o atalho `/tutor` de cada agente). Nada além disso. |
-| BR-09 | A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, progresso e o relatório da pesquisa. |
+| BR-08 | O repositório é mínimo: README com mapa, progresso e regras; relatório da pesquisa; regras de tutoria no `AGENTS.md`; os tutores (`tutors/`, o atalho `/tutor` de cada agente e o `.mcp.json`). Nada além disso. |
+| BR-09 | A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, progresso, o relatório da pesquisa e os tutores. |
 | BR-10 | A pesquisa de mercado é feita pela IA em fontes públicas (sites de vagas que permitem consulta, relatórios e pesquisas salariais publicadas), sem raspar sites que proíbem coleta automatizada, como o LinkedIn. Prazo de 1 semana. Os primeiros temas (HTTP, SQL, testes, Docker) quase não dependem da linguagem. |
 | BR-11 | A ordem dos temas sai da pesquisa de mercado; as ferramentas da primeira versão são as que mais têm vaga (BR-25). Nenhuma das duas coisas sai do gosto da IA. |
 | BR-12 | Projeto real só começa depois que os temas do nível estão feitos; reaproveita o que foi aprendido, não serve para aprender do zero. Escopo de MVP definido na spec dele. |
@@ -191,10 +191,10 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 | [US-07](stories/US-07-tool-tutors.md) | Tutor por ferramenta ou conteúdo (`/tutor`) | IA | US-05 | — |
 
 ## 12. Como a Forja se aplica a este projeto
-- **Repositório mínimo (BR-08):** o Atlas tem só README, relatório da pesquisa e `AGENTS.md`, além dos arquivos do modelo da Forja ([S-16](questions.md)). Na etapa `visual`, o README que a Forja pede (nome, selos, sobre, escopo, stack, como rodar, status) é montado em volta do mapa, do progresso e das regras, sem seções extras.
+- **Repositório mínimo (BR-08):** o Atlas tem só README, relatório da pesquisa, `AGENTS.md` e os tutores (`tutors/`, atalhos `/tutor` e `.mcp.json`), além dos arquivos do modelo da Forja ([S-16](questions.md)). Na etapa `visual`, o README que a Forja pede (nome, selos, sobre, escopo, stack, como rodar, status) é montado em volta do mapa, do progresso e das regras, sem seções extras.
 - **Tipo `api`:** o Atlas não expõe API nem tem código. As regras de "Web e API" da Forja (OpenAPI com lint, convenções, ambientes, CI, health check) valem em cada projeto real, no repositório dele ([S-08](questions.md), [S-11](questions.md)). Também não há modelo de dados no Atlas.
 - **Stack:** a primeira versão usa as ferramentas que mais têm vaga (BR-25, [ADR-0001](adr/0001-stack-selection.md)); a US-02 confere com a pesquisa formal. Os tutores de cada ferramenta estão no [ADR-0004](adr/0004-tool-tutors.md).
-- **`implement` e a BR-01:** as histórias do Atlas são README, relatório e `AGENTS.md`, que a IA pode escrever (BR-09). Labs nunca são histórias: ficam fora do repositório. Cada projeto real roda a Forja no próprio repositório, e o `project.md` dele traz a BR-01 e a BR-22, para que o passo "escreva os testes primeiro" vire tutoria ([S-07](questions.md)).
+- **`implement` e a BR-01:** as histórias do Atlas são README, relatório, `AGENTS.md`, `.gitignore` e tutores, que a IA pode escrever (BR-09). Labs nunca são histórias: ficam fora do repositório. Cada projeto real roda a Forja no próprio repositório, e o `project.md` dele traz a BR-01 e a BR-22, para que o passo "escreva os testes primeiro" vire tutoria ([S-07](questions.md)).
 
 ## 13. Glossário
 | Termo | Significado |

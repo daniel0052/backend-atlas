@@ -13,7 +13,7 @@ stories: [US-05, US-07]
 O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo responde de memória, e a memória fica velha: as APIs mudam a cada versão. O estudante quer usar a LLM como tutora, ativada por um comando por ferramenta ou conteúdo, por exemplo o tutor de PHP com Laravel ou só de PHP (Q-18). Se a ferramenta tem tutor próprio, ele é usado; se não, criamos um para a LLM ser precisa e ensinar o conteúdo corretamente (Q-19, BR-26). O canal só busca o texto, e a citação é sempre a página oficial com a versão (BR-27).
 
 ## Decisão
-1. **Um comando com argumento:** `/tutor <assunto> [assunto...]`. O assunto pode ser uma ferramenta (`php`, `laravel`, `express`, `react`, `mysql`) ou um conteúdo (`http`, `sql`, `git`, `system-design`). Exemplos: `/tutor php`, `/tutor laravel`, `/tutor http`.
+1. **Um comando com argumento:** `/tutor <assunto> [assunto...]`. O assunto pode ser uma ferramenta (`php`, `laravel`, `express`, `react`, `mysql`) ou um conteúdo (`http`, `sql`, `git`; `system-design` a partir do pleno). Exemplos: `/tutor php`, `/tutor laravel`, `/tutor http`.
 2. **Um arquivo neutro por assunto:** `tutors/<assunto>.md`, que funciona em qualquer agente. Ele traz:
    - os temas do mapa que cobre;
    - as dependências (ex.: `laravel` carrega `php`);
@@ -21,7 +21,7 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
    - como ler a versão em uso na pasta de estudo;
    - a pasta de estudo da ferramenta (`labs/<ferramenta>/`).
    O protocolo de tutoria (escada de dicas, fontes, divergências) fica no `AGENTS.md`, num lugar só, e os tutores apontam para ele.
-3. **Um atalho por agente**, como os do `/forja`: um arquivo pequeno em cada pasta de agente (`.claude/`, `.gemini/`, `.github/`, `.cursor/`, `.agents/`) que só manda ler o `AGENTS.md` e os arquivos `tutors/` pedidos no argumento.
+3. **Um atalho por agente**, como os do `/forja`: um arquivo pequeno em cada pasta de agente (`.claude/`, `.gemini/`, `.github/`, `.cursor/`, `.agents/`) que só manda ler o `AGENTS.md` e os arquivos `tutors/` pedidos no argumento. Agentes sem comando de projeto (como o Codex, que também chama a Forja por texto: "rode a Forja") usam uma seção "Tutor" no `AGENTS.md`: o pedido "ative o tutor de php" faz o mesmo que `/tutor php`.
 4. **O que o tutor faz ao ser ativado:**
    1. lê a versão da ferramenta na pasta em que o estudante está;
    2. confere o canal da documentação;
@@ -35,6 +35,7 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
    4. canal de terceiro com conteúdo oficial (Context7, pg-aiguide), só para buscar o texto.
 6. **A tutoria manda:** a regra de tutoria (BR-01) vale por cima de qualquer guideline de ferramenta. No Laravel Boost, ela entra em `.ai/guidelines` de cada app Laravel.
 7. **Tutor próprio da ferramenta:** quando existir, o `/tutor` daquele assunto o chama por baixo das regras de tutoria. Hoje nenhuma ferramenta da stack tem um: o Angular tinha (`ai_tutor`), mas saiu da stack.
+8. **Ferramentas que executam código ficam desligadas:** no Laravel Boost, a Tinker (que executa PHP qualquer dentro do app) não é ativada; ficam a busca na documentação e as ferramentas de leitura. Quem roda o código do exercício é o estudante (BR-01), e nada executa sem ele ver. O `.mcp.json` só tem canais públicos, sem segredo, porque vai para o GitHub ([`security.md`](../security.md)).
 
 ### Canais por ferramenta (levantamento de 2026-12-02)
 | Ferramenta | Canal | De quem | Tutor |

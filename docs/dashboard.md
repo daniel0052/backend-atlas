@@ -12,7 +12,7 @@ updated: 2026-12-02
 | Estudo | Comando `/tutor <assunto>`; pastas `labs/<ferramenta>/` com `exercises/`, `projects/` e `exams/`, fora do git; temas comuns nas duas stacks, primeiro em Laravel |
 | Requisitos | 14 FR · 8 NFR · 11 NFR-SEC · 30 BR |
 | Histórias | 7 (US-01 a US-07), nenhuma bloqueada |
-| Tarefas | 15 (T-01 a T-15), nenhuma feita |
+| Tarefas | 15 (T-01 a T-15), 1 feita (T-02: `labs/` no `.gitignore`) |
 | ADRs | 4: ADR-0001 e ADR-0004 aceitos; ADR-0002 e ADR-0003 `proposed` |
 | Dúvidas abertas | 1 (Q-12, não bloqueia) · 9 suposições menores |
 | Fase | 0 · estrutura mínima |

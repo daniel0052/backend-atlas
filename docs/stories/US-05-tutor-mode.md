@@ -22,7 +22,7 @@ covers: [FR-06, FR-09, FR-11, FR-13, BR-01, BR-02, BR-03, BR-04, BR-05, BR-09, B
 - **US-05.AC-7** (negativo) Dado que o agente não encontra uma referência, quando responde, então não inventa título, autor, capítulo nem link (BR-03).
 - **US-05.AC-8** Dada uma divergência entre o que o agente disse e a fonte, quando percebida, então vale a fonte e o agente sugere a nota do tema para o progresso (BR-04).
 - **US-05.AC-9** Dado um pedido para revisar código, quando o agente revisa, então aponta os erros com a fonte e não reescreve o arquivo do estudante.
-- **US-05.AC-10** Dado um pedido sobre o que não é lab nem projeto real (README, mapa, progresso, relatório), quando o agente responde, então pode escrever livremente (BR-09).
+- **US-05.AC-10** Dado um pedido sobre o que não é lab nem projeto real (README, mapa, progresso, relatório, tutores), quando o agente responde, então pode escrever livremente (BR-09).
 - **US-05.AC-11** (negativo) Dado um pedido para colocar um lab no repositório ou criar CI de lab, quando o agente responde, então não faz e lembra a BR-05.
 - **US-05.AC-12** (negativo) Dado um pedido de aula, apostila ou explicação para guardar no repositório, quando o agente responde, então explica na conversa, mas não cria material didático no repositório (BR-21).
 - **US-05.AC-13** (negativo) Dado um arquivo criado em `labs/`, quando o estudante roda `git status`, então o arquivo não aparece, porque `labs/` está no `.gitignore`, e nada dele vai para o GitHub (BR-05).
