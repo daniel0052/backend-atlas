@@ -1,0 +1,67 @@
+---
+status: draft
+id: ADR-0004
+title: Tutor por ferramenta ou conteúdo, ativado por comando
+decision: accepted
+date: 2026-12-02
+stories: [US-05, US-07]
+---
+
+# ADR-0004 · Tutor por ferramenta ou conteúdo, ativado por comando
+
+## Contexto
+O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo responde de memória, e a memória fica velha: as APIs mudam a cada versão. O estudante quer usar a LLM como tutora, ativada por um comando por ferramenta ou conteúdo, por exemplo o tutor de PHP com Laravel ou só de PHP (Q-18). Se a ferramenta tem tutor próprio, ele é usado; se não, criamos um para a LLM ser precisa e ensinar o conteúdo corretamente (Q-19, BR-26). O canal só busca o texto, e a citação é sempre a página oficial com a versão (BR-27).
+
+## Decisão
+1. **Um comando com argumento:** `/tutor <assunto> [assunto...]`. O assunto pode ser uma ferramenta (`php`, `laravel`, `express`, `react`, `mysql`) ou um conteúdo (`http`, `sql`, `git`, `system-design`). Exemplos: `/tutor php`, `/tutor laravel`, `/tutor http`.
+2. **Um arquivo neutro por assunto:** `tutors/<assunto>.md`, que funciona em qualquer agente. Ele traz:
+   - os temas do mapa que cobre;
+   - as dependências (ex.: `laravel` carrega `php`);
+   - as fontes oficiais e o canal de documentação, com o dono do canal (oficial ou terceiro);
+   - como ler a versão em uso na pasta de estudo;
+   - a pasta de estudo da ferramenta (`labs/<ferramenta>/`).
+   O protocolo de tutoria (escada de dicas, fontes, divergências) fica no `AGENTS.md`, num lugar só, e os tutores apontam para ele.
+3. **Um atalho por agente**, como os do `/forja`: um arquivo pequeno em cada pasta de agente (`.claude/`, `.gemini/`, `.github/`, `.cursor/`, `.agents/`) que só manda ler o `AGENTS.md` e os arquivos `tutors/` pedidos no argumento.
+4. **O que o tutor faz ao ser ativado:**
+   1. lê a versão da ferramenta na pasta em que o estudante está;
+   2. confere o canal da documentação;
+   3. mostra os temas do mapa e o progresso daquele assunto;
+   4. oferece explicar um tema, propor um exercício (em `exercises/`), aplicar uma prova (em `exams/`) ou revisar código.
+   Projeto real só entra em `projects/` quando os temas do nível estão feitos (BR-12).
+5. **Ordem de preferência do canal:**
+   1. tutor ou MCP oficial da ferramenta;
+   2. `llms.txt` oficial;
+   3. a página oficial da documentação, acessada direto;
+   4. canal de terceiro com conteúdo oficial (Context7, pg-aiguide), só para buscar o texto.
+6. **A tutoria manda:** a regra de tutoria (BR-01) vale por cima de qualquer guideline de ferramenta. No Laravel Boost, ela entra em `.ai/guidelines` de cada app Laravel.
+7. **Tutor próprio da ferramenta:** quando existir, o `/tutor` daquele assunto o chama por baixo das regras de tutoria. Hoje nenhuma ferramenta da stack tem um: o Angular tinha (`ai_tutor`), mas saiu da stack.
+
+### Canais por ferramenta (levantamento de 2026-12-02)
+| Ferramenta | Canal | De quem | Tutor |
+|---|---|---|---|
+| PHP | `php.net/manual` direto; Context7 de reserva | Oficial (sem `llms.txt` nem MCP) | Nosso |
+| Laravel | Laravel Boost: MCP com Search Docs pela versão instalada e guidelines, instalado em cada app Laravel | Oficial | Nosso, usando o Boost, com a guideline de tutoria |
+| Node.js | `nodejs.org/llms.txt`, também por versão | Oficial | Nosso, com o `llms.txt` |
+| Express | `expressjs.com/llms.txt` (v4 e v5) | Oficial | Nosso, com o `llms.txt` |
+| MySQL | `dev.mysql.com/doc` direto; nada oficial para IA | Oficial (só a página) | Nosso |
+| PostgreSQL | `postgresql.org/docs`; pg-aiguide (MCP de busca no manual) | Página oficial; MCP de terceiro | Nosso |
+| React | `react.dev/llms.txt` | Oficial | Nosso, com o `llms.txt` |
+| TypeScript | Handbook em `typescriptlang.org`; nenhum `llms.txt` oficial encontrado | Oficial (só a página) | Nosso |
+| Tailwind CSS | `tailwindcss.com/docs`; `llms.txt` não confirmado | Oficial (só a página) | Nosso |
+| Docker | `docs.docker.com/llms.txt` e páginas em `.md` | Oficial | Nosso, com o `llms.txt` |
+| HTTP, HTML, CSS, JS | MCP do MDN (experimental); RFCs no `rfc-editor.org` | Oficial | Nosso, com o MCP do MDN e as RFCs |
+| Git e GitHub | `git-scm.com/docs` e `docs.github.com`; canal para IA não verificado | Oficial (só a página) | Nosso |
+| AWS (pleno) | AWS Documentation MCP Server (awslabs) ou AWS Knowledge MCP (remoto) | Oficial | Nosso, com o MCP da AWS |
+
+## Alternativas consideradas
+- **Um comando por ferramenta** (`/tutor-php`, `/tutor-laravel`). Rejeitada: multiplica os atalhos por 6 agentes e não combina assuntos. Um comando com argumento faz as duas coisas.
+- **Uma skill do Claude Code por ferramenta.** Rejeitada como base: só o Claude Code leria. O arquivo neutro com atalhos finos segue o modelo do `/forja`.
+- **Confiar na memória do modelo.** Rejeitada: é exatamente o problema que o projeto quer resolver.
+- **Context7 para tudo.** Rejeitada como canal principal: é de terceiro, depende de um serviço só e não vale como citação. Fica de reserva.
+- **Um MCP próprio que busca nas documentações oficiais.** Adiada: seria o mais preciso, mas é um projeto de código, e pela BR-01 quem escreve é o estudante. Pode virar um projeto depois.
+
+## Consequências
+- Cada agente tem o próprio formato de comando e de configuração de MCP (o Claude Code lê `.mcp.json` na raiz; o Cursor, `.cursor/mcp.json`). A US-07 confere o formato de cada um ao criar os atalhos.
+- O Laravel Boost é dependência de desenvolvimento de cada app Laravel: fica dentro de `labs/laravel/`, não no Atlas.
+- O MCP do MDN é experimental e pode sair do ar, e os canais mudam rápido. Cada tutor ganha uma pergunta de teste (US-07.AC-13), repetida ao trocar de versão.
+- Exercícios e provas criados pelo tutor ficam em `labs/`, fora do git: o histórico do estudo fica só na máquina, e o progresso público fica no README.
