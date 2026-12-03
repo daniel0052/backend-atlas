@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend Atlas · prévia da linha em serpentina</title>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('atlas:v1:theme'); } catch (e) {}
+    var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || system);
+  })();
+</script>
+<style>
+  [data-theme="light"] {
+    --bg: #FAFAF7; --surface: #FFFFFF; --border: #E4E2DA; --text: #1F1F1D; --muted: #5C5B57;
+    --junior: #168C6A; --junior-bg: #E3F4EE; --junior-text: #0A5A43;
+    --mid: #6A61D6; --mid-bg: #EEEDFC; --mid-text: #3A3290;
+    --senior: #CC5428; --senior-bg: #FBEDE7; --senior-text: #7A2C10;
+    --here: #C27A12; --here-bg: #FBEFD9; --here-text: #7A4A06;
+    --success-text: #1C6B3A; --success-bg: #E3F3E8; --warning-text: #7A4E00; --warning-bg: #FFF2D6;
+    --danger-text: #A11F2A; --danger-bg: #FDE7E9;
+  }
+  [data-theme="dark"] {
+    --bg: #141413; --surface: #1D1D1B; --border: #33322F; --text: #F2F1EC; --muted: #A9A7A0;
+    --junior: #4FC79E; --junior-bg: #0E3A2D; --junior-text: #BFEBDA;
+    --mid: #A49DF0; --mid-bg: #2C2865; --mid-text: #E1DEFC;
+    --senior: #EE906B; --senior-bg: #4A2112; --senior-text: #F9D9CB;
+    --here: #F2B950; --here-bg: #4A3108; --here-text: #F9E2B5;
+    --success-text: #7FD8A0; --success-bg: #0F2E1F; --warning-text: #F5C26B; --warning-bg: #33260A;
+    --danger-text: #FF9AA2; --danger-bg: #3A1418;
+  }
+  :root {
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r-control: 8px; --r-card: 14px;
+    --fast: 150ms; --base: 250ms; --segment: 350ms; --pulse: 1800ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--text); background: var(--bg); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1, h2, h3 { font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  h3 { font-size: 18px; }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--mono); }
+  .caption { font-size: 12px; }
+  section { margin-bottom: 48px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+
+  header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .btn { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: var(--r-control); padding: 8px 16px; border: 1px solid transparent; transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--here); outline-offset: 2px; }
+  .btn-primary { background: var(--text); color: var(--bg); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { border-color: var(--muted); }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { color: var(--text); }
+
+  .summary { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .summary .where { font-size: 30px; font-weight: 500; line-height: 1.2; }
+  .stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+  .chev { color: var(--muted); font-size: 12px; }
+
+  .road svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .road text { font-family: var(--font); font-size: 12px; fill: var(--muted); }
+  .road .t-done, .road .t-current { fill: var(--text); }
+  .road .t-current { font-weight: 500; font-size: 13px; }
+  .road .t-here { fill: var(--here-text); font-size: 12px; font-weight: 500; }
+  .road .t-level { font-size: 11px; letter-spacing: 0.1em; font-weight: 500; }
+  .road .t-code { font-size: 12px; font-weight: 500; }
+  .track { fill: none; stroke-width: 3; opacity: 0.35; }
+  .route { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--segment) linear forwards; }
+  .pulse { fill: none; stroke: var(--here); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse var(--pulse) ease-out infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2); opacity: 0; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatch { border: 1px solid var(--border); border-radius: var(--r-control); overflow: hidden; background: var(--surface); }
+  .swatch .chip { height: 44px; border-bottom: 1px solid var(--border); }
+  .swatch .meta { padding: 8px 10px; font-size: 12px; }
+
+  .type-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .type-row:last-child { border-bottom: 0; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .field label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .field input, .field select { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-control); padding: 8px 12px; transition: border-color var(--fast) var(--ease); }
+  .field input:focus, .field select:focus { border-color: var(--here); }
+  .field .help { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px 20px; transition: transform var(--base) var(--ease), border-color var(--base) var(--ease); }
+  .card:hover { transform: translateY(-2px); border-color: var(--junior); }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+  .tag-done { background: var(--junior-bg); color: var(--junior-text); }
+  .tag-here { background: var(--here-bg); color: var(--here-text); }
+  .tag-todo { border: 1px solid var(--border); color: var(--muted); }
+  .card a, td a { color: var(--text); text-decoration-color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 500; font-size: 12px; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: 0; }
+
+  .alert { border-radius: var(--r-control); padding: 12px 16px; font-size: 14px; margin-bottom: 10px; }
+  .alert:last-child { margin-bottom: 0; }
+  .alert strong { font-weight: 500; }
+  .alert-success { background: var(--success-bg); color: var(--success-text); }
+  .alert-warning { background: var(--warning-bg); color: var(--warning-text); }
+  .alert-danger { background: var(--danger-bg); color: var(--danger-text); }
+
+  footer { font-size: 12px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .route { stroke-dashoffset: 0; }
+    .pulse { opacity: 0; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>Backend Atlas</h1>
+    <div class="muted">Prévia da linha em serpentina · os dados são de exemplo</div>
+  </div>
+  <button class="btn btn-secondary" id="theme-toggle" type="button" aria-pressed="false">Modo escuro</button>
+</header>
+
+<section aria-labelledby="road-title">
+  <h2 id="road-title" class="sr-only">Onde estou no roadmap</h2>
+  <div class="summary">
+    <div>
+      <div class="muted caption">Você está em</div>
+      <div class="where" id="where"></div>
+      <div class="muted caption" id="count"></div>
+    </div>
+    <nav class="stepper" id="stepper" aria-label="Níveis"></nav>
+  </div>
+  <div class="road" id="road"></div>
+  <ol class="sr-only" id="road-list"></ol>
+  <div class="legend" aria-hidden="true">
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="7" style="fill:var(--junior)"/></svg>feita</span>
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="6.5" style="fill:var(--here-bg);stroke:var(--here)" stroke-width="2"/></svg>você está aqui</span>
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="5.5" style="fill:var(--bg);stroke:var(--muted)" stroke-width="2"/></svg>a fazer</span>
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="6.5" style="fill:var(--bg);stroke:var(--muted)" stroke-width="2.5"/></svg>projeto real</span>
+    <span>a cor da linha marca o nível</span>
+  </div>
+  <p class="muted caption" style="margin:4px 0 0">As etapas do pleno e do sênior são exemplos: o mapa define cada uma ao chegar no nível.</p>
+</section>
+
+<section aria-labelledby="palette-title">
+  <h2 id="palette-title">Paleta</h2>
+  <p class="muted caption">Os valores mudam com o modo. Contraste conferido nos dois modos (design/tokens.json).</p>
+  <div class="swatches" id="swatches"></div>
+</section>
+
+<section aria-labelledby="type-title">
+  <h2 id="type-title">Tipografia</h2>
+  <div class="panel">
+    <div class="type-row"><span class="caption muted mono">h1 · 30</span><span style="font-size:30px;font-weight:500">Backend Atlas</span></div>
+    <div class="type-row"><span class="caption muted mono">h2 · 22</span><span style="font-size:22px;font-weight:500">Onde estou</span></div>
+    <div class="type-row"><span class="caption muted mono">h3 · 18</span><span style="font-size:18px;font-weight:500">Testes</span></div>
+    <div class="type-row"><span class="caption muted mono">corpo · 16</span><span>Praticar testes unitários e de integração com banco real em container.</span></div>
+    <div class="type-row"><span class="caption muted mono">apoio · 14</span><span class="muted" style="font-size:14px">Fonte: documentação oficial, com a versão.</span></div>
+    <div class="type-row"><span class="caption muted mono">nível · 11</span><span style="font-size:11px;letter-spacing:0.1em;font-weight:500;color:var(--mid-text)">PLENO</span></div>
+    <div class="type-row"><span class="caption muted mono">mono · 12</span><span class="mono caption">labs/laravel/exercises/03-tests</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="comp-title">
+  <h2 id="comp-title">Componentes</h2>
+
+  <div class="panel" style="margin-bottom:16px">
+    <h3 style="margin-bottom:12px">Botões</h3>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" type="button">Exportar progresso</button>
+      <button class="btn btn-secondary" type="button">Importar</button>
+      <button class="btn btn-ghost" type="button">Abrir caderno</button>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="panel">
+      <h3 style="margin-bottom:12px">Campo</h3>
+      <div class="field">
+        <label for="note">Nota da etapa</label>
+        <input id="note" type="text" placeholder="O que aprendi ou onde a IA divergiu da fonte">
+        <div class="help">Uma linha. Vai no export público.</div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="status">Status</label>
+        <select id="status"><option>a fazer</option><option selected>estudando</option><option>feita</option></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <h3>3 · Testes</h3>
+        <span class="tag tag-here">você está aqui</span>
+      </div>
+      <p class="muted" style="font-size:14px;margin:8px 0 12px">Praticar: testes unitários e de integração com banco real em container.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <span class="tag tag-done">Laravel ✓</span>
+        <span class="tag tag-todo">Express</span>
+      </div>
+      <div class="caption muted">Fonte: <a href="#" onclick="return false">documentação oficial</a> · desde 2026-11-28</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <h3 style="margin-bottom:12px">Tabela · estante</h3>
+    <table>
+      <thead><tr><th>Livro ou documentação</th><th>Capítulos</th><th>Etapas</th><th>Leitura</th></tr></thead>
+      <tbody>
+        <tr><td>RFC 9110 · IETF</td><td>seções 9 e 15</td><td>HTTP</td><td><span class="tag tag-done">lido</span></td></tr>
+        <tr><td>Título do livro · Autor</td><td>cap. 2 a 4</td><td>SQL</td><td><span class="tag tag-here">lendo</span></td></tr>
+        <tr><td>Título do livro · Autor</td><td>cap. 1</td><td>Testes</td><td><span class="tag tag-todo">a ler</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-bottom:12px">Alertas</h3>
+    <div class="alert alert-success" role="status"><strong>Progresso exportado.</strong> Salve o arquivo em data/progress.json e faça commit.</div>
+    <div class="alert alert-warning" role="status"><strong>Último export há 9 dias.</strong> O navegador pode apagar o que está salvo aqui.</div>
+    <div class="alert alert-danger" role="alert"><strong>Esse arquivo não pôde ser importado.</strong> O formato não é o da versão 1. Nada foi alterado.</div>
+  </div>
+</section>
+
+<footer>Prévia gerada pela Forja (etapa visual) · tokens em design/tokens.json · ADR-0005</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* Tema */
+  var btn = document.getElementById('theme-toggle');
+  function label() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? 'Modo claro' : 'Modo escuro';
+    btn.setAttribute('aria-pressed', String(dark));
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('atlas:v1:theme', next); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* Dados de exemplo (na página real, vêm de data/roadmap.json e do localStorage) */
+  var levels = [
+    { id: 'junior', name: 'Júnior' },
+    { id: 'mid', name: 'Pleno' },
+    { id: 'senior', name: 'Sênior' }
+  ];
+  var stages = [
+    { name: 'HTTP', level: 'junior', status: 'done' },
+    { name: 'SQL', level: 'junior', status: 'done' },
+    { name: 'Testes', level: 'junior', status: 'current', detail: 'Laravel ✓ · Express em andamento' },
+    { name: 'Docker', level: 'junior' },
+    { name: 'Autenticação', level: 'junior' },
+    { name: 'Segurança', level: 'junior' },
+    { code: 'J1', name: 'projeto real', level: 'junior', project: true },
+    { name: 'Padrões', level: 'mid' },
+    { name: 'Clean Arch.', level: 'mid' },
+    { name: 'Mensageria', level: 'mid' },
+    { name: 'Cache', level: 'mid' },
+    { name: 'CI/CD', level: 'mid' },
+    { name: 'AWS', level: 'mid' },
+    { code: 'P1', name: 'projeto real', level: 'mid', project: true },
+    { name: 'DDD', level: 'senior' },
+    { name: 'System design', level: 'senior' },
+    { name: 'Kubernetes', level: 'senior' },
+    { name: 'Observabilidade', level: 'senior' },
+    { code: 'S1', name: 'projeto real', level: 'senior', project: true }
+  ];
+
+  /* Numeração (só etapas, sem os projetos) e resumo */
+  var n = 0;
+  stages.forEach(function (s) { if (!s.project) { n += 1; s.number = n; } });
+  var current = stages.filter(function (s) { return s.status === 'current'; })[0];
+  var levelOf = function (id) { return levels.filter(function (l) { return l.id === id; })[0]; };
+  var inLevel = stages.filter(function (s) { return s.level === current.level; });
+  var doneInLevel = inLevel.filter(function (s) { return s.status === 'done'; }).length;
+  document.getElementById('where').textContent = current.name;
+  document.getElementById('count').textContent = 'Etapa ' + current.number + ' · ' + doneInLevel + ' de ' + inLevel.length + ' feitas no ' + levelOf(current.level).name.toLowerCase();
+
+  /* Stepper de nível */
+  var stepper = document.getElementById('stepper');
+  var currentLevelIndex = levels.indexOf(levelOf(current.level));
+  levels.forEach(function (l, i) {
+    if (i > 0) { var c = document.createElement('span'); c.className = 'chev'; c.textContent = '›'; c.setAttribute('aria-hidden', 'true'); stepper.appendChild(c); }
+    var p = document.createElement('span');
+    p.className = 'pill';
+    p.textContent = (i < currentLevelIndex ? '✓ ' : '') + l.name;
+    if (i === currentLevelIndex) {
+      p.style.background = 'var(--' + l.id + '-bg)';
+      p.style.color = 'var(--' + l.id + '-text)';
+      p.style.borderColor = 'var(--' + l.id + ')';
+      p.setAttribute('aria-current', 'step');
+    }
+    stepper.appendChild(p);
+  });
+
+  /* Geometria da serpentina */
+  var W = 760, xL = 80, xR = 680, rowGap = 120, R = rowGap / 2, top = 74, perRow = 5;
+  var rows = Math.ceil(stages.length / perRow);
+  var H = top + (rows - 1) * rowGap + 70;
+  var step = (xR - xL) / (perRow - 1);
+  stages.forEach(function (s, i) {
+    var row = Math.floor(i / perRow), col = i % perRow, ltr = row % 2 === 0;
+    s.row = row; s.ltr = ltr;
+    s.x = ltr ? xL + col * step : xR - col * step;
+    s.y = top + row * rowGap;
+  });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': 'road-desc' });
+  svg.appendChild(el('desc', { id: 'road-desc' }, 'Linha em serpentina com ' + stages.length + ' pontos. Você está na etapa ' + current.number + ', ' + current.name + ', no ' + levelOf(current.level).name.toLowerCase() + '.'));
+  var gTrack = el('g', {}), gRoute = el('g', {}), gNodes = el('g', {}), gText = el('g', {});
+  svg.appendChild(gTrack); svg.appendChild(gRoute); svg.appendChild(gNodes); svg.appendChild(gText);
+
+  /* Trechos entre pontos: a cor é a do nível do ponto de chegada */
+  var segIndex = 0;
+  for (var i = 1; i < stages.length; i++) {
+    var a = stages[i - 1], b = stages[i];
+    var d = a.row === b.row
+      ? 'M' + a.x + ' ' + a.y + ' H' + b.x
+      : 'M' + a.x + ' ' + a.y + ' A' + R + ' ' + R + ' 0 0 ' + (a.ltr ? 1 : 0) + ' ' + b.x + ' ' + b.y;
+    var color = 'var(--' + b.level + ')';
+    gTrack.appendChild(el('path', { d: d, class: 'track', style: 'stroke:' + color }));
+    if (b.status === 'done' || b.status === 'current') {
+      gRoute.appendChild(el('path', { d: d, class: 'route', pathLength: '1', style: 'stroke:' + color + ';animation-delay:' + (segIndex * 350 + 150) + 'ms' }));
+      segIndex += 1;
+    }
+  }
+
+  /* Pontos e rótulos */
+  var seenLevel = {};
+  stages.forEach(function (s) {
+    var lv = s.level, x = s.x, y = s.y;
+    var levelLabelY = y - 26;
+    if (s.status === 'current') {
+      gNodes.appendChild(el('circle', { cx: x, cy: y, r: 11, class: 'pulse', style: 'animation-delay:' + (segIndex * 350 + 300) + 'ms' }));
+      gNodes.appendChild(el('circle', { cx: x, cy: y, r: 11, style: 'fill:var(--here-bg);stroke:var(--here)', 'stroke-width': 2.5 }));
+      gText.appendChild(el('text', { x: x, y: y + 4, 'text-anchor': 'middle', class: 't-here' }, String(s.number)));
+      gText.appendChild(el('text', { x: x, y: y - 22, 'text-anchor': 'middle', class: 't-here' }, 'você está aqui'));
+      levelLabelY = y - 40;
+    } else if (s.project) {
+      gNodes.appendChild(el('circle', { cx: x, cy: y, r: 13, style: 'fill:var(--bg);stroke:var(--' + lv + ')', 'stroke-width': 2.5 }));
+      gText.appendChild(el('text', { x: x, y: y + 4, 'text-anchor': 'middle', class: 't-code', style: 'fill:var(--' + lv + '-text)' }, s.code));
+    } else if (s.status === 'done') {
+      gNodes.appendChild(el('circle', { cx: x, cy: y, r: 9, style: 'fill:var(--' + lv + ')' }));
+      gNodes.appendChild(el('path', { d: 'M' + (x - 4) + ' ' + y + ' L' + (x - 1) + ' ' + (y + 3) + ' L' + (x + 4) + ' ' + (y - 3), fill: 'none', style: 'stroke:var(--' + lv + '-bg)', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    } else {
+      gNodes.appendChild(el('circle', { cx: x, cy: y, r: 8, style: 'fill:var(--bg);stroke:var(--' + lv + ')', 'stroke-width': 2 }));
+    }
+    var cls = s.status === 'current' ? 't-current' : (s.status === 'done' ? 't-done' : '');
+    gText.appendChild(el('text', { x: x, y: y + (s.project ? 34 : 31), 'text-anchor': 'middle', class: cls }, s.name));
+    if (s.detail) gText.appendChild(el('text', { x: x, y: y + 48, 'text-anchor': 'middle' }, s.detail));
+    if (!seenLevel[lv]) {
+      seenLevel[lv] = true;
+      gText.appendChild(el('text', { x: x, y: levelLabelY, 'text-anchor': 'middle', class: 't-level', style: 'fill:var(--' + lv + '-text)' }, levelOf(lv).name.toUpperCase()));
+    }
+  });
+  document.getElementById('road').appendChild(svg);
+
+  /* Lista para leitor de tela */
+  var list = document.getElementById('road-list');
+  stages.forEach(function (s) {
+    var li = document.createElement('li');
+    var st = s.status === 'done' ? 'feita' : s.status === 'current' ? 'você está aqui' : 'a fazer';
+    li.textContent = (s.project ? s.code + ', projeto real' : s.number + '. ' + s.name) + ' (' + levelOf(s.level).name + '): ' + st + (s.detail ? ', ' + s.detail : '');
+    list.appendChild(li);
+  });
+
+  /* Paleta */
+  var names = [
+    ['bg', 'fundo'], ['surface', 'superfície'], ['text', 'texto'], ['muted', 'apoio'],
+    ['junior', 'júnior'], ['mid', 'pleno'], ['senior', 'sênior'], ['here', 'você está aqui'],
+    ['success-text', 'sucesso'], ['warning-text', 'aviso'], ['danger-text', 'erro']
+  ];
+  var box = document.getElementById('swatches');
+  function paint() {
+    var cs = getComputedStyle(root);
+    box.innerHTML = '';
+    names.forEach(function (nm) {
+      var value = cs.getPropertyValue('--' + nm[0]).trim();
+      var sw = document.createElement('div'); sw.className = 'swatch';
+      var chip = document.createElement('div'); chip.className = 'chip'; chip.style.background = value;
+      var meta = document.createElement('div'); meta.className = 'meta';
+      var t1 = document.createElement('div'); t1.textContent = nm[1];
+      var t2 = document.createElement('div'); t2.className = 'muted mono'; t2.textContent = value;
+      meta.appendChild(t1); meta.appendChild(t2);
+      sw.appendChild(chip); sw.appendChild(meta); box.appendChild(sw);
+    });
+  }
+  paint();
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+</body>
+</html>

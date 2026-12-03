@@ -32,9 +32,10 @@ Eu aprendo praticando em **labs**: exercícios pequenos, um por tema (ex.: fazer
 - Pesquisa de mercado feita pela IA: levantamento de vagas de back-end e full stack da região Sul em fontes públicas, com contagem por linguagem, framework de back-end e de front-end, banco, nuvem e nível. Resultado num relatório curto no repositório, com as fontes e a data. Serve para confirmar as ferramentas da primeira versão e ordenar os temas
 - Tutor por ferramenta ou conteúdo: um comando ativa a LLM como tutora daquele assunto (ex.: `/tutor php`, `/tutor laravel`), com a documentação oficial da versão em uso. Se a ferramenta tem tutor próprio, usamos; se não, criamos um que force a LLM a ser precisa e a ensinar o conteúdo corretamente
 - Pasta de estudo por ferramenta: `labs/<ferramenta>/`, que não vai para o git, com subpastas por tipo (exercícios, projetos e provas). Projeto ali é sempre projeto real
-- Mapa do roadmap no README: níveis júnior, pleno e sênior; cada tema com o que praticar no lab e as fontes que o validam
+- Página principal: um app web local (React + Vite + TypeScript + Tailwind) com a estrada do roadmap (onde estou), o mapa, o progresso, o caderno de anotações e a estante de livros. Salva no localStorage e exporta quando preciso. Design inovador e tecnológico, com animações e modo claro e escuro
+- Mapa do roadmap na página principal: níveis júnior, pleno e sênior; cada tema com o que praticar no lab e as fontes que o validam
 - Fontes por tema: só documentação oficial (incluindo RFCs) e livros (título, autor e capítulo). Vídeos, cursos e artigos ficam por minha conta, fora do repositório
-- Progresso: checklist no README com o status de cada tema (a fazer, estudando, feito) e uma linha de nota por tema (o que aprendi ou onde a IA divergiu da fonte)
+- Progresso: na página, o status de cada tema (a fazer, estudando, feito) e uma linha de nota por tema (o que aprendi ou onde a IA divergiu da fonte). O README mostra um resumo do progresso exportado
 - Projetos reais de portfólio: ao fim de cada nível, um projeto completo que junta os temas daquele nível, resolve um problema plausível (de preferência do tipo de empresa forte no Sul: indústria, ERP, agro, logística, varejo) e fica publicado no GitHub com deploy, README com demo, documentação da API e testes no CI. Cada projeto real é um repositório próprio, criado pelo modelo da Forja, e o Backend Atlas aponta para ele
 - Front-end de apoio: alguns temas incluem uma interface simples que consome a API, para entender o outro lado (requisições, CORS, autenticação no navegador, estados de carregamento e erro). O foco continua no back-end
 
@@ -46,7 +47,9 @@ Eu aprendo praticando em **labs**: exercícios pequenos, um por tema (ex.: fazer
 - Labs ficam só no meu computador, numa pasta fora do repositório (ou ignorada pelo git). Nada de lab no GitHub, nada de CI de lab
 - Um tema é marcado como feito quando o lab dele funciona com testes passando na minha máquina e eu escrevi a nota. Conferência minha, sem checagem automática
 - Cada lab tem um limite de 1 a 3 semanas de estudo. Estourou: paro, anoto o que faltou e sigo para o próximo tema
-- O repositório é mínimo: README com mapa, progresso e regras; relatório da pesquisa; regras de tutoria no AGENTS.md; os tutores (`tutors/`, o atalho `/tutor` de cada agente e o `.mcp.json`). Nada além disso
+- O repositório é mínimo: README com regras e resumo do progresso; a página principal (`app/`) e os dados dela (`data/`); relatório da pesquisa; regras de tutoria no AGENTS.md; os tutores (`tutors/`, o atalho `/tutor` de cada agente e o `.mcp.json`). Nada além disso
+- A página principal é ferramenta de estudo, não lab: a IA escreve a primeira versão, e eu posso reescrever depois como exercício de React
+- Dados da página: o conteúdo-base (mapa, temas, fontes, estante) fica num JSON versionado, mantido pela IA; o meu estado (status, caderno, leitura) fica no localStorage. Exportar gera o progresso, que vai para o repositório (o tutor e o README leem dele), e o caderno, que fica só comigo
 - A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, progresso, o relatório da pesquisa e os tutores
 - A pesquisa de mercado é feita pela IA em fontes públicas (sites de vagas que permitem consulta, relatórios e pesquisas salariais publicadas), sem raspar sites que proíbem coleta automatizada, como o LinkedIn. Prazo de 1 semana; os primeiros temas (HTTP, SQL, testes, Docker) quase não dependem da linguagem
 - A primeira versão foca nas ferramentas que mais têm vaga na região. A ordem dos temas sai da pesquisa de mercado, não do gosto da IA
@@ -80,6 +83,10 @@ Eu aprendo praticando em **labs**: exercícios pequenos, um por tema (ex.: fazer
   Se a ferramenta tem tutor próprio, usamos; se não, criamos um para fazer a LLM ser precisa e ensinar o conteúdo corretamente.
 - **Um tema do júnior é feito nas duas stacks, e em qual stack fica o J1 (Q-21)?**
   Os temas comuns (HTTP, SQL, testes, Docker, autenticação) são feitos nas duas: primeiro em Laravel, depois em Express. O limite de 1 a 3 semanas vale para o tema inteiro. O J1 fica numa stack só, escolhida ao fim do júnior.
+- **Página principal (Q-22)?**
+  Um HTML, talvez React, que salva no localStorage e permite exportar quando for preciso. Nela ficam o caderno de anotações, onde estou na estrada do roadmap e os livros de referência. Detalhes (Q-24 a Q-30, sugestões aceitas): React + Vite + TypeScript + Tailwind; a IA escreve a primeira versão; roda na minha máquina (`npm run dev`), sem GitHub Pages na primeira versão; o roadmap como uma linha em serpentina com cor por status, marcador no tema atual, zonas de nível e contador (ver "Visual da página"); estante com status de leitura.
+- **Visual da página (Q-31)?**
+  Design inovador e criativo, com animações e modo claro e escuro. A Blueprint com o nó Via ficou ruim e saiu. O que eu quero: uma estrada que começa à esquerda, vai para a direita e desce alternando (linha do tempo em serpentina). Cada ponto é uma etapa, e tem que indicar se já estou no pleno ou no sênior. A estrada é só o conceito: na tela é uma linha, sem desenho (as versões ilustradas ficaram infantis). Ajustes do esboço em aberto (Q-33).
 - **Calendário?**
   Não tenho horário fixo. Sem metas por data; só o limite de 1 a 3 semanas por lab.
 - **Quais projetos reais? (Q-06)**
@@ -100,6 +107,7 @@ Eu aprendo praticando em **labs**: exercícios pequenos, um por tema (ex.: fazer
 |---|---|
 | Linguagem / framework | PHP + Laravel; Node.js + Express (NestJS depois) |
 | Front-end | React + Vite, com TypeScript e Tailwind CSS |
+| Página principal | React + Vite + TypeScript + Tailwind, local (`npm run dev`); estado no localStorage; exportação em JSON; design próprio com animações e modo claro e escuro |
 | Banco de dados | MySQL nos labs de PHP; PostgreSQL nos de Node |
 | Hospedagem | Labs locais com Docker; projetos reais publicados (nuvem com plano gratuito no júnior; AWS a partir do pleno) |
 | Arquitetura | _Não definido: o agente propõe em ADR._ |

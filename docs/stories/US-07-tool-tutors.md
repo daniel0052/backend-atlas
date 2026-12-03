@@ -5,7 +5,7 @@ title: Tutor por ferramenta ou conteúdo
 implementer: IA (arquivos de tutor, comando e configuração de canais, BR-09); nada de código de lab
 depends_on: [US-05]
 blocked_by: []
-covers: [FR-12, FR-13, FR-14, BR-01, BR-02, BR-03, BR-08, BR-12, BR-26, BR-27, BR-28, BR-29, NFR-08]
+covers: [FR-12, FR-13, FR-14, BR-01, BR-02, BR-03, BR-08, BR-12, BR-26, BR-27, BR-28, BR-29, BR-32, NFR-08]
 ---
 
 # US-07 · Tutor por ferramenta ou conteúdo
@@ -28,6 +28,7 @@ covers: [FR-12, FR-13, FR-14, BR-01, BR-02, BR-03, BR-08, BR-12, BR-26, BR-27, B
 - **US-07.AC-13** Dada uma pergunta de teste por assunto, quando feita depois de ativar o tutor, então a resposta cita a URL oficial e a versão; se não citar, o tutor é ajustado.
 - **US-07.AC-14** Dado um agente sem comando de projeto (como o Codex), quando o estudante pede "ative o tutor de php", então o agente faz o mesmo que `/tutor php`, seguindo a seção "Tutor" do `AGENTS.md`.
 - **US-07.AC-15** (negativo) Dado um app Laravel com o Boost, quando os canais são configurados, então a Tinker fica desligada, e o agente não executa código no app do estudante; o `.mcp.json` não tem segredo ([ADR-0004](../adr/0004-tool-tutors.md)).
+- **US-07.AC-16** Dado o tutor ativado, quando ele mostra os temas e o progresso do assunto, então lê os temas de `data/roadmap.json` e o progresso de `data/progress.json` (o último export); se o export estiver velho, avisa (BR-32).
 
 ## Notas
 - Na stack atual, nenhuma ferramenta tem tutor próprio. O Angular tinha (`ai_tutor`), mas saiu da stack. O que existe são canais oficiais de documentação (Laravel Boost, llms.txt do Node, do Express, do React e do Docker, MCP do MDN e da AWS), e os nossos tutores usam esses canais.

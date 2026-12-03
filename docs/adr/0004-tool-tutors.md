@@ -25,7 +25,7 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
 4. **O que o tutor faz ao ser ativado:**
    1. lê a versão da ferramenta na pasta em que o estudante está;
    2. confere o canal da documentação;
-   3. mostra os temas do mapa e o progresso daquele assunto;
+   3. mostra os temas (de `data/roadmap.json`) e o progresso (de `data/progress.json`, o último export) daquele assunto;
    4. oferece explicar um tema, propor um exercício (em `exercises/`), aplicar uma prova (em `exams/`) ou revisar código.
    Projeto real só entra em `projects/` quando os temas do nível estão feitos (BR-12).
 5. **Ordem de preferência do canal:**

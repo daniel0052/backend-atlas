@@ -20,6 +20,8 @@ O estudante aprende praticando em **labs**: exercícios pequenos, um por tema (e
 
 A primeira versão foca nas ferramentas que mais têm vaga na região: PHP com Laravel e MySQL, Node.js com Express e PostgreSQL, e React no front-end. Um comando ativa a LLM como **tutora** de uma ferramenta ou conteúdo (ex.: `/tutor php`, `/tutor laravel`), com a documentação oficial da versão em uso: o tutor da própria ferramenta, quando existe, ou um criado no Atlas. Cada ferramenta tem uma pasta de estudo local, fora do git, com exercícios, projetos e provas.
 
+A **página principal** é um app web local (React + Vite + TypeScript + Tailwind CSS) com a estrada do roadmap (onde o estudante está), o mapa, o progresso, o caderno de anotações e a estante de livros. O estado fica no localStorage do navegador. Exportar publica o progresso no repositório, onde o tutor e o README leem, e guarda o caderno só com o estudante.
+
 ## 2. Problema
 - Estudar com IA sem saber se ela ensina certo.
 - Perder meses em projetos grandes sem terminar.
@@ -29,9 +31,9 @@ A primeira versão foca nas ferramentas que mais têm vaga na região: PHP com L
 
 | Id | Métrica | Meta | Como medir |
 |---|---|---|---|
-| M-01 | Temas "estudando" ao mesmo tempo | No máximo 1 | Checklist de progresso do README (US-04) |
-| M-02 | Temas feitos com fonte oficial conferida | 100% | Mapa e checklist do README (US-03, US-04) |
-| M-03 | Labs dentro do limite de 1 a 3 semanas | Todos; os que estouram têm o que faltou anotado | Data de início no checklist ([S-15](questions.md)) |
+| M-01 | Temas "estudando" ao mesmo tempo | No máximo 1 | Progresso na página (US-04, US-08) |
+| M-02 | Temas feitos com fonte oficial conferida | 100% | Mapa e progresso na página (US-03, US-04) |
+| M-03 | Labs dentro do limite de 1 a 3 semanas | Todos; os que estouram têm o que faltou anotado | Data de início no progresso ([S-15](questions.md)) |
 | M-04 | Projeto real publicado e funcionando por nível concluído | 1 por nível | Link de deploy e CI verde no repositório do projeto (US-06) |
 
 Não há meta por data (BR-18).
@@ -50,7 +52,7 @@ O `project.md` não tem seção de Perfis; as personas saem do Resumo e do Objet
 | A-01 | IA tutora (qualquer agente: Claude Code, Codex, Gemini CLI, Copilot, Cursor ou outro) | Faz a pesquisa de mercado (US-01), mantém README e relatório (BR-09) e segue as regras de tutoria do `AGENTS.md` nos labs e projetos reais (US-05). | Não se autentica: age na sessão do estudante, com as permissões dele. As regras valem por instrução no repositório. |
 | A-02 | Canais de documentação (servidores MCP e índices llms.txt, como Laravel Boost, MDN, AWS Documentation e Context7) | Entregam ao agente o texto da documentação da versão em uso (US-07). | Os públicos não pedem autenticação; o Laravel Boost roda local, dentro de cada lab Laravel. |
 
-O Atlas não tem CI nem jobs: não há código nele (BR-05, BR-08). Cada projeto real tem o próprio CI, no repositório dele.
+O Atlas não tem CI nem jobs. O único código dele é a página principal, que roda na máquina do estudante e não fala com nenhum servidor (BR-31). Cada projeto real tem o próprio CI, no repositório dele.
 
 ## 6. Matriz de autoria (permissões)
 Faz o papel da matriz de Permissões da Forja: cada ✔ é uma regra verificável; o que não tem ✔ é proibido para aquele ator.
@@ -65,7 +67,11 @@ Faz o papel da matriz de Permissões da Forja: cada ✔ é uma regra verificáve
 | Enunciado de exercício e de prova, e o que cada um precisa cumprir | ✔ (aprova) | ✔ (propõe) | BR-01, BR-29 |
 | Respostas das provas | ✔ | | BR-29 |
 | Correção das provas, citando a fonte | | ✔ | BR-29 |
-| README (mapa, progresso e regras) | ✔ | ✔ | BR-09 |
+| README (regras e resumo do progresso) | ✔ | ✔ | BR-09 |
+| Conteúdo-base da página (`data/roadmap.json`: mapa, temas, fontes, estante) | ✔ | ✔ | BR-09, BR-32 |
+| Página principal (`app/`), primeira versão | ✔ | ✔ | BR-31 |
+| Progresso exportado (`data/progress.json`) | ✔ | | BR-06, BR-32 |
+| Caderno de anotações (no navegador e no export privado) | ✔ | | BR-32 |
 | Relatório da pesquisa de mercado | ✔ | ✔ | BR-09, BR-10 |
 | Regras de tutoria no `AGENTS.md` | ✔ | ✔ | BR-08, BR-09 |
 | Tutores (arquivos em `tutors/`, atalho `/tutor` de cada agente, configuração de canais) | ✔ | ✔ | BR-08, BR-26 |
@@ -82,17 +88,20 @@ Sobre os artefatos sem ✔ na coluna dela, a IA pode explicar na conversa, fazer
 | FR-01 | Pesquisa de mercado feita pela IA em fontes públicas: vagas de back-end e full stack da região Sul, contadas por linguagem, framework de back-end, framework de front-end, banco, nuvem e nível. Confirma as ferramentas da primeira versão e ordena os temas. | US-01 |
 | FR-02 | Relatório curto da pesquisa no repositório, com as fontes e a data. | US-01 |
 | FR-03 | Stack da primeira versão: as ferramentas que mais têm vaga, registradas no ADR-0001; a pesquisa formal confirma ou corrige. | US-02 |
-| FR-04 | Mapa do roadmap no README: níveis júnior, pleno e sênior; cada tema com o que praticar no lab e as fontes que o validam. | US-03 |
+| FR-04 | Mapa do roadmap na página principal, a partir de `data/roadmap.json`: níveis júnior, pleno e sênior; cada tema com o que praticar no lab, a stack e as fontes que o validam. | US-03, US-08 |
 | FR-05 | Ordem dos temas definida pela pesquisa, com o roadmap.sh/backend como referência. | US-03 |
 | FR-06 | Fontes por tema: só documentação oficial (incluindo RFCs) e livros (título, autor e capítulo). Vídeos, cursos e artigos ficam fora do repositório. | US-03, US-05 |
 | FR-07 | Regras do roadmap resumidas no README. | US-03 |
-| FR-08 | Progresso: checklist no README com o status de cada tema (a fazer, estudando, feito) e uma linha de nota por tema. | US-04 |
+| FR-08 | Progresso na página: status de cada tema (a fazer, estudando, feito), colunas Laravel e Express e uma linha de nota; publicado no repositório pelo export (`data/progress.json`) e resumido no README. | US-04, US-08 |
 | FR-09 | Regras de tutoria no `AGENTS.md`, lidas por qualquer agente de IA. | US-05 |
 | FR-10 | Projetos reais: um por nível, em repositório próprio criado pelo modelo da Forja, com deploy, README com demo, documentação da API e testes no CI; o Atlas aponta para ele. | US-04, US-06 |
 | FR-11 | Front-end de apoio: alguns temas incluem uma interface simples que consome a API do lab, marcada no mapa. | US-03, US-05 |
 | FR-12 | Tutor por ferramenta ou conteúdo, ativado pelo comando `/tutor <assunto>` (ex.: `/tutor php`, `/tutor laravel`): usa o tutor da ferramenta, quando existe; senão, um criado no Atlas, com as fontes oficiais, o canal de documentação e a leitura da versão em uso. | US-07 |
 | FR-13 | Pasta de estudo por ferramenta em `labs/<ferramenta>/`, ignorada pelo git, com as subpastas `exercises/`, `projects/` e `exams/`. | US-05, US-07 |
 | FR-14 | Provas: o tutor propõe as questões, o estudante responde e o tutor corrige citando a fonte. | US-07 |
+| FR-15 | Página principal local com a estrada do roadmap (onde estou), o mapa, o progresso, o caderno de anotações por tema e a estante. | US-08 |
+| FR-16 | Estante: livros e documentações confirmados, com autor, capítulos, temas e status de leitura (a ler, lendo, lido). | US-03, US-08 |
+| FR-17 | Exportar e importar: o progresso (público, `data/progress.json`) e o caderno (privado), em JSON reimportável. | US-04, US-08 |
 
 ## 8. Requisitos não funcionais
 | Id | Requisito | Origem |
@@ -101,13 +110,17 @@ Sobre os artefatos sem ✔ na coluna dela, a IA pode explicar na conversa, fazer
 | NFR-02 | MySQL nos labs e projetos reais em PHP; PostgreSQL nos de Node. | Técnico (Banco) |
 | NFR-03 | Labs locais com Docker; projetos reais publicados, com nuvem em plano gratuito no júnior. | Técnico (Hospedagem) |
 | NFR-04 | Documentos do Atlas em português; nomes e código em inglês sempre; README e commits dos projetos reais em inglês a partir do pleno (BR-17). | `project.md` › Perguntas |
-| NFR-05 | O status de cada tema fica num lugar só: o checklist de progresso do README. | FR-08 |
+| NFR-05 | O status de cada tema fica num lugar só: o localStorage da página. O repositório só recebe o que o export publica em `data/progress.json`. | FR-08 |
 | NFR-06 | Legibilidade: o README do Atlas mostra caminho e progresso a quem não conhece o projeto; o README de cada projeto real diz o que ele prova, como rodar, como testar, e tem demo. | Objetivo |
-| NFR-07 | Front-end em React com Vite e TypeScript (nenhum código-fonte em JavaScript puro), com estilos em Tailwind CSS. | BR-14, BR-16 |
-| NFR-08 | Repositório mínimo: só README (mapa, progresso e regras), relatório da pesquisa e `AGENTS.md` com as regras de tutoria, além dos arquivos do modelo da Forja ([S-16](questions.md)). Os labs ficam em `labs/<ferramenta>/`, ignorada pelo git; nada de lab nem de CI no GitHub. Os tutores ficam em `tutors/`, com um atalho `/tutor` por agente, como os do `/forja`, e os canais MCP em `.mcp.json`. | BR-05, BR-08, BR-28 |
+| NFR-07 | Front-end (dos labs e da página principal) em React com Vite e TypeScript (nenhum código-fonte em JavaScript puro), com estilos em Tailwind CSS. | BR-14, BR-16 |
+| NFR-08 | Repositório mínimo: README (regras e resumo do progresso), página principal (`app/`) e dados dela (`data/`), relatório da pesquisa, `AGENTS.md` e tutores (`tutors/`, um atalho `/tutor` por agente, como os do `/forja`, e os canais MCP em `.mcp.json`), além dos arquivos do modelo da Forja ([S-16](questions.md)). Os labs ficam em `labs/<ferramenta>/`, ignorada pelo git; nada de lab nem de CI no GitHub. | BR-05, BR-08, BR-28, BR-31 |
+| NFR-09 | A página funciona sem servidor e sem rede: o estado fica no localStorage, e nada sai da máquina sem o export. | BR-31, BR-32 |
+| NFR-10 | O export é JSON legível, com versão de formato, e importar o que foi exportado devolve o mesmo estado. | FR-17 |
+| NFR-11 | A página tem modo claro e escuro com contraste WCAG AA (4,5:1 para texto) nos dois. O modo segue o sistema e pode ser trocado na página, com a escolha salva. | BR-34 |
+| NFR-12 | As animações são curtas, nunca atrasam uma ação e ficam desligadas quando o sistema pede menos movimento (`prefers-reduced-motion`). | BR-34 |
 
 ### Segurança (trilha `low`, tipo `api`, sem fatores de risco)
-No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais são conteúdo de estudo nos labs (a IA confere na revisão e os inclui no que o lab precisa cumprir) e requisitos dos projetos reais, que entram na spec de cada um. As referências estão citadas pelo nome da categoria; a versão vigente de cada lista é conferida na etapa `plan`.
+No Atlas, o único código é a página principal: nele valem NFR-SEC-01, NFR-SEC-07 (o React já escapa a saída), NFR-SEC-10 e NFR-SEC-12. Os demais são conteúdo de estudo nos labs (a IA confere na revisão e os inclui no que o lab precisa cumprir) e requisitos dos projetos reais, que entram na spec de cada um. As referências estão citadas pelo nome da categoria; a versão vigente de cada lista é conferida na etapa `plan`.
 
 | Id | Requisito | Referência |
 |---|---|---|
@@ -122,6 +135,7 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 | NFR-SEC-09 | HTTPS em todo projeto real publicado. | Controle mínimo da Forja |
 | NFR-SEC-10 | Nenhum dado pessoal real no relatório, nos labs e nos projetos reais; dados de exemplo fictícios; nome e contato de recrutador não entram no relatório. | BR-13; LGPD art. 6º, III (necessidade) |
 | NFR-SEC-11 | Segurança aparece no mapa como tema de estudo, com o OWASP ASVS nível 1 entre as fontes. | `project.md` › Técnico (Segurança) |
+| NFR-SEC-12 | O caderno nunca vai para o repositório: o export público (`data/progress.json`) não o inclui. A página não chama nenhum servidor, e o JSON importado é validado antes de entrar no localStorage. | LGPD art. 6º, III (necessidade); OWASP Top 10 (Injection) |
 
 ## 9. Regras de negócio
 | Id | Regra |
@@ -133,8 +147,8 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 | BR-05 | Labs ficam só no computador do estudante, numa pasta fora do repositório (ou ignorada pelo git). Nada de lab no GitHub, nada de CI de lab. Escolha (Q-14): pasta `labs/` na raiz do Atlas, listada no `.gitignore`, para que o agente aberto ali leia o `AGENTS.md` da raiz. A organização interna está na BR-28. |
 | BR-06 | Um tema é marcado como feito quando o lab dele funciona com testes passando na máquina do estudante e a nota está escrita. Conferência do estudante, sem checagem automática. |
 | BR-07 | Cada lab tem um limite de 1 a 3 semanas de estudo. Estourou: para, anota o que faltou e segue para o próximo tema. O tema volta para "a fazer", com o que faltou na nota, e precisa virar "feito" antes do projeto real do nível (Q-05). |
-| BR-08 | O repositório é mínimo: README com mapa, progresso e regras; relatório da pesquisa; regras de tutoria no `AGENTS.md`; os tutores (`tutors/`, o atalho `/tutor` de cada agente e o `.mcp.json`). Nada além disso. |
-| BR-09 | A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, progresso, o relatório da pesquisa e os tutores. |
+| BR-08 | O repositório é mínimo: README com regras e resumo do progresso; a página principal (`app/`) e os dados dela (`data/`); relatório da pesquisa; regras de tutoria no `AGENTS.md`; os tutores (`tutors/`, o atalho `/tutor` de cada agente e o `.mcp.json`). Nada além disso. |
+| BR-09 | A IA pode escrever livremente o que não é lab nem projeto real: README, mapa, o relatório da pesquisa, os tutores, a página principal e o conteúdo-base dela. |
 | BR-10 | A pesquisa de mercado é feita pela IA em fontes públicas (sites de vagas que permitem consulta, relatórios e pesquisas salariais publicadas), sem raspar sites que proíbem coleta automatizada, como o LinkedIn. Prazo de 1 semana. Os primeiros temas (HTTP, SQL, testes, Docker) quase não dependem da linguagem. |
 | BR-11 | A ordem dos temas sai da pesquisa de mercado; as ferramentas da primeira versão são as que mais têm vaga (BR-25). Nenhuma das duas coisas sai do gosto da IA. |
 | BR-12 | Projeto real só começa depois que os temas do nível estão feitos; reaproveita o que foi aprendido, não serve para aprender do zero. Escopo de MVP definido na spec dele. |
@@ -156,18 +170,23 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 | BR-28 | Cada ferramenta tem uma pasta de estudo em `labs/<ferramenta>/`, fora do git, separada por tipo: `exercises/`, `projects/` e `exams/` (nomes em inglês, BR-17). Em `projects/` só entram projetos reais, cada um com o próprio repositório git (Q-16). |
 | BR-29 | O tutor pode aplicar provas: propõe as questões, o estudante responde e o tutor corrige citando a fonte. |
 | BR-30 | Os temas comuns do júnior (HTTP, SQL, testes, Docker, autenticação) são feitos nas duas stacks: primeiro em Laravel, depois em Express. O limite de 1 a 3 semanas vale para o tema inteiro, e o tema só fica feito quando os dois exercícios passam. Temas de uma ferramenta só ficam na pasta dela. O J1 fica numa stack só, escolhida ao fim do júnior (Q-21). |
+| BR-31 | A página principal é um app web local em React + Vite + TypeScript + Tailwind CSS, que roda na máquina do estudante (`npm run dev`), sem GitHub Pages na primeira versão. É ferramenta de estudo, não lab: a IA escreve a primeira versão, e o estudante pode reescrevê-la depois como exercício de React (Q-22, Q-27, Q-28, Q-30). |
+| BR-32 | Dados da página: o conteúdo-base (mapa, temas, fontes, estante) fica em `data/roadmap.json`, mantido pela IA; o estado do estudante (status, notas, caderno, leitura) fica no localStorage. Exportar gera o progresso (`data/progress.json`, público, lido pelo tutor e pelo README) e o caderno (privado, guardado em `labs/`, fora do git) (Q-29). |
+| BR-33 | A página mostra o roadmap como uma linha única em serpentina, da esquerda para a direita e descendo alternado (a estrada é só o conceito, sem desenho), com um ponto por etapa, cor por status, um marcador no tema atual, as zonas de nível (júnior, pleno, sênior) e um contador; e uma estante com status de leitura. Nada além disso na primeira versão (Q-24, Q-25, Q-26, R-39). |
+| BR-34 | A página tem design inovador e criativo, com animações e modo claro e escuro. Direção: uma estrada em serpentina (linha do tempo em serpentina), que começa à esquerda, vai para a direita e desce alternando. Cada ponto é uma etapa, e as zonas de nível mostram se o estudante está no júnior, no pleno ou no sênior (R-39). A estrada é só uma linha, sem ilustrações (R-40). A Blueprint, as estradas desenhadas e as três interfaces de rodovia foram descartadas. Os ajustes do esboço saem da Q-33. |
 
 ## 10. Escopo
 **Dentro desta versão**
 - Pesquisa de mercado pela IA, com relatório curto, para confirmar a stack da primeira versão e ordenar os temas (US-01, US-02).
 - Tutores por ferramenta ou conteúdo, ativados pelo comando `/tutor`, com exercícios e provas na pasta de estudo de cada ferramenta (US-07).
-- README com mapa e regras (US-03) e com o progresso por tema (US-04).
+- Página principal local, com estrada, mapa, progresso, caderno e estante (US-08); conteúdo-base do mapa e regras no README (US-03); progresso e publicação pelo export (US-04).
 - Regras de tutoria no `AGENTS.md`, valendo para labs e projetos reais (US-05).
 - Projetos reais: a regra de início, o link e o status no Atlas; cada um nasce no próprio repositório pelo modelo da Forja. O do júnior é o J1 (US-06, BR-23).
 
 **Fora do escopo**
 - Labs no repositório, modelo de lab e CI de lab (BR-05).
-- CI ou qualquer código no Atlas (BR-08).
+- CI no Atlas, e código fora da página principal (BR-08, BR-31).
+- Publicar a página no GitHub Pages na primeira versão (Q-30).
 - Aulas, apostilas e material didático (BR-21).
 - Vídeos, cursos e artigos como fontes (FR-06).
 - Metas e prazos por data, além do limite por lab (BR-18).
@@ -184,17 +203,18 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 |---|---|---|---|---|
 | [US-01](stories/US-01-market-research.md) | Pesquisa de mercado e relatório | IA | — | — |
 | [US-02](stories/US-02-stack-decision.md) | Confirmar a stack com a pesquisa | IA compara e atualiza o ADR; estudante decide se algo muda | US-01 | — |
-| [US-03](stories/US-03-roadmap-map.md) | Mapa do roadmap e regras no README | IA | US-01 | — |
-| [US-04](stories/US-04-progress.md) | Progresso por tema no README | IA monta; estudante marca status e escreve as notas | US-03 | — |
+| [US-03](stories/US-03-roadmap-map.md) | Conteúdo-base do mapa (`data/roadmap.json`) e regras no README | IA | US-01 | — |
+| [US-04](stories/US-04-progress.md) | Progresso: regras de status, export público e resumo no README | IA monta; estudante marca status, escreve as notas e exporta | US-08 | — |
 | [US-05](stories/US-05-tutor-mode.md) | Regras de tutoria no `AGENTS.md` e `labs/` ignorada | IA | — | — |
 | [US-06](stories/US-06-portfolio-projects.md) | Projeto real por nível | Estudante: código, testes e contrato OpenAPI; IA: documentos da Forja, README, CI, deploy e o link no Atlas | US-04 e os temas do nível | — |
 | [US-07](stories/US-07-tool-tutors.md) | Tutor por ferramenta ou conteúdo (`/tutor`) | IA | US-05 | — |
+| [US-08](stories/US-08-main-page.md) | Página principal (app local) | IA escreve a primeira versão (BR-31) | — | — |
 
 ## 12. Como a Forja se aplica a este projeto
-- **Repositório mínimo (BR-08):** o Atlas tem só README, relatório da pesquisa, `AGENTS.md` e os tutores (`tutors/`, atalhos `/tutor` e `.mcp.json`), além dos arquivos do modelo da Forja ([S-16](questions.md)). Na etapa `visual`, o README que a Forja pede (nome, selos, sobre, escopo, stack, como rodar, status) é montado em volta do mapa, do progresso e das regras, sem seções extras.
-- **Tipo `api`:** o Atlas não expõe API nem tem código. As regras de "Web e API" da Forja (OpenAPI com lint, convenções, ambientes, CI, health check) valem em cada projeto real, no repositório dele ([S-08](questions.md), [S-11](questions.md)). Também não há modelo de dados no Atlas.
+- **Repositório mínimo (BR-08):** o Atlas tem README, a página principal (`app/`) e os dados dela (`data/`), o relatório da pesquisa, o `AGENTS.md` e os tutores (`tutors/`, atalhos `/tutor` e `.mcp.json`), além dos arquivos do modelo da Forja ([S-16](questions.md)). O README que a Forja pede (nome, selos, sobre, escopo, stack, como rodar, status) é montado em volta das regras e do resumo do progresso. A página tem design próprio, inovador e tecnológico, com animações e modo claro e escuro (BR-34). Mesmo com o tipo `api`, ela ganha `design/tokens.json` e `design/preview.html`, como a etapa visual da Forja pede para páginas web ([ADR-0005](adr/0005-main-page.md)).
+- **Tipo `api`:** o Atlas não expõe API; o único código é a página principal, local. As regras de "Web e API" da Forja (OpenAPI com lint, convenções, ambientes, CI, health check) valem em cada projeto real, no repositório dele ([S-08](questions.md), [S-11](questions.md)). O modelo de dados do Atlas é o dos arquivos da página ([`data-model.md`](data-model.md)).
 - **Stack:** a primeira versão usa as ferramentas que mais têm vaga (BR-25, [ADR-0001](adr/0001-stack-selection.md)); a US-02 confere com a pesquisa formal. Os tutores de cada ferramenta estão no [ADR-0004](adr/0004-tool-tutors.md).
-- **`implement` e a BR-01:** as histórias do Atlas são README, relatório, `AGENTS.md`, `.gitignore` e tutores, que a IA pode escrever (BR-09). Labs nunca são histórias: ficam fora do repositório. Cada projeto real roda a Forja no próprio repositório, e o `project.md` dele traz a BR-01 e a BR-22, para que o passo "escreva os testes primeiro" vire tutoria ([S-07](questions.md)).
+- **`implement` e a BR-01:** as histórias do Atlas são README, relatório, `AGENTS.md`, `.gitignore`, tutores, a página principal e o conteúdo-base dela, que a IA pode escrever (BR-09, BR-31). Na página, o passo "testes primeiro" da Forja vale normalmente, porque ela não é lab. Labs nunca são histórias: ficam fora do repositório. Cada projeto real roda a Forja no próprio repositório, e o `project.md` dele traz a BR-01 e a BR-22, para que o passo "escreva os testes primeiro" vire tutoria ([S-07](questions.md)).
 
 ## 13. Glossário
 | Termo | Significado |
@@ -211,3 +231,8 @@ No Atlas não há código: nele valem só NFR-SEC-01 e NFR-SEC-10. Os demais sã
 | Tutor | A LLM ativada pelo comando `/tutor <assunto>` como tutora de uma ferramenta ou conteúdo, com a documentação oficial da versão em uso; usa o tutor da própria ferramenta quando existe (BR-26). |
 | Canal de documentação | MCP ou llms.txt que entrega o texto da documentação; nunca vale como fonte citada (BR-27). |
 | Projeto real | Projeto de portfólio de fim de nível, em repositório próprio, publicado. |
+| Página principal | App web local em `app/`, com estrada, mapa, progresso, caderno e estante (BR-31). |
+| Conteúdo-base | `data/roadmap.json`: níveis, temas, o que praticar, stack, fontes, estante e projetos reais; mantido pela IA (BR-32). |
+| Progresso exportado | `data/progress.json`: o estado público do estudante, gerado pelo export da página; o tutor e o README leem dele (BR-32). |
+| Caderno | Anotações livres por tema, só no navegador e no export privado em `labs/` (BR-32). |
+| Estante | Livros e documentações confirmados, com capítulos, temas e status de leitura (FR-16). |
