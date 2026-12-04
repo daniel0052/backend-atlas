@@ -6,7 +6,7 @@ Ativado por `/tutor express`; a prova, por `/tutor express prova`. O protocolo (
 |---|---|
 | Assunto | `express` |
 | Carrega junto | [`node`](node.md) |
-| Pasta de estudo | `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `express` no `package.json` (a v4 e a v5 mudam o tratamento de erros assíncronos). |
 
 ## Etapas do mapa
@@ -22,8 +22,8 @@ A lista viva é o campo `tutor` de cada etapa em `data/roadmap.json`.
 | 2 | Guia do Express: <https://expressjs.com/en/guide/routing.html> | Oficial |
 
 ## Fontes da estante
-- Express: guia (OpenJS Foundation): <https://expressjs.com/en/guide/routing.html>
-- Livro: Refactoring (Martin Fowler)
+- Express: guia (OpenJS Foundation): <https://expressjs.com/en/guide/routing/>
+- Livro: Refactoring (2ª edição) (Martin Fowler): <https://martinfowler.com/books/refactoring.html>
 - OWASP Authentication Cheat Sheet (OWASP Foundation): <https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html>
 
 ## O que a prova cobre

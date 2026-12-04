@@ -6,7 +6,7 @@ Ativado por `/tutor http`; a prova, por `/tutor http prova`. O protocolo (escada
 |---|---|
 | Assunto | `http` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/php/` e `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | Não tem versão de ferramenta: cite a RFC (ex.: RFC 9110, semântica; RFC 9111, cache). |
 
 ## Etapas do mapa
@@ -27,9 +27,9 @@ A lista viva é o campo `tutor` de cada etapa em `data/roadmap.json`.
 O MCP do MDN é remoto e experimental: a Mozilla guarda as consultas e pode tirar o serviço do ar. O `.mcp.json` manda o cabeçalho que desliga a análise de uso; mesmo assim, não ponha dado pessoal na pergunta. Sem `llms.txt` no MDN.
 
 ## Fontes da estante
-- RFC 9110: HTTP Semantics (IETF): <https://www.rfc-editor.org/rfc/rfc9110>
+- RFC 9110: HTTP Semantics (IETF): <https://www.rfc-editor.org/rfc/rfc9110.html>
 - MDN: HTTP (Mozilla): <https://developer.mozilla.org/en-US/docs/Web/HTTP>
-- OWASP Application Security Verification Standard (ASVS) (OWASP Foundation): <https://owasp.org/www-project-application-security-verification-standard/>
+- OWASP Application Security Verification Standard (ASVS) (OWASP Foundation): <https://asvs.owasp.org/>
 - Node.js: HTTP (OpenJS Foundation): <https://nodejs.org/api/http.html>
 
 ## O que a prova cobre

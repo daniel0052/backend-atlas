@@ -9,6 +9,8 @@ import { defineConfig, searchForWorkspaceRoot } from 'vite'
 const dataDir = fileURLToPath(new URL('../data', import.meta.url))
 
 export default defineConfig({
+  // No GitHub Pages a página fica em /<repositório>/; localmente, na raiz.
+  base: process.env.ATLAS_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   server: {
     host: 'localhost',

@@ -28,11 +28,12 @@
   --danger-text: #A11F2A;
   --danger-bg: #FDE7E9;
   --blueprint: #17426F;
-  --blueprint-grid: #FFFFFF14;
+  --blueprint-grid: #FFFFFF12;
   --blueprint-line: #FFFFFF33;
   --blueprint-text: #EEF5FF;
-  --blueprint-muted: #B9CFEA;
-  --blueprint-accent: #8CD6FF;
+  --blueprint-muted: #C3D6EE;
+  --blueprint-accent: #9ADCFF;
+  --blueprint-chip: #2A5482;
 }
 
 :root[data-theme="dark"] {
@@ -60,12 +61,13 @@
   --warning-bg: #33260A;
   --danger-text: #FF9AA2;
   --danger-bg: #3A1418;
-  --blueprint: #0F2A4A;
-  --blueprint-grid: #FFFFFF12;
-  --blueprint-line: #FFFFFF2E;
-  --blueprint-text: #DDEBFF;
-  --blueprint-muted: #A3BEDF;
-  --blueprint-accent: #7CCBF7;
+  --blueprint: #13263D;
+  --blueprint-grid: #FFFFFF0A;
+  --blueprint-line: #FFFFFF24;
+  --blueprint-text: #E8F0FC;
+  --blueprint-muted: #B9CBE2;
+  --blueprint-accent: #93D3F7;
+  --blueprint-chip: #24384F;
 }
 
 :root {
@@ -136,6 +138,7 @@
   --color-blueprint-text: var(--blueprint-text);
   --color-blueprint-muted: var(--blueprint-muted);
   --color-blueprint-accent: var(--blueprint-accent);
+  --color-blueprint-chip: var(--blueprint-chip);
 }
 
 @layer base {
@@ -218,25 +221,33 @@
     animation: atlas-pulse var(--motion-pulse) ease-out infinite;
   }
 
-  /* Blueprint (R-48): papel de planta técnica, só no que é de lab e do projeto. */
+  /* Blueprint (R-48): papel de planta técnica, só no que é de lab e do projeto.
+     Só o quadriculado fino e leve: nenhuma linha forte atravessa o texto. */
   .atlas-blueprint {
     color: var(--blueprint-text);
     background-color: var(--blueprint);
     background-image:
-      linear-gradient(var(--blueprint-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
       linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
-    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    background-size: 20px 20px, 20px 20px;
     background-position: -1px -1px;
     border: 1px solid var(--blueprint-line);
   }
   .atlas-blueprint-label {
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--blueprint-accent);
+  }
+  .atlas-blueprint-code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: var(--blueprint-accent);
+    background: var(--blueprint-chip);
   }
 
   .atlas-node {

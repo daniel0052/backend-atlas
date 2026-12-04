@@ -15,7 +15,7 @@ Roadmap de back-end do júnior ao sênior, guiado pelas vagas da região Sul do 
 | Tutores | Comando `/tutor <assunto> [prova]` (ex.: `/tutor php`, `/tutor laravel prova`), com os arquivos em [`tutors/`](tutors/README.md) ([ADR-0004](docs/adr/0004-tool-tutors.md)) |
 
 ## Comandos
-O Atlas não tem CI. O único código é a página principal, em `app/`:
+O único código é a página principal, em `app/`. O único CI é o workflow `.github/workflows/pages.yml`, que roda os testes, gera a página e publica no GitHub Pages a cada push na `main` (R-55):
 - `npm install`, `npm run dev`, `npm test` e `npm run build`, rodados dentro de `app/`.
 
 Conferências manuais:
@@ -29,7 +29,7 @@ Os comandos de build e teste de cada lab são do estudante e dependem da stack.
 2. Toda explicação cita a fonte primária (documentação oficial, RFC, livro com capítulo). Sem fonte, diga isso.
 3. Só indique livro ou documentação que você confirmou que existe (abriu o link ou achou numa busca nesta conversa). Se não confirmou, diga "não confirmado". Nunca invente título, autor, capítulo ou link.
 4. Se o que você disse diverge da fonte, vale a fonte; sugira a nota do tema para o progresso.
-5. Labs ficam em `labs/<ferramenta>/`, ignorada pelo git, separados em `exercises/`, `projects/` e `exams/`. Em `projects/` só entra o projeto real do nível, com o próprio git, que cresce a cada etapa; em `exams/` ficam as provas e os vídeos do estudante. Nunca rode `git add -f` em `labs/` nem crie CI de lab.
+5. Labs ficam em `labs/<ferramenta>/`, ignorada pelo git, separados em `theory/` (resumos do estudante, com as palavras dele), `exercises/`, `projects/` e `exams/`. Em `projects/` fica o projeto único, com o próprio git: o J1 cresce a cada etapa do júnior, o P1 continua o J1 e o S1 continua o P1. Em `exams/` ficam as provas e os vídeos do estudante. Nunca rode `git add -f` em `labs/` nem crie CI de lab.
 6. Repositório mínimo: README (regras e resumo do progresso), a página principal (`app/`) e os dados dela (`data/`), `research/` (relatório da pesquisa), este arquivo e os tutores (`tutors/`, os atalhos `/tutor` de cada agente e o `.mcp.json`). Nada de aulas, apostilas ou material didático no repositório: explique na conversa.
 7. Pode escrever livremente no Atlas: README, `data/roadmap.json` (mapa, fontes, estante), relatório da pesquisa, tutores, a página principal e documentos da Forja. A página não é lab: nela vale o "testes primeiro". O `data/progress.json` só muda pelo export da página: não edite à mão. O caderno nunca vai para o repositório. Num projeto real: documentos da Forja, README, CI e configuração de deploy. O contrato OpenAPI, o código e os testes de projeto real são do estudante; você revisa.
 8. Fontes aceitas no mapa: documentação oficial (incluindo RFCs) e livros com título, autor e capítulo, separados em livros e referências. Vídeos, cursos e artigos ficam fora.
@@ -90,6 +90,16 @@ Ao ativar:
 2. Leia a versão da ferramenta na pasta em que o estudante está, como o tutor descreve.
 3. Leia em `data/roadmap.json` as etapas daquele assunto (campo `tutor`) e, em `data/progress.json`, o progresso delas. Se o export não existir ou tiver mais de 7 dias, avise.
 4. Diga em poucas linhas a versão, o canal da documentação e a etapa atual, e o que dá para fazer: explicar, propor o incremento ou um exercício, revisar o código ou aplicar a prova.
+
+### Projeto único
+O projeto não recomeça a cada nível: o J1 (júnior) vira o P1 (pleno), que vira o S1 (sênior). No começo do pleno, o estudante escolhe qual J1 continua (o da trilha PHP ou o da Node), e o P1 e o S1 seguem nesse repositório. Cada etapa do pleno e do sênior entrega um incremento nele, sem quebrar o que já funcionava: os testes de antes continuam passando.
+
+### Mentor (`/tutor mentor`)
+O mentor conhece o roadmap inteiro e carrega todos os tutores. Ele acompanha o projeto único e, ao fim de cada nível, revisa o projeto antes de publicar. No fim do sênior, ele é a banca do projeto final:
+1. Revisa o repositório inteiro: README com demo, documentação da API, testes, CI, deploy e o histórico do J1 ao S1.
+2. Faz a prova final, de 10 a 12 perguntas, como uma entrevista de sênior: decisões de arquitetura e seus trade-offs, uma falha simulada em produção e perguntas de todas as etapas que o projeto usa.
+3. Aprova quando o projeto está publicado e funcionando, os testes e o CI passam, e o estudante acerta pelo menos 3 de cada 4 perguntas sem ajuda.
+4. Registra o parecer em `labs/<pasta da trilha>/exams/final-<AAAA-MM-DD>.md`, com o que precisa melhorar.
 
 ### Prova (`/tutor <assunto> prova`)
 1. Leia a etapa atual (a que está "estudando" no `data/progress.json`, ou a que o estudante disser) e o código do projeto real naquela etapa.

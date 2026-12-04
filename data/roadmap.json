@@ -1,88 +1,717 @@
 {
   "formatVersion": 1,
-  "note": "Exemplo da página (T-16 e T-21), já em duas trilhas. O conteúdo final, com as fontes conferidas e a prioridade da pesquisa, entra nas tarefas T-07 a T-09 (US-03). No pleno e no sênior, só etapas e fontes (BR-24).",
+  "note": "Júnior conferido em 2026-12-03 (T-07 e T-08): cada fonte foi aberta, os livros apontam para a página da editora ou do autor, e a ordem segue a pesquisa de vagas (research/2026-12-south-region.md), com o motivo de cada divergência do roadmap.sh. No pleno e no sênior, só etapas e fontes (BR-24, T-09).",
   "levels": [
-    { "id": "junior", "name": "Júnior" },
-    { "id": "mid", "name": "Pleno" },
-    { "id": "senior", "name": "Sênior" }
+    {
+      "id": "junior",
+      "name": "Júnior"
+    },
+    {
+      "id": "mid",
+      "name": "Pleno"
+    },
+    {
+      "id": "senior",
+      "name": "Sênior"
+    }
   ],
   "tracks": [
-    { "id": "php", "name": "PHP", "path": "PHP → Laravel", "lab_dir": "labs/php" },
-    { "id": "node", "name": "Node", "path": "Node.js → Express", "lab_dir": "labs/node" }
+    {
+      "id": "php",
+      "name": "PHP",
+      "path": "PHP → Laravel",
+      "lab_dir": "labs/php"
+    },
+    {
+      "id": "node",
+      "name": "Node",
+      "path": "Node.js → Express",
+      "lab_dir": "labs/node"
+    }
   ],
   "themes": [
-    { "id": "php-language", "level_id": "junior", "track_id": "php", "order": 1, "name": "PHP", "tutor": "php", "project_step": "O núcleo do J1 em PHP puro: produtos, estoque e pedidos em classes, rodando no terminal.", "source_ids": ["php-manual"] },
-    { "id": "php-http", "level_id": "junior", "track_id": "php", "order": 2, "name": "HTTP", "tutor": "http", "project_step": "O núcleo vira uma API JSON em PHP puro, sem framework: rotas, métodos e códigos de status.", "source_ids": ["rfc-9110", "mdn-http"] },
-    { "id": "php-database", "level_id": "junior", "track_id": "php", "order": 3, "name": "Banco de dados", "tutor": "mysql", "project_step": "A API grava produtos e pedidos no MySQL, com SQL escrito à mão e PDO.", "source_ids": ["mysql-manual", "php-pdo", "sql-antipatterns"] },
-    { "id": "laravel", "level_id": "junior", "track_id": "php", "order": 4, "name": "Laravel", "tutor": "laravel", "project_step": "O mesmo J1 refeito em Laravel: rotas, controllers, Eloquent e migrations no lugar do código à mão.", "source_ids": ["laravel-docs", "refactoring"] },
-    { "id": "php-tests", "level_id": "junior", "track_id": "php", "order": 5, "name": "Testes", "tutor": "laravel", "project_step": "Testes de unidade e de API no J1, com o MySQL num container.", "source_ids": ["laravel-testing", "phpunit-docs"] },
-    { "id": "php-auth", "level_id": "junior", "track_id": "php", "order": 6, "name": "Autenticação", "tutor": "laravel", "project_step": "Login com senha em hash e rotas protegidas por token.", "source_ids": ["laravel-authentication", "owasp-authentication"] },
-    { "id": "php-frontend", "level_id": "junior", "track_id": "php", "order": 7, "name": "Front-end", "tutor": "react", "has_frontend": true, "project_step": "Uma tela em React, TypeScript e Tailwind que faz login e acompanha o estoque pela API.", "source_ids": ["react-docs", "typescript-handbook", "tailwind-docs"] },
-    { "id": "php-docker", "level_id": "junior", "track_id": "php", "order": 8, "name": "Docker", "tutor": "docker", "project_step": "O J1, o MySQL e a tela no Docker Compose, com um comando para subir tudo.", "source_ids": ["docker-docs"] },
-    { "id": "php-security", "level_id": "junior", "track_id": "php", "order": 9, "name": "Segurança", "tutor": "http", "project_step": "O J1 conferido contra o OWASP ASVS nível 1: entrada validada, erros sem detalhes internos e cabeçalhos.", "source_ids": ["owasp-asvs"] },
-    { "id": "php-deploy", "level_id": "junior", "track_id": "php", "order": 10, "name": "Deploy", "tutor": "docker", "project_step": "O J1 publicado num plano gratuito, com HTTPS, CI verde e README com demo.", "source_ids": ["github-actions"] },
-
-    { "id": "node-language", "level_id": "junior", "track_id": "node", "order": 11, "name": "Node.js", "tutor": "node", "project_step": "O núcleo do J1 em TypeScript com Node.js, rodando no terminal.", "source_ids": ["node-docs", "typescript-handbook"] },
-    { "id": "node-http", "level_id": "junior", "track_id": "node", "order": 12, "name": "HTTP", "tutor": "http", "project_step": "A API JSON com o módulo http do Node, sem framework.", "source_ids": ["node-http", "rfc-9110"] },
-    { "id": "node-database", "level_id": "junior", "track_id": "node", "order": 13, "name": "Banco de dados", "tutor": "postgresql", "project_step": "A API grava no PostgreSQL, com SQL escrito à mão e o driver pg.", "source_ids": ["postgresql-docs", "node-postgres", "sql-antipatterns"] },
-    { "id": "express", "level_id": "junior", "track_id": "node", "order": 14, "name": "Express", "tutor": "express", "project_step": "O mesmo J1 refeito em Express: rotas, middlewares e tratamento de erros.", "source_ids": ["express-guide", "refactoring"] },
-    { "id": "node-tests", "level_id": "junior", "track_id": "node", "order": 15, "name": "Testes", "tutor": "node", "project_step": "Testes de unidade e de API, com o PostgreSQL num container.", "source_ids": ["node-test-runner"] },
-    { "id": "node-auth", "level_id": "junior", "track_id": "node", "order": 16, "name": "Autenticação", "tutor": "express", "project_step": "Login com senha em hash e rotas protegidas por token na API em Express.", "source_ids": ["owasp-authentication"] },
-    { "id": "node-frontend", "level_id": "junior", "track_id": "node", "order": 17, "name": "Front-end", "tutor": "react", "has_frontend": true, "project_step": "A mesma tela React, agora apontando para a API em Express.", "source_ids": ["react-docs"] },
-    { "id": "node-docker", "level_id": "junior", "track_id": "node", "order": 18, "name": "Docker", "tutor": "docker", "project_step": "A API em Express, o PostgreSQL e a tela no Docker Compose.", "source_ids": ["docker-docs"] },
-    { "id": "node-security", "level_id": "junior", "track_id": "node", "order": 19, "name": "Segurança", "tutor": "http", "project_step": "A API em Express conferida contra o OWASP ASVS nível 1.", "source_ids": ["owasp-asvs"] },
-    { "id": "node-deploy", "level_id": "junior", "track_id": "node", "order": 20, "name": "Deploy", "tutor": "docker", "project_step": "O J1 em Express publicado num plano gratuito, com HTTPS, CI verde e README com demo.", "source_ids": ["github-actions"] },
-
-    { "id": "design-patterns", "level_id": "mid", "order": 1, "name": "Padrões de projeto", "project_step": "", "source_ids": ["gof-design-patterns"] },
-    { "id": "clean-architecture", "level_id": "mid", "order": 2, "name": "Clean Architecture", "project_step": "", "source_ids": ["clean-architecture"] },
-    { "id": "messaging", "level_id": "mid", "order": 3, "name": "Mensageria", "project_step": "", "source_ids": ["rabbitmq-tutorials"] },
-    { "id": "cache", "level_id": "mid", "order": 4, "name": "Cache", "project_step": "", "source_ids": ["redis-docs"] },
-    { "id": "ci-cd", "level_id": "mid", "order": 5, "name": "CI/CD", "project_step": "", "source_ids": ["github-actions"] },
-    { "id": "aws", "level_id": "mid", "order": 6, "name": "AWS", "project_step": "", "source_ids": ["aws-docs"] },
-    { "id": "ddd", "level_id": "senior", "order": 1, "name": "DDD", "project_step": "", "source_ids": ["ddd-evans"] },
-    { "id": "system-design", "level_id": "senior", "order": 2, "name": "System design", "project_step": "", "source_ids": ["ddia"] },
-    { "id": "kubernetes", "level_id": "senior", "order": 3, "name": "Kubernetes", "project_step": "", "source_ids": ["kubernetes-docs"] },
-    { "id": "observability", "level_id": "senior", "order": 4, "name": "Observabilidade", "project_step": "", "source_ids": ["opentelemetry-docs"] }
+    {
+      "id": "php-language",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 1,
+      "name": "PHP",
+      "tutor": "php",
+      "project_step": "O núcleo do J1 em PHP puro (produtos, estoque e pedidos em classes, rodando no terminal), num repositório Git com commits pequenos.",
+      "source_ids": [
+        "php-manual",
+        "pro-git",
+        "git-docs"
+      ],
+      "order_note": "O roadmap.sh começa por Internet e Frontend Basics; aqui o J1 nasce no terminal, na linguagem, com Git desde o primeiro commit, e o HTTP vem logo depois (R-42; Git em 66% das vagas de entrada, T-04)."
+    },
+    {
+      "id": "php-http",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 2,
+      "name": "HTTP",
+      "tutor": "http",
+      "project_step": "O núcleo vira uma API JSON em PHP puro, sem framework: rotas, métodos e códigos de status.",
+      "source_ids": [
+        "rfc-9110",
+        "mdn-http"
+      ]
+    },
+    {
+      "id": "php-database",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 3,
+      "name": "Banco de dados",
+      "tutor": "mysql",
+      "project_step": "A API grava produtos e pedidos no MySQL, que roda num container Docker, com SQL escrito à mão e PDO.",
+      "source_ids": [
+        "mysql-manual",
+        "php-pdo",
+        "sql-antipatterns",
+        "docker-docs"
+      ],
+      "order_note": "O roadmap.sh põe bancos antes de APIs e containers bem depois; aqui o J1 vira API primeiro, e o banco já sobe num container, porque metade das vagas de entrada pede Docker (T-04)."
+    },
+    {
+      "id": "laravel",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 4,
+      "name": "Laravel",
+      "tutor": "laravel",
+      "project_step": "O mesmo J1 refeito em Laravel: rotas, controllers, Eloquent e migrations no lugar do código à mão.",
+      "source_ids": [
+        "laravel-docs",
+        "refactoring"
+      ],
+      "order_note": "O roadmap.sh não tem uma etapa de framework; aqui o framework entra refazendo o que foi escrito à mão (R-42)."
+    },
+    {
+      "id": "php-tests",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 5,
+      "name": "Testes",
+      "tutor": "laravel",
+      "project_step": "Testes de unidade e de API no J1, com o MySQL num container.",
+      "source_ids": [
+        "laravel-testing",
+        "phpunit-docs"
+      ],
+      "order_note": "O roadmap.sh põe testes depois de CI/CD; aqui eles vêm cedo, porque cada etapa seguinte precisa deles como prova (BR-06)."
+    },
+    {
+      "id": "php-auth",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 6,
+      "name": "Autenticação",
+      "tutor": "laravel",
+      "project_step": "Login com senha em hash e rotas protegidas por token.",
+      "source_ids": [
+        "laravel-authentication",
+        "owasp-authentication"
+      ]
+    },
+    {
+      "id": "php-frontend",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 7,
+      "name": "Front-end",
+      "tutor": "react",
+      "has_frontend": true,
+      "project_step": "Uma tela em React, TypeScript e Tailwind que faz login e acompanha o estoque pela API.",
+      "source_ids": [
+        "react-docs",
+        "typescript-handbook",
+        "tailwind-docs"
+      ],
+      "order_note": "O roadmap.sh põe Frontend Basics antes da linguagem; aqui o front-end é apoio do J1 e entra quando a API já existe (BR-15)."
+    },
+    {
+      "id": "php-docker",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 8,
+      "name": "Docker",
+      "tutor": "docker",
+      "project_step": "O J1, o MySQL e a tela no Docker Compose, com um comando para subir tudo.",
+      "source_ids": [
+        "docker-docs"
+      ],
+      "order_note": "O roadmap.sh deixa containers para depois de testes e CI/CD; aqui o Docker já apareceu na etapa de banco e agora sobe o J1 inteiro (T-04)."
+    },
+    {
+      "id": "php-security",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 9,
+      "name": "Segurança",
+      "tutor": "http",
+      "project_step": "O J1 conferido contra o OWASP ASVS nível 1: entrada validada, erros sem detalhes internos e cabeçalhos.",
+      "source_ids": [
+        "owasp-asvs"
+      ],
+      "order_note": "No roadmap.sh, segurança faz parte de APIs; aqui ela confere o J1 já pronto contra o OWASP ASVS nível 1."
+    },
+    {
+      "id": "php-deploy",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 10,
+      "name": "Deploy",
+      "tutor": "docker",
+      "project_step": "O J1 publicado num plano gratuito, com HTTPS, CI verde e README com demo.",
+      "source_ids": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "node-language",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 11,
+      "name": "Node.js",
+      "tutor": "node",
+      "project_step": "O núcleo do J1 em TypeScript com Node.js, rodando no terminal, num repositório Git novo.",
+      "source_ids": [
+        "node-docs",
+        "typescript-handbook",
+        "git-docs"
+      ],
+      "order_note": "A trilha Node repete a ordem da trilha PHP e refaz o mesmo J1 (BR-30); os motivos de cada posição estão nas etapas da trilha PHP."
+    },
+    {
+      "id": "node-http",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 12,
+      "name": "HTTP",
+      "tutor": "http",
+      "project_step": "A API JSON com o módulo http do Node, sem framework.",
+      "source_ids": [
+        "node-http",
+        "rfc-9110"
+      ]
+    },
+    {
+      "id": "node-database",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 13,
+      "name": "Banco de dados",
+      "tutor": "postgresql",
+      "project_step": "A API grava no PostgreSQL, num container Docker, com SQL escrito à mão e o driver pg; a nota registra as diferenças que você achou em relação ao MySQL.",
+      "source_ids": [
+        "postgresql-docs",
+        "node-postgres",
+        "sql-antipatterns",
+        "docker-docs"
+      ]
+    },
+    {
+      "id": "express",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 14,
+      "name": "Express",
+      "tutor": "express",
+      "project_step": "O mesmo J1 refeito em Express: rotas, middlewares e tratamento de erros.",
+      "source_ids": [
+        "express-guide",
+        "refactoring"
+      ]
+    },
+    {
+      "id": "node-tests",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 15,
+      "name": "Testes",
+      "tutor": "node",
+      "project_step": "Testes de unidade e de API, com o PostgreSQL num container.",
+      "source_ids": [
+        "node-test-runner"
+      ]
+    },
+    {
+      "id": "node-auth",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 16,
+      "name": "Autenticação",
+      "tutor": "express",
+      "project_step": "Login com senha em hash e rotas protegidas por token na API em Express.",
+      "source_ids": [
+        "owasp-authentication"
+      ]
+    },
+    {
+      "id": "node-frontend",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 17,
+      "name": "Front-end",
+      "tutor": "react",
+      "has_frontend": true,
+      "project_step": "A mesma tela React, agora apontando para a API em Express.",
+      "source_ids": [
+        "react-docs"
+      ]
+    },
+    {
+      "id": "node-docker",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 18,
+      "name": "Docker",
+      "tutor": "docker",
+      "project_step": "A API em Express, o PostgreSQL e a tela no Docker Compose.",
+      "source_ids": [
+        "docker-docs"
+      ]
+    },
+    {
+      "id": "node-security",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 19,
+      "name": "Segurança",
+      "tutor": "http",
+      "project_step": "A API em Express conferida contra o OWASP ASVS nível 1.",
+      "source_ids": [
+        "owasp-asvs"
+      ]
+    },
+    {
+      "id": "node-deploy",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 20,
+      "name": "Deploy",
+      "tutor": "docker",
+      "project_step": "O J1 em Express publicado num plano gratuito, com HTTPS, CI verde e README com demo.",
+      "source_ids": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "level_id": "mid",
+      "order": 1,
+      "name": "Padrões de projeto",
+      "project_step": "",
+      "source_ids": [
+        "gof-design-patterns"
+      ],
+      "tutor": "design-patterns"
+    },
+    {
+      "id": "clean-architecture",
+      "level_id": "mid",
+      "order": 2,
+      "name": "Clean Architecture",
+      "project_step": "",
+      "source_ids": [
+        "clean-architecture"
+      ],
+      "tutor": "clean-architecture"
+    },
+    {
+      "id": "messaging",
+      "level_id": "mid",
+      "order": 3,
+      "name": "Mensageria",
+      "project_step": "",
+      "source_ids": [
+        "rabbitmq-tutorials"
+      ],
+      "tutor": "messaging"
+    },
+    {
+      "id": "cache",
+      "level_id": "mid",
+      "order": 4,
+      "name": "Cache",
+      "project_step": "",
+      "source_ids": [
+        "redis-docs"
+      ],
+      "tutor": "cache"
+    },
+    {
+      "id": "ci-cd",
+      "level_id": "mid",
+      "order": 5,
+      "name": "CI/CD",
+      "project_step": "",
+      "source_ids": [
+        "github-actions"
+      ],
+      "tutor": "ci-cd"
+    },
+    {
+      "id": "aws",
+      "level_id": "mid",
+      "order": 6,
+      "name": "AWS",
+      "project_step": "",
+      "source_ids": [
+        "aws-docs"
+      ],
+      "tutor": "aws"
+    },
+    {
+      "id": "ddd",
+      "level_id": "senior",
+      "order": 1,
+      "name": "DDD",
+      "project_step": "",
+      "source_ids": [
+        "ddd-evans"
+      ],
+      "tutor": "ddd"
+    },
+    {
+      "id": "system-design",
+      "level_id": "senior",
+      "order": 2,
+      "name": "System design",
+      "project_step": "",
+      "source_ids": [
+        "ddia"
+      ],
+      "tutor": "system-design"
+    },
+    {
+      "id": "kubernetes",
+      "level_id": "senior",
+      "order": 3,
+      "name": "Kubernetes",
+      "project_step": "",
+      "source_ids": [
+        "kubernetes-docs"
+      ],
+      "tutor": "kubernetes"
+    },
+    {
+      "id": "observability",
+      "level_id": "senior",
+      "order": 4,
+      "name": "Observabilidade",
+      "project_step": "",
+      "source_ids": [
+        "opentelemetry-docs"
+      ],
+      "tutor": "observability"
+    }
   ],
   "sources": [
-    { "id": "sql-antipatterns", "kind": "book", "title": "SQL Antipatterns", "author": "Bill Karwin", "chapters": "", "url": null },
-    { "id": "refactoring", "kind": "book", "title": "Refactoring", "author": "Martin Fowler", "chapters": "", "url": null },
-    { "id": "gof-design-patterns", "kind": "book", "title": "Design Patterns: Elements of Reusable Object-Oriented Software", "author": "Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides", "chapters": "", "url": null },
-    { "id": "clean-architecture", "kind": "book", "title": "Clean Architecture", "author": "Robert C. Martin", "chapters": "", "url": null },
-    { "id": "ddd-evans", "kind": "book", "title": "Domain-Driven Design", "author": "Eric Evans", "chapters": "", "url": null },
-    { "id": "ddia", "kind": "book", "title": "Designing Data-Intensive Applications", "author": "Martin Kleppmann", "chapters": "", "url": null },
-
-    { "id": "php-manual", "kind": "docs", "title": "PHP Manual", "author": "The PHP Group", "chapters": "Language Reference", "url": "https://www.php.net/manual/en/" },
-    { "id": "php-pdo", "kind": "docs", "title": "PHP Manual: PDO", "author": "The PHP Group", "chapters": "PDO", "url": "https://www.php.net/manual/en/book.pdo.php" },
-    { "id": "rfc-9110", "kind": "rfc", "title": "RFC 9110: HTTP Semantics", "author": "IETF", "chapters": "seções 9 (métodos) e 15 (códigos de status)", "url": "https://www.rfc-editor.org/rfc/rfc9110" },
-    { "id": "mdn-http", "kind": "docs", "title": "MDN: HTTP", "author": "Mozilla", "chapters": "visão geral, mensagens, métodos e status", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP" },
-    { "id": "mysql-manual", "kind": "docs", "title": "MySQL 8.4 Reference Manual", "author": "Oracle", "chapters": "Tutorial e SQL Statements", "url": "https://dev.mysql.com/doc/refman/8.4/en/" },
-    { "id": "laravel-docs", "kind": "docs", "title": "Laravel: documentação", "author": "Laravel", "chapters": "Routing, Controllers, Eloquent e Migrations", "url": "https://laravel.com/docs" },
-    { "id": "laravel-testing", "kind": "docs", "title": "Laravel: Testing", "author": "Laravel", "chapters": "Getting Started, HTTP Tests e Database Testing", "url": "https://laravel.com/docs/testing" },
-    { "id": "laravel-authentication", "kind": "docs", "title": "Laravel: Authentication", "author": "Laravel", "chapters": "", "url": "https://laravel.com/docs/authentication" },
-    { "id": "phpunit-docs", "kind": "docs", "title": "PHPUnit Manual", "author": "Sebastian Bergmann", "chapters": "", "url": "https://docs.phpunit.de/" },
-    { "id": "owasp-authentication", "kind": "docs", "title": "OWASP Authentication Cheat Sheet", "author": "OWASP Foundation", "chapters": "", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" },
-    { "id": "owasp-asvs", "kind": "spec", "title": "OWASP Application Security Verification Standard (ASVS)", "author": "OWASP Foundation", "chapters": "nível 1", "url": "https://owasp.org/www-project-application-security-verification-standard/" },
-    { "id": "react-docs", "kind": "docs", "title": "React: documentação", "author": "Meta", "chapters": "Learn", "url": "https://react.dev/learn" },
-    { "id": "typescript-handbook", "kind": "docs", "title": "TypeScript Handbook", "author": "Microsoft", "chapters": "", "url": "https://www.typescriptlang.org/docs/handbook/intro.html" },
-    { "id": "tailwind-docs", "kind": "docs", "title": "Tailwind CSS: documentação", "author": "Tailwind Labs", "chapters": "", "url": "https://tailwindcss.com/docs" },
-    { "id": "docker-docs", "kind": "docs", "title": "Docker Docs: Get started", "author": "Docker", "chapters": "Get started e Compose", "url": "https://docs.docker.com/get-started/" },
-    { "id": "github-actions", "kind": "docs", "title": "GitHub Actions documentation", "author": "GitHub", "chapters": "", "url": "https://docs.github.com/en/actions" },
-    { "id": "node-docs", "kind": "docs", "title": "Node.js: documentação da API", "author": "OpenJS Foundation", "chapters": "", "url": "https://nodejs.org/api/" },
-    { "id": "node-http", "kind": "docs", "title": "Node.js: HTTP", "author": "OpenJS Foundation", "chapters": "node:http", "url": "https://nodejs.org/api/http.html" },
-    { "id": "postgresql-docs", "kind": "docs", "title": "PostgreSQL Documentation", "author": "PostgreSQL Global Development Group", "chapters": "Parte I (Tutorial) e Parte II (The SQL Language)", "url": "https://www.postgresql.org/docs/current/" },
-    { "id": "node-postgres", "kind": "docs", "title": "node-postgres", "author": "Brian Carlson", "chapters": "", "url": "https://node-postgres.com/" },
-    { "id": "express-guide", "kind": "docs", "title": "Express: guia", "author": "OpenJS Foundation", "chapters": "Routing, middleware e error handling", "url": "https://expressjs.com/en/guide/routing.html" },
-    { "id": "node-test-runner", "kind": "docs", "title": "Node.js: Test runner (node:test)", "author": "OpenJS Foundation", "chapters": "node:test", "url": "https://nodejs.org/api/test.html" },
-    { "id": "rabbitmq-tutorials", "kind": "docs", "title": "RabbitMQ Tutorials", "author": "RabbitMQ", "chapters": "", "url": "https://www.rabbitmq.com/tutorials" },
-    { "id": "redis-docs", "kind": "docs", "title": "Redis Docs", "author": "Redis", "chapters": "", "url": "https://redis.io/docs/latest/" },
-    { "id": "aws-docs", "kind": "docs", "title": "AWS Documentation", "author": "Amazon Web Services", "chapters": "", "url": "https://docs.aws.amazon.com/" },
-    { "id": "kubernetes-docs", "kind": "docs", "title": "Kubernetes Documentation", "author": "The Kubernetes Authors", "chapters": "", "url": "https://kubernetes.io/docs/home/" },
-    { "id": "opentelemetry-docs", "kind": "docs", "title": "OpenTelemetry Documentation", "author": "OpenTelemetry Authors", "chapters": "", "url": "https://opentelemetry.io/docs/" }
+    {
+      "id": "sql-antipatterns",
+      "kind": "book",
+      "title": "SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming",
+      "author": "Bill Karwin",
+      "chapters": "Jaywalking, ID Required, Keyless Entry, Index Shotgun e SQL Injection",
+      "url": "https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/"
+    },
+    {
+      "id": "refactoring",
+      "kind": "book",
+      "title": "Refactoring (2ª edição)",
+      "author": "Martin Fowler",
+      "chapters": "",
+      "url": "https://martinfowler.com/books/refactoring.html"
+    },
+    {
+      "id": "gof-design-patterns",
+      "kind": "book",
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "author": "Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides",
+      "chapters": "",
+      "url": null
+    },
+    {
+      "id": "clean-architecture",
+      "kind": "book",
+      "title": "Clean Architecture",
+      "author": "Robert C. Martin",
+      "chapters": "",
+      "url": null
+    },
+    {
+      "id": "ddd-evans",
+      "kind": "book",
+      "title": "Domain-Driven Design",
+      "author": "Eric Evans",
+      "chapters": "",
+      "url": "https://www.domainlanguage.com/ddd/"
+    },
+    {
+      "id": "ddia",
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "chapters": "",
+      "url": "https://dataintensive.net/"
+    },
+    {
+      "id": "php-manual",
+      "kind": "docs",
+      "title": "PHP Manual",
+      "author": "The PHP Group",
+      "chapters": "Language Reference",
+      "url": "https://www.php.net/manual/en/"
+    },
+    {
+      "id": "php-pdo",
+      "kind": "docs",
+      "title": "PHP Manual: PDO",
+      "author": "The PHP Group",
+      "chapters": "PDO",
+      "url": "https://www.php.net/manual/en/book.pdo.php"
+    },
+    {
+      "id": "rfc-9110",
+      "kind": "rfc",
+      "title": "RFC 9110: HTTP Semantics",
+      "author": "IETF",
+      "chapters": "seções 9 (métodos) e 15 (códigos de status)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "id": "mdn-http",
+      "kind": "docs",
+      "title": "MDN: HTTP",
+      "author": "Mozilla",
+      "chapters": "Overview of HTTP, HTTP messages, HTTP request methods e HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    },
+    {
+      "id": "mysql-manual",
+      "kind": "docs",
+      "title": "MySQL 8.4 Reference Manual",
+      "author": "Oracle",
+      "chapters": "cap. 5 (Tutorial) e 15 (SQL Statements)",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/"
+    },
+    {
+      "id": "laravel-docs",
+      "kind": "docs",
+      "title": "Laravel: documentação",
+      "author": "Laravel",
+      "chapters": "Routing, Controllers, Eloquent e Migrations",
+      "url": "https://laravel.com/php/docs"
+    },
+    {
+      "id": "laravel-testing",
+      "kind": "docs",
+      "title": "Laravel: Testing",
+      "author": "Laravel",
+      "chapters": "Getting Started, HTTP Tests e Database Testing",
+      "url": "https://laravel.com/php/docs/testing"
+    },
+    {
+      "id": "laravel-authentication",
+      "kind": "docs",
+      "title": "Laravel: Authentication",
+      "author": "Laravel",
+      "chapters": "",
+      "url": "https://laravel.com/php/docs/authentication"
+    },
+    {
+      "id": "phpunit-docs",
+      "kind": "docs",
+      "title": "PHPUnit Manual",
+      "author": "Sebastian Bergmann",
+      "chapters": "",
+      "url": "https://docs.phpunit.de/"
+    },
+    {
+      "id": "owasp-authentication",
+      "kind": "docs",
+      "title": "OWASP Authentication Cheat Sheet",
+      "author": "OWASP Foundation",
+      "chapters": "",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    },
+    {
+      "id": "owasp-asvs",
+      "kind": "spec",
+      "title": "OWASP Application Security Verification Standard (ASVS)",
+      "author": "OWASP Foundation",
+      "chapters": "nível 1",
+      "url": "https://asvs.owasp.org/"
+    },
+    {
+      "id": "react-docs",
+      "kind": "docs",
+      "title": "React: documentação",
+      "author": "Meta",
+      "chapters": "Learn",
+      "url": "https://react.dev/learn"
+    },
+    {
+      "id": "typescript-handbook",
+      "kind": "docs",
+      "title": "TypeScript Handbook",
+      "author": "Microsoft",
+      "chapters": "",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+    },
+    {
+      "id": "tailwind-docs",
+      "kind": "docs",
+      "title": "Tailwind CSS: documentação",
+      "author": "Tailwind Labs",
+      "chapters": "",
+      "url": "https://tailwindcss.com/docs"
+    },
+    {
+      "id": "docker-docs",
+      "kind": "docs",
+      "title": "Docker Docs: Learn",
+      "author": "Docker",
+      "chapters": "Get started e Docker Compose",
+      "url": "https://docs.docker.com/learn/"
+    },
+    {
+      "id": "github-actions",
+      "kind": "docs",
+      "title": "GitHub Actions documentation",
+      "author": "GitHub",
+      "chapters": "",
+      "url": "https://docs.github.com/en/actions"
+    },
+    {
+      "id": "node-docs",
+      "kind": "docs",
+      "title": "Node.js: documentação da API",
+      "author": "OpenJS Foundation",
+      "chapters": "",
+      "url": "https://nodejs.org/api/"
+    },
+    {
+      "id": "node-http",
+      "kind": "docs",
+      "title": "Node.js: HTTP",
+      "author": "OpenJS Foundation",
+      "chapters": "node:http",
+      "url": "https://nodejs.org/api/http.html"
+    },
+    {
+      "id": "postgresql-docs",
+      "kind": "docs",
+      "title": "PostgreSQL Documentation",
+      "author": "PostgreSQL Global Development Group",
+      "chapters": "Parte I (Tutorial), Parte II (The SQL Language) e cap. 8 (Data Types)",
+      "url": "https://www.postgresql.org/docs/current/"
+    },
+    {
+      "id": "node-postgres",
+      "kind": "docs",
+      "title": "node-postgres",
+      "author": "Brian Carlson",
+      "chapters": "",
+      "url": "https://node-postgres.com/"
+    },
+    {
+      "id": "express-guide",
+      "kind": "docs",
+      "title": "Express: guia",
+      "author": "OpenJS Foundation",
+      "chapters": "Routing, middleware e error handling",
+      "url": "https://expressjs.com/en/guide/routing/"
+    },
+    {
+      "id": "node-test-runner",
+      "kind": "docs",
+      "title": "Node.js: Test runner (node:test)",
+      "author": "OpenJS Foundation",
+      "chapters": "node:test",
+      "url": "https://nodejs.org/api/test.html"
+    },
+    {
+      "id": "rabbitmq-tutorials",
+      "kind": "docs",
+      "title": "RabbitMQ Tutorials",
+      "author": "RabbitMQ",
+      "chapters": "",
+      "url": "https://www.rabbitmq.com/tutorials"
+    },
+    {
+      "id": "redis-docs",
+      "kind": "docs",
+      "title": "Redis Docs",
+      "author": "Redis",
+      "chapters": "",
+      "url": "https://redis.io/docs/latest/"
+    },
+    {
+      "id": "aws-docs",
+      "kind": "docs",
+      "title": "AWS Documentation",
+      "author": "Amazon Web Services",
+      "chapters": "",
+      "url": "https://docs.aws.amazon.com/"
+    },
+    {
+      "id": "kubernetes-docs",
+      "kind": "docs",
+      "title": "Kubernetes Documentation",
+      "author": "The Kubernetes Authors",
+      "chapters": "",
+      "url": "https://kubernetes.io/docs/home/"
+    },
+    {
+      "id": "opentelemetry-docs",
+      "kind": "docs",
+      "title": "OpenTelemetry Documentation",
+      "author": "OpenTelemetry Authors",
+      "chapters": "",
+      "url": "https://opentelemetry.io/docs/"
+    },
+    {
+      "id": "pro-git",
+      "kind": "book",
+      "title": "Pro Git (2ª edição)",
+      "author": "Scott Chacon e Ben Straub",
+      "chapters": "cap. 1 (Getting Started), 2 (Git Basics) e 3 (Git Branching)",
+      "url": "https://git-scm.com/book/en/v2"
+    },
+    {
+      "id": "git-docs",
+      "kind": "docs",
+      "title": "Git: documentação de referência",
+      "author": "Git",
+      "chapters": "",
+      "url": "https://git-scm.com/docs"
+    }
   ],
   "realProjects": [
-    { "code": "J1", "level_id": "junior", "name": "Estoque e pedidos de uma distribuidora", "pitch": "API de estoque e pedidos de uma distribuidora fictícia, construída etapa por etapa, com tela, testes, CI e demo publicada em PHP com Laravel e em Node com Express.", "links": [] },
-    { "code": "P1", "level_id": "mid", "name": "Projeto real do pleno", "pitch": "", "links": [] },
-    { "code": "S1", "level_id": "senior", "name": "Projeto real do sênior", "pitch": "", "links": [] }
+    {
+      "code": "J1",
+      "level_id": "junior",
+      "name": "Estoque e pedidos de uma distribuidora",
+      "pitch": "API de estoque e pedidos de uma distribuidora fictícia, construída etapa por etapa, com tela, testes, CI e demo publicada em PHP com Laravel e em Node com Express. É a primeira fase do projeto que continua no P1 e no S1.",
+      "links": []
+    },
+    {
+      "code": "P1",
+      "level_id": "mid",
+      "name": "Distribuidora em escala (continua o J1)",
+      "pitch": "O mesmo projeto do J1, agora com arquitetura limpa, mensageria, cache, CI/CD e deploy na AWS, sem perder o que já funcionava.",
+      "links": []
+    },
+    {
+      "code": "S1",
+      "level_id": "senior",
+      "name": "Plataforma da distribuidora (continua o P1)",
+      "pitch": "O mesmo projeto, agora modelado com DDD, desenhado para escala, em Kubernetes e com observabilidade. O tutor mentor valida o projeto final.",
+      "links": []
+    }
   ]
 }

@@ -6,7 +6,7 @@ Ativado por `/tutor postgresql`; a prova, por `/tutor postgresql prova`. O proto
 |---|---|
 | Assunto | `postgresql` |
 | Carrega junto | [`sql`](sql.md) |
-| Pasta de estudo | `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | A imagem do PostgreSQL no `docker compose` (ex.: `postgres:17`); ou `SELECT version();`. |
 
 ## Etapas do mapa
@@ -25,7 +25,8 @@ Sem `llms.txt` oficial.
 ## Fontes da estante
 - PostgreSQL Documentation (PostgreSQL Global Development Group): <https://www.postgresql.org/docs/current/>
 - node-postgres (Brian Carlson): <https://node-postgres.com/>
-- Livro: SQL Antipatterns (Bill Karwin)
+- Livro: SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (Bill Karwin): <https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/>
+- Docker Docs: Learn (Docker): <https://docs.docker.com/learn/>
 
 ## O que a prova cobre
 - Tipos (inclusive `jsonb`) e restrições

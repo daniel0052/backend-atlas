@@ -74,7 +74,7 @@ function CheckRow({
         <span className="text-blueprint-text">{label}</span>
       </label>
       {hint ? (
-        <p id={`${id}-hint`} className="m-0 ml-[26px] text-caption text-blueprint-muted">
+        <p id={`${id}-hint`} className="m-0 ml-[26px] mt-1 text-small text-blueprint-muted">
           {hint}
         </p>
       ) : null}
@@ -130,20 +130,25 @@ export function ThemeDetail({
           </div>
           <StatusTag stage={stage} />
         </div>
+        {theme.order_note ? (
+          <p className="m-0 -mt-2 mb-4 text-small text-muted">
+            <span className="font-medium text-text">Por que nesta posição:</span> {theme.order_note}
+          </p>
+        ) : null}
 
         <div role="group" aria-label="No projeto e prova da etapa" className="atlas-blueprint rounded-card p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <span className="atlas-blueprint-label">
               {projectCode ? `${projectCode} · incremento ${pad(stage.number)}` : 'No projeto'}
             </span>
-            {projectDir ? <code className="font-mono text-caption text-blueprint-muted">{projectDir}</code> : null}
+            {projectDir ? <code className="atlas-blueprint-code">{projectDir}</code> : null}
           </div>
-          <p className="m-0 mt-2 text-blueprint-text">{theme.project_step || 'Definido quando o nível começar.'}</p>
+          <p className="m-0 mt-3 leading-relaxed text-blueprint-text">{theme.project_step || 'Definido quando o nível começar.'}</p>
 
           <div className="my-4 border-t border-dashed border-blueprint-line" />
 
           <span className="atlas-blueprint-label">Prova da etapa</span>
-          <ul className="m-0 mt-2 grid list-none gap-2.5 p-0">
+          <ul className="m-0 mt-3 grid list-none gap-3 p-0">
             <CheckRow
               id={`${theme.id}-project`}
               label="Incremento no projeto funcionando, com testes passando"
@@ -157,8 +162,8 @@ export function ThemeDetail({
               hint={
                 theme.tutor ? (
                   <>
-                    Rode <code className="font-mono text-blueprint-accent">{`/tutor ${theme.tutor} prova`}</code>: a IA faz as
-                    perguntas, como numa entrevista técnica.
+                    Rode <code className="atlas-blueprint-code">{`/tutor ${theme.tutor} prova`}</code>: a IA faz as perguntas,
+                    como numa entrevista técnica.
                   </>
                 ) : (
                   'O assunto do tutor sai quando o nível começar.'
@@ -173,7 +178,7 @@ export function ThemeDetail({
               hint={
                 track ? (
                   <>
-                    Guarde em <code className="font-mono text-blueprint-accent">{`${track.lab_dir}/exams/`}</code>.
+                    Guarde em <code className="atlas-blueprint-code">{`${track.lab_dir}/exams/`}</code>.
                   </>
                 ) : undefined
               }
@@ -263,7 +268,7 @@ export function ThemeDetail({
               <ul aria-label="Livros" className="m-0 grid list-none gap-2 p-0">
                 {books.map((book) => (
                   <li key={book.id} className="border-l-2 border-muted pl-3 text-small">
-                    <span className="font-medium">{book.title}</span>
+                    <span className="font-medium">{book.url ? <ExternalLink href={book.url}>{book.title}</ExternalLink> : book.title}</span>
                     <span className="block text-caption text-muted">
                       {book.author}
                       {book.chapters ? ` · ${book.chapters}` : ''}
@@ -317,7 +322,7 @@ export function ProjectDetail({
         {project.code} · {project.name}
       </h2>
       {project.pitch ? <p className="m-0 mt-2 max-w-[70ch] text-blueprint-muted">{project.pitch}</p> : null}
-      <p className="m-0 mt-3 font-mono text-caption text-blueprint-accent">
+      <p className="m-0 mt-3 font-mono text-small text-blueprint-accent">
         {PROJECT_STATUS_LABEL[progress.status]} · {progress.done} de {progress.total} etapas feitas
       </p>
 
@@ -332,20 +337,20 @@ export function ProjectDetail({
                 {group.steps.map(({ stage: step, theme }) => (
                   <li key={step.key} className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-2">
                     <span
-                      className={`font-mono text-caption ${step.status === 'todo' ? 'text-blueprint-muted' : 'text-blueprint-accent'}`}
+                      className={`font-mono text-small ${step.status === 'todo' ? 'text-blueprint-muted' : 'text-blueprint-accent'}`}
                       aria-label={STATUS_LABEL[step.status]}
                     >
                       {MARKER[step.status]} {pad(step.number)}
                     </span>
                     <span>
-                      <span className={`block text-small ${step.here ? 'font-medium' : ''} text-blueprint-text`}>{theme.name}</span>
-                      {theme.project_step ? <span className="block text-caption text-blueprint-muted">{theme.project_step}</span> : null}
+                      <span className={`block ${step.here ? 'font-medium' : ''} text-blueprint-text`}>{theme.name}</span>
+                      {theme.project_step ? <span className="block text-small text-blueprint-muted">{theme.project_step}</span> : null}
                     </span>
                   </li>
                 ))}
               </ol>
               {group.track ? (
-                <p className="m-0 mt-3 text-caption text-blueprint-muted">
+                <p className="m-0 mt-3 text-small text-blueprint-muted">
                   {link?.repo_url ? (
                     <a href={link.repo_url} target="_blank" rel="noopener noreferrer" className="text-blueprint-text underline">
                       Repositório

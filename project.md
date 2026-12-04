@@ -59,6 +59,9 @@ Eu aprendo praticando em **labs**: exercícios pequenos, um por tema (ex.: fazer
 - Cada etapa tem prova com o tutor: ligo a IA (`/tutor <assunto> prova`) e ela começa a fazer perguntas, uma por vez, como numa entrevista técnica, sobre a etapa e o meu código; eu respondo e ela corrige citando a fonte. Posso gravar um vídeo explicando a etapa; ele fica em `labs/<ferramenta>/exams/`
 - O canal de documentação (MCP ou llms.txt, oficial ou de terceiro) só busca o texto: a citação é sempre a página oficial, com a versão
 - O projeto real do nível nasce na primeira etapa e cresce a cada uma: cada etapa entrega um incremento nele, e esse incremento é a prova prática da etapa. Escopo de MVP definido na spec dele. Ele só é publicado como pronto com todas as etapas do nível feitas
+- O projeto é um só e continua de nível em nível: o J1 vira o P1, que vira o S1, no mesmo repositório (no começo do pleno, escolho qual J1 continua). Aprendo e mantenho o projeto ao mesmo tempo
+- Há tutor para todos os assuntos do roadmap e um tutor mentor, que conhece tudo, acompanha o projeto e valida o projeto final do sênior
+- Na pasta de estudo, além de exercícios, projetos e provas, há `theory/` para os meus resumos
 - Duas trilhas, uma por vez: primeiro PHP (PHP puro, depois Laravel), depois Node (Node puro, depois Express). As duas constroem o mesmo projeto real, e o front-end de apoio entra como etapa de cada trilha
 - Custo zero: tudo o que uso tem plano gratuito. A IA recomenda a hospedagem gratuita e confere as condições na hora do deploy, porque os planos mudam; na AWS (pleno), só o nível gratuito, com alerta de cobrança
 - Projeto real nunca usa dados pessoais reais nem marca de empresa real; dados de exemplo são fictícios

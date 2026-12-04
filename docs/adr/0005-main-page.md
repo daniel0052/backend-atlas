@@ -13,7 +13,7 @@ stories: [US-03, US-04, US-08]
 O estudante quer uma página principal com um caderno de anotações, a estrada do roadmap mostrando onde ele está e os livros de referência. Ela deve ser um HTML ou React, salvar no localStorage e exportar quando for preciso (R-26). As sugestões de Q-24 a Q-30 foram aceitas: React, primeira versão escrita pela IA, conteúdo-base versionado, estado no navegador, export público do progresso e privado do caderno, execução local. O tutor roda no terminal e o GitHub só vê arquivos, então nenhum dos dois enxerga o localStorage (BR-31, BR-32, BR-33).
 
 ## Decisão
-1. **Stack:** React + Vite + TypeScript + Tailwind CSS, em `app/`, com testes em Vitest (o executor de testes do Vite). Roda com `npm run dev`; sem GitHub Pages nem CI na primeira versão.
+1. **Stack:** React + Vite + TypeScript + Tailwind CSS, em `app/`, com testes em Vitest (o executor de testes do Vite). Roda com `npm run dev` e é publicada no GitHub Pages a cada push na `main`, por um workflow que roda os testes antes (R-55, 2026-12-03). O estado continua só no navegador de quem abre.
 2. **Conteúdo-base:** `data/roadmap.json`, mantido pela IA (US-03). O app importa o arquivo direto da pasta `data/`; no Vite, isso pede liberar a pasta pai em `server.fs.allow`.
 3. **Estado do estudante:** fica no localStorage, em três chaves com a versão do formato no nome. Nada vai para servidor.
    - `atlas:v1:progress`: status, prova da etapa (incremento, prova com o tutor, vídeo), datas, notas e leitura dos livros;
@@ -47,7 +47,7 @@ O estudante quer uma página principal com um caderno de anotações, a estrada 
 - **O visual padrão do Tailwind**, a primeira proposta. Rejeitada pelo estudante: ele quer um design próprio, tecnológico e animado.
 - **Só o README, com a estrada em Mermaid.** Rejeitada: não dá para escrever o caderno nem marcar status direto na página.
 - **IndexedDB no lugar do localStorage.** Rejeitada por ora: o volume é pequeno (texto), e o localStorage é mais simples. O limite do navegador, em geral perto de 5 MB, cabe muitos anos de anotações; se apertar, a troca fica isolada na camada de armazenamento.
-- **Publicar no GitHub Pages.** Adiada (Q-30): exige um workflow de deploy, e o Atlas não tem CI. Pode vir numa versão seguinte, mostrando o `data/progress.json`.
+- **Publicar no GitHub Pages.** Adiada na Q-30 e adotada em 2026-12-03 (R-55), para abrir a página sem rodar nada na máquina. O localStorage é por navegador e por endereço: o progresso salvo em `localhost` não aparece no Pages, e vice-versa; o export e o import levam de um para o outro.
 - **Um servidor para guardar o estado.** Rejeitada: foge do repositório mínimo e não é preciso para uma pessoa só.
 
 ## Consequências

@@ -6,7 +6,7 @@ Ativado por `/tutor react`; a prova, por `/tutor react prova`. O protocolo (esca
 |---|---|
 | Assunto | `react` |
 | Carrega junto | [`typescript`](typescript.md), [`tailwind`](tailwind.md) |
-| Pasta de estudo | `labs/php/` e `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `react` no `package.json` da tela. |
 
 ## Etapas do mapa

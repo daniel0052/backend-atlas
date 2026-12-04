@@ -6,7 +6,7 @@ Ativado por `/tutor sql`; a prova, por `/tutor sql prova`. O protocolo (escada d
 |---|---|
 | Assunto | `sql` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/php/` e `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | A versão do banco da trilha: a imagem do `docker compose` (MySQL na trilha PHP, PostgreSQL na Node). |
 
 ## Etapas do mapa

@@ -17,6 +17,17 @@ Um arquivo por ferramenta ou conteúdo, ativado pelo comando `/tutor <assunto> [
 | [`docker`](docker.md) | — | `llms.txt` do Docker Docs |
 | [`git`](git.md) | — | Documentação do Git |
 | [`http`](http.md) | — | RFCs no RFC Editor |
+| [`design-patterns`](design-patterns.md) | — | Livro Design Patterns (GoF), pelo capítulo do padrão |
+| [`clean-architecture`](clean-architecture.md) | `design-patterns` | Livro Clean Architecture, pelo capítulo |
+| [`messaging`](messaging.md) | `docker` | Tutoriais e documentação do RabbitMQ |
+| [`cache`](cache.md) | `docker` | `llms.txt` do Redis |
+| [`ci-cd`](ci-cd.md) | `git`, `docker` | `llms.txt` do GitHub Docs |
+| [`aws`](aws.md) | `docker` | `llms.txt` da documentação da AWS |
+| [`ddd`](ddd.md) | `clean-architecture` | Livro Domain-Driven Design, pelo capítulo |
+| [`system-design`](system-design.md) | `cache`, `messaging` | Livro Designing Data-Intensive Applications, pelo capítulo |
+| [`kubernetes`](kubernetes.md) | `docker` | Documentação do Kubernetes |
+| [`observability`](observability.md) | `docker` | `llms.txt` do OpenTelemetry |
+| [`mentor`](mentor.md) | `php`, `laravel`, `node`, `express`, `sql`, `mysql`, `postgresql`, `react`, `typescript`, `tailwind`, `docker`, `git`, `http`, `design-patterns`, `clean-architecture`, `messaging`, `cache`, `ci-cd`, `aws`, `ddd`, `system-design`, `kubernetes`, `observability` | Os canais de cada tutor que carrega |
 
 Canais conferidos em 2026-12-03 (T-12). Eles mudam rápido: confira de novo ao trocar de versão, com a pergunta de teste de cada tutor.
 

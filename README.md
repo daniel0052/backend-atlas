@@ -30,18 +30,26 @@ O mapa, a estrada (onde estou), o progresso, o caderno e a estante de livros fic
 - **Estante:** livros, com o status de leitura, e referências (documentação oficial e RFCs), separados.
 - **Backup e export:** o progresso vai para `data/progress.json`, que é público e eu commito; o caderno vai para `labs/notebook.json`, que é privado e fica fora do git. A página avisa quando o último export passa de 7 dias.
 
-> O `data/roadmap.json` ainda é um exemplo mínimo; o conteúdo de verdade, com as fontes conferidas, é a US-03 (tarefas T-07 a T-09).
+> O júnior do `data/roadmap.json` está conferido nas duas trilhas, com cada fonte aberta e a ordem ajustada pela pesquisa de vagas (T-07 e T-08). O pleno e o sênior têm só etapas e fontes até cada nível começar (T-09).
 
 ## Progresso
 > Em construção: resumo de `data/progress.json`, o último export da página (US-04, tarefa T-10).
 
 ## Regras
-> Em construção: US-03 (tarefa T-06). Até lá, as regras valem pelo [`AGENTS.md`](AGENTS.md).
+- **Tutoria:** a IA ensina, mas não escreve o meu código nem os meus testes. Quando travo, ela dá uma pista, depois a direção e, só se eu pedir de novo, um trecho mínimo fora do meu código. Para estudar um assunto, rodo `/tutor <assunto>` (ex.: `/tutor php`). O protocolo completo está no [`AGENTS.md`](AGENTS.md).
+- **Fontes:** só documentação oficial (incluindo RFCs) e livros com título, autor e capítulo, conferidos antes de entrar no mapa. Vídeos, cursos e artigos ficam fora. Quando a IA diverge da fonte, vale a fonte, e a divergência vira a nota da etapa.
+- **Duas trilhas, uma etapa por vez:** primeiro PHP (PHP puro, depois Laravel), depois Node (Node puro, depois Express). Em cada trilha, a linguagem vem antes do framework. Só uma etapa fica "estudando" por vez.
+- **Projeto real que cresce:** o J1 nasce na primeira etapa e ganha um incremento a cada uma, nas duas trilhas.
+- **Quando uma etapa está feita:** o incremento funciona no J1 com testes passando, passei na prova com o tutor (`/tutor <assunto> prova`: de 6 a 8 perguntas, 3 de cada 4 certas sem ajuda) e escrevi a nota. O vídeo explicando a etapa é opcional.
+- **Limite:** de 1 a 3 semanas por etapa, sem calendário fixo. Estourou: paro, anoto o que faltou e sigo; a etapa volta para "a fazer" e precisa ficar feita antes de o J1 ficar pronto.
+- **Custo zero:** só ferramentas e planos gratuitos; a hospedagem gratuita é conferida na hora do deploy.
+- **Pastas de estudo:** `labs/php/` e `labs/node/`, cada uma com `exercises/`, `projects/` e `exams/`, fora do git.
+- **Página e export:** a página roda com `npm run dev` em `app/` e guarda tudo no navegador. Exporto o progresso para `data/progress.json` (público, vai no commit) e o caderno para `labs/notebook.json` (privado). A página avisa quando o último export passa de 7 dias.
 
 ## Escopo
 **Nesta versão:** pesquisa de mercado e relatório (US-01), conferência da stack (US-02), mapa e regras (US-03), progresso por tema e export (US-04), a página principal (US-08), regras de tutoria para agentes de IA (US-05), o projeto real do júnior, J1: estoque e pedidos de uma distribuidora (US-06), e o comando `/tutor`, com um tutor por ferramenta ou conteúdo (US-07).
 
-**Fora:** labs no repositório, CI no Atlas, publicar a página no GitHub Pages, aulas e apostilas, vídeos, cursos e artigos como fonte, metas por data, NestJS, Angular e Next.js na primeira versão e, por enquanto, o mercado internacional.
+**Fora:** labs no repositório, aulas e apostilas, vídeos, cursos e artigos como fonte, metas por data, NestJS, Angular e Next.js na primeira versão e, por enquanto, o mercado internacional.
 
 ## Stack e arquitetura
 | Item | Escolha | Decisão |
@@ -68,6 +76,6 @@ npm run dev
 Os testes da página rodam com `npm test`, e `npm run build` confere os tipos e gera a versão final, tudo dentro de `app/`. Os labs rodam na minha máquina, com Docker, em `labs/<ferramenta>/`. Para estudar um assunto, abro o agente de IA no Atlas e rodo `/tutor <assunto>`; para a prova da etapa, `/tutor <assunto> prova` ([tutores](tutors/README.md)). Os testes de fumaça de cada história estão em [`docs/plan.md`](docs/plan.md).
 
 ## Status
-Fase 0, estrutura mínima: a página principal (US-08), o protocolo de tutoria (US-05) e o comando `/tutor` com os tutores (US-07) estão prontos; falta testar o `/tutor` num agente (T-15 e T-03). Próxima história: US-03 (o mapa de verdade, que troca o exemplo). Tarefas em [`docs/tasks.md`](docs/tasks.md), especificação em [`docs/spec.md`](docs/spec.md) e resumo em [`docs/dashboard.md`](docs/dashboard.md).
+Fase 0, estrutura mínima: a página principal (US-08), o protocolo de tutoria (US-05) e o comando `/tutor` com os tutores (US-07) estão prontos; a trilha PHP do mapa está conferida. A [pesquisa de vagas do Sul](research/2026-12-south-region.md) (T-04) confirmou a stack: no recorte júnior + pleno, PHP e Laravel lideram, seguidos de Node.js, com React, PostgreSQL e MySQL. O júnior do mapa está conferido nas duas trilhas, com o Git já na etapa 1 e o Docker na etapa de banco (T-08). Próximo passo: começar a etapa 1 (PHP), com o J1 (T-11) e o `/tutor php` (T-15). Tarefas em [`docs/tasks.md`](docs/tasks.md), especificação em [`docs/spec.md`](docs/spec.md) e resumo em [`docs/dashboard.md`](docs/dashboard.md).
 
 Criado com a [Forja](https://github.com/daniel0052/forja).

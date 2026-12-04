@@ -110,6 +110,9 @@ describe('página principal (US-08)', () => {
     expect(within(detail).getByRole('heading', { name: 'Testes' })).toBeTruthy()
     expect(within(detail).getByText(/Etapa 5 · Júnior · PHP → Laravel/)).toBeTruthy()
 
+    // US-03.AC-5: a etapa fora da ordem do roadmap.sh diz o motivo
+    expect(within(detail).getByText(/O roadmap.sh põe testes depois de CI\/CD/)).toBeTruthy()
+
     const blueprint = within(detail).getByRole('group', { name: 'No projeto e prova da etapa' })
     expect(blueprint.className).toContain('atlas-blueprint')
     expect(within(blueprint).getByText(/Testes de unidade e de API no J1/)).toBeTruthy()
@@ -120,14 +123,14 @@ describe('página principal (US-08)', () => {
     }
 
     const link = within(detail).getByRole('link', { name: /Laravel: Testing/ })
-    expect(link.getAttribute('href')).toBe('https://laravel.com/docs/testing')
+    expect(link.getAttribute('href')).toBe('https://laravel.com/php/docs/testing')
     expect(link.getAttribute('rel')).toContain('noopener')
     expect(within(detail).getByLabelText('Status da etapa')).toBeTruthy()
     expect(within(detail).getByLabelText('Nota da etapa')).toBeTruthy()
 
     detail = await openStage(user, /^3\. Banco de dados/)
     const books = within(detail).getByRole('list', { name: 'Livros' })
-    expect(within(books).getByText('SQL Antipatterns')).toBeTruthy()
+    expect(within(books).getByRole('link', { name: /^SQL Antipatterns, Volume 1/ })).toBeTruthy()
     const references = within(detail).getByRole('list', { name: 'Referências' })
     expect(within(references).getByRole('link', { name: /MySQL 8.4 Reference Manual/ })).toBeTruthy()
   })
@@ -217,10 +220,12 @@ describe('página principal (US-08)', () => {
   it('separa a estante em livros, com status de leitura, e referências', async () => {
     const { user } = setup()
     const books = screen.getByRole('region', { name: 'Livros' })
-    const book = within(books).getByRole('listitem', { name: 'SQL Antipatterns' })
+    const title = 'SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming'
+    const book = within(books).getByRole('listitem', { name: title })
     expect(within(book).getByText('Bill Karwin')).toBeTruthy()
     expect(within(book).getByText(/Banco de dados/)).toBeTruthy()
-    await user.selectOptions(within(book).getByLabelText('Leitura: SQL Antipatterns'), 'read')
+    expect(within(book).getByRole('link', { name: title }).getAttribute('href')).toBe('https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/')
+    await user.selectOptions(within(book).getByLabelText(`Leitura: ${title}`), 'read')
     const progress = stored(KEYS.progress) as { reading: Array<{ source_id: string; status: string }> }
     expect(progress.reading).toContainEqual({ source_id: 'sql-antipatterns', status: 'read' })
 

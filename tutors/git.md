@@ -6,7 +6,7 @@ Ativado por `/tutor git`; a prova, por `/tutor git prova`. O protocolo (escada d
 |---|---|
 | Assunto | `git` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/php/` e `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `git --version`. |
 
 ## Etapas do mapa

@@ -6,7 +6,7 @@ Ativado por `/tutor tailwind`; a prova, por `/tutor tailwind prova`. O protocolo
 |---|---|
 | Assunto | `tailwind` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/php/` e `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `tailwindcss` no `package.json` (a v3 e a v4 configuram de jeitos diferentes). |
 
 ## Etapas do mapa

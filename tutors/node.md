@@ -6,7 +6,7 @@ Ativado por `/tutor node`; a prova, por `/tutor node prova`. O protocolo (escada
 |---|---|
 | Assunto | `node` |
 | Carrega junto | [`typescript`](typescript.md) |
-| Pasta de estudo | `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `engines.node` no `package.json`, o `.nvmrc`, ou `node -v`. |
 
 ## Etapas do mapa
@@ -24,6 +24,7 @@ A lista viva é o campo `tutor` de cada etapa em `data/roadmap.json`.
 ## Fontes da estante
 - Node.js: documentação da API (OpenJS Foundation): <https://nodejs.org/api/>
 - TypeScript Handbook (Microsoft): <https://www.typescriptlang.org/docs/handbook/intro.html>
+- Git: documentação de referência (Git): <https://git-scm.com/docs>
 - Node.js: Test runner (node:test) (OpenJS Foundation): <https://nodejs.org/api/test.html>
 
 ## O que a prova cobre

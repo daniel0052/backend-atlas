@@ -6,7 +6,7 @@ Ativado por `/tutor mysql`; a prova, por `/tutor mysql prova`. O protocolo (esca
 |---|---|
 | Assunto | `mysql` |
 | Carrega junto | [`sql`](sql.md) |
-| Pasta de estudo | `labs/php/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | A imagem do MySQL no `docker compose` (ex.: `mysql:8.4`); ou `SELECT VERSION();`. |
 
 ## Etapas do mapa
@@ -24,7 +24,8 @@ Sem canal para IA. O site recusa acesso automatizado (403 em 2026-12-03): se o a
 ## Fontes da estante
 - MySQL 8.4 Reference Manual (Oracle): <https://dev.mysql.com/doc/refman/8.4/en/>
 - PHP Manual: PDO (The PHP Group): <https://www.php.net/manual/en/book.pdo.php>
-- Livro: SQL Antipatterns (Bill Karwin)
+- Livro: SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (Bill Karwin): <https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/>
+- Docker Docs: Learn (Docker): <https://docs.docker.com/learn/>
 
 ## O que a prova cobre
 - Tipos de coluna e conjunto de caracteres (`utf8mb4`)

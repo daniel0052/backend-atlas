@@ -6,7 +6,7 @@ Ativado por `/tutor typescript`; a prova, por `/tutor typescript prova`. O proto
 |---|---|
 | Assunto | `typescript` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `typescript` no `package.json`; ou `npx tsc --version`. |
 
 ## Etapas do mapa

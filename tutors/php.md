@@ -6,7 +6,7 @@ Ativado por `/tutor php`; a prova, por `/tutor php prova`. O protocolo (escada d
 |---|---|
 | Assunto | `php` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/php/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `require.php` no `composer.json` do projeto; ou `php -v`, rodado pelo estudante. |
 
 ## Etapas do mapa
@@ -24,6 +24,8 @@ Sem `llms.txt` nem MCP oficial.
 
 ## Fontes da estante
 - PHP Manual (The PHP Group): <https://www.php.net/manual/en/>
+- Livro: Pro Git (2ª edição) (Scott Chacon e Ben Straub): <https://git-scm.com/book/en/v2>
+- Git: documentação de referência (Git): <https://git-scm.com/docs>
 
 ## O que a prova cobre
 - Tipos, classes, interfaces, enums e propriedades readonly

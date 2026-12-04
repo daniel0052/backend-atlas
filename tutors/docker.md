@@ -6,7 +6,7 @@ Ativado por `/tutor docker`; a prova, por `/tutor docker prova`. O protocolo (es
 |---|---|
 | Assunto | `docker` |
 | Carrega junto | nada |
-| Pasta de estudo | `labs/php/` e `labs/node/` (`exercises/`, `projects/` e `exams/`) |
+| Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | `docker --version` e `docker compose version`, rodados pelo estudante. |
 
 ## Etapas do mapa
@@ -26,7 +26,7 @@ A lista viva é o campo `tutor` de cada etapa em `data/roadmap.json`.
 O deploy gratuito também passa por este tutor: a IA recomenda um plano gratuito e confere as condições na hora (BR-35).
 
 ## Fontes da estante
-- Docker Docs: Get started (Docker): <https://docs.docker.com/get-started/>
+- Docker Docs: Learn (Docker): <https://docs.docker.com/learn/>
 - GitHub Actions documentation (GitHub): <https://docs.github.com/en/actions>
 
 ## O que a prova cobre
