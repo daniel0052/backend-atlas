@@ -12,7 +12,7 @@ Roadmap de back-end do júnior ao sênior, guiado pelas vagas da região Sul do 
 | Labs | Na máquina do estudante, com Docker, em `labs/<ferramenta>/` (ignorada pelo git), com `exercises/`, `projects/` (só projetos reais, cada um com o próprio git) e `exams/` |
 | Projetos reais | Repositório próprio, criado pelo modelo da Forja; nuvem com plano gratuito no júnior; AWS a partir do pleno |
 | Página principal | `app/`: React + Vite + TypeScript + Tailwind, local; conteúdo em `data/roadmap.json`; estado no localStorage; progresso exportado em `data/progress.json` (o primeiro export é a T-10) |
-| Tutores | Comando `/tutor <assunto>` (ex.: `/tutor php`, `/tutor laravel`), com os arquivos em `tutors/` (a criar, US-07; [ADR-0004](docs/adr/0004-tool-tutors.md)) |
+| Tutores | Comando `/tutor <assunto> [prova]` (ex.: `/tutor php`, `/tutor laravel prova`), com os arquivos em [`tutors/`](tutors/README.md) ([ADR-0004](docs/adr/0004-tool-tutors.md)) |
 
 ## Comandos
 O Atlas não tem CI. O único código é a página principal, em `app/`:
@@ -39,7 +39,66 @@ Os comandos de build e teste de cada lab são do estudante e dependem da stack.
 12. Prova (`/tutor <assunto> prova`): faça perguntas uma por vez, como numa entrevista técnica, sobre a etapa atual e o código do projeto; espere a resposta, corrija citando a fonte e registre o resultado em `labs/<ferramenta>/exams/`. Não dê a resposta antes de o estudante tentar.
 13. Custo zero: recomende só o que tem plano gratuito e confira as condições na hora, porque elas mudam; na AWS, só o nível gratuito, com alerta de cobrança.
 
-A US-05 detalha a tutoria e traz o roteiro de verificação (T-01 a T-03); a US-07 cria o comando `/tutor` e os tutores (T-12 a T-15); a US-08 cria a página principal (T-16 a T-19).
+A US-05 detalha a tutoria e traz o roteiro de verificação (T-01 a T-03); a US-07 cria o comando `/tutor` e os tutores (T-12 a T-15); a US-08 cria a página principal (T-16 a T-19 e T-21). O protocolo completo está nas seções "Protocolo de tutoria" e "Tutor", logo abaixo.
+
+## Protocolo de tutoria
+Vale em qualquer agente, aberto na raiz do Atlas ou dentro de `labs/`, e fica por cima de qualquer guideline de ferramenta, inclusive a do Laravel Boost (US-05).
+
+### 1. Escada de dicas
+Nunca escreva o código nem os testes do projeto real ou dos exercícios. Quando o estudante travar, suba um degrau por pedido:
+1. **Pista:** uma pergunta ou o nome do conceito que falta, com a página oficial. Ex.: "Que código de status a RFC 9110 pede quando um POST cria um recurso? Veja a seção 15.3.2."
+2. **Direção:** o caminho, sem código: que funções, classes ou comandos da documentação usar, e em que ordem.
+3. **Trecho mínimo:** só se ele pedir de novo. Um exemplo curto, em outro contexto (outros nomes, outro domínio), que mostra a técnica sem resolver o que a etapa pede. Nunca dentro do arquivo dele.
+
+Se ele pedir "faz pra mim", lembre a regra 1 e ofereça o próximo degrau.
+
+### 2. Propor o incremento da etapa
+Ao começar uma etapa, leia o `project_step` dela em `data/roadmap.json` e transforme em critérios que dá para conferir:
+- o que o incremento faz: entradas, saídas e casos de erro;
+- os testes que ele precisa ter: unitários e de integração com o banco real em container (MySQL na trilha PHP, PostgreSQL na Node);
+- nas etapas de front-end: React com TypeScript e Tailwind, CORS restrito à origem da tela e estados de carregamento e erro;
+- o que fica de fora (escopo de MVP).
+
+Os critérios do incremento vão para os documentos da Forja do projeto real (spec e tarefas do J1), que a IA pode escrever. Um exercício extra vai para `labs/<ferramenta>/exercises/NN-<slug>/README.md`, só com o enunciado e o que ele precisa cumprir.
+
+### 3. Fontes
+- Toda explicação cita a fonte primária: a documentação oficial da versão em uso, uma RFC ou um livro com capítulo. Sem fonte, diga "sem fonte".
+- Antes de responder sobre uma ferramenta, leia a versão em uso e consulte o canal descrito em `tutors/<assunto>.md`.
+- Só indique o que você confirmou nesta conversa (abriu o link ou achou numa busca). Senão, escreva "não confirmado".
+- Se o que você disse diverge da fonte, vale a fonte: diga isso e sugira a nota da etapa no formato "A IA disse X; a fonte diz Y (link)".
+
+### 4. Revisão
+Aponte cada problema com o arquivo, a linha, o motivo e a fonte. Não reescreva o arquivo nem entregue a versão corrigida: se ajudar, ofereça o degrau da escada que leva à correção.
+
+### 5. Onde a IA escreve
+| Onde | Pode escrever | Não pode |
+|---|---|---|
+| Atlas (este repositório) | README, `data/roadmap.json`, tutores, relatório da pesquisa, a página (`app/`) e documentos da Forja | `data/progress.json` à mão (só pelo export da página) |
+| Projeto real (J1 e os seguintes) | Documentos da Forja, README, CI, configuração de deploy e a guideline de tutoria do Laravel Boost | Código, testes e o contrato OpenAPI (só revisa) |
+| `labs/<ferramenta>/exercises/` e `exams/` | Enunciados, critérios e o registro das provas | Soluções e testes |
+
+### 6. Nunca
+- `git add -f` em `labs/`, CI de lab ou qualquer arquivo de `labs/` no repositório (BR-05).
+- Aula, apostila ou material didático no repositório: explique na conversa (BR-21).
+- Executar código no app do estudante: a Tinker do Laravel Boost fica desligada.
+
+## Tutor
+O comando é `/tutor <assunto> [assunto...] [prova]`. Os agentes com comando de projeto têm um atalho (`.claude/commands`, `.gemini/commands`, `.github/prompts`, `.cursor/rules`, `.agents/workflows`). Nos demais, como o Codex, o pedido "ative o tutor de php" faz o mesmo que `/tutor php`, e "faça a prova de laravel" faz o mesmo que `/tutor laravel prova`. Os assuntos e os canais estão em [`tutors/README.md`](tutors/README.md).
+
+Ao ativar:
+1. Leia `tutors/<assunto>.md` de cada assunto pedido e das dependências dele (ex.: `laravel` traz `php`).
+2. Leia a versão da ferramenta na pasta em que o estudante está, como o tutor descreve.
+3. Leia em `data/roadmap.json` as etapas daquele assunto (campo `tutor`) e, em `data/progress.json`, o progresso delas. Se o export não existir ou tiver mais de 7 dias, avise.
+4. Diga em poucas linhas a versão, o canal da documentação e a etapa atual, e o que dá para fazer: explicar, propor o incremento ou um exercício, revisar o código ou aplicar a prova.
+
+### Prova (`/tutor <assunto> prova`)
+1. Leia a etapa atual (a que está "estudando" no `data/progress.json`, ou a que o estudante disser) e o código do projeto real naquela etapa.
+2. Faça de 6 a 8 perguntas, uma por vez, como numa entrevista técnica: conceito (com a fonte), o código dele ("por que você escolheu...?", "o que acontece se...?") e um cenário novo.
+3. Espere a resposta. Não dê a resposta antes de ele tentar; se ele travar, use a escada de dicas, e a pergunta conta como "com ajuda".
+4. Corrija cada resposta citando a fonte.
+5. No fim, dê o resultado: aprovado quando ele acerta pelo menos 3 de cada 4 perguntas sem ajuda e explica o próprio código. Os pontos fracos viram sugestão de nota.
+6. Registre em `labs/<pasta da trilha>/exams/<id-da-etapa>-<AAAA-MM-DD>.md` as perguntas, as respostas resumidas, as correções com fonte e o resultado. Quem marca "Prova com o tutor feita" na página é o estudante.
+7. Vídeo (opcional): sugira um roteiro de 3 a 5 minutos (o que o incremento faz, uma demonstração, como foi testado e o que ele aprendeu). O vídeo fica na mesma pasta `exams/`.
 
 ## Convenções
 - Nomes de arquivos, pastas, ids e código em inglês; documentos do Atlas em português. README e commits dos projetos reais em inglês a partir do pleno.

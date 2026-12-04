@@ -13,7 +13,7 @@ stories: [US-05, US-07]
 O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo responde de memória, e a memória fica velha: as APIs mudam a cada versão. O estudante quer usar a LLM como tutora, ativada por um comando por ferramenta ou conteúdo, por exemplo o tutor de PHP com Laravel ou só de PHP (Q-18). Se a ferramenta tem tutor próprio, ele é usado; se não, criamos um para a LLM ser precisa e ensinar o conteúdo corretamente (Q-19, BR-26). O canal só busca o texto, e a citação é sempre a página oficial com a versão (BR-27).
 
 ## Decisão
-1. **Um comando com argumento:** `/tutor <assunto> [assunto...]`. O assunto pode ser uma ferramenta (`php`, `laravel`, `express`, `react`, `mysql`) ou um conteúdo (`http`, `sql`, `git`; `system-design` a partir do pleno). Exemplos: `/tutor php`, `/tutor laravel`, `/tutor http`.
+1. **Um comando com argumento:** `/tutor <assunto> [assunto...] [prova]`; com `prova` no fim, a IA aplica a prova da etapa (BR-29, R-49). O assunto pode ser uma ferramenta (`php`, `laravel`, `express`, `react`, `mysql`) ou um conteúdo (`http`, `sql`, `git`; `system-design` a partir do pleno). Exemplos: `/tutor php`, `/tutor laravel`, `/tutor http`.
 2. **Um arquivo neutro por assunto:** `tutors/<assunto>.md`, que funciona em qualquer agente. Ele traz:
    - os temas do mapa que cobre;
    - as dependências (ex.: `laravel` carrega `php`);
@@ -26,8 +26,8 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
    1. lê a versão da ferramenta na pasta em que o estudante está;
    2. confere o canal da documentação;
    3. mostra os temas (de `data/roadmap.json`) e o progresso (de `data/progress.json`, o último export) daquele assunto;
-   4. oferece explicar um tema, propor um exercício (em `exercises/`), aplicar uma prova (em `exams/`) ou revisar código.
-   Projeto real só entra em `projects/` quando os temas do nível estão feitos (BR-12).
+   4. oferece explicar um tema, propor o incremento da etapa no projeto real ou um exercício (em `exercises/`), aplicar a prova (registrada em `exams/`) ou revisar código.
+   Em `projects/` fica só o projeto real do nível, que nasce na primeira etapa e cresce a cada uma (BR-12, R-45). O passo a passo, inclusive o da prova, está no `AGENTS.md`.
 5. **Ordem de preferência do canal:**
    1. tutor ou MCP oficial da ferramenta;
    2. `llms.txt` oficial;
@@ -37,7 +37,7 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
 7. **Tutor próprio da ferramenta:** quando existir, o `/tutor` daquele assunto o chama por baixo das regras de tutoria. Hoje nenhuma ferramenta da stack tem um: o Angular tinha (`ai_tutor`), mas saiu da stack.
 8. **Ferramentas que executam código ficam desligadas:** no Laravel Boost, a Tinker (que executa PHP qualquer dentro do app) não é ativada; ficam a busca na documentação e as ferramentas de leitura. Quem roda o código do exercício é o estudante (BR-01), e nada executa sem ele ver. O `.mcp.json` só tem canais públicos, sem segredo, porque vai para o GitHub ([`security.md`](../security.md)).
 
-### Canais por ferramenta (levantamento de 2026-12-02)
+### Canais por ferramenta (levantamento de 2026-12-02, conferido de novo em 2026-12-03)
 | Ferramenta | Canal | De quem | Tutor |
 |---|---|---|---|
 | PHP | `php.net/manual` direto; Context7 de reserva | Oficial (sem `llms.txt` nem MCP) | Nosso |
@@ -48,10 +48,10 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
 | PostgreSQL | `postgresql.org/docs`; pg-aiguide (MCP de busca no manual) | Página oficial; MCP de terceiro | Nosso |
 | React | `react.dev/llms.txt` | Oficial | Nosso, com o `llms.txt` |
 | TypeScript | Handbook em `typescriptlang.org`; nenhum `llms.txt` oficial encontrado | Oficial (só a página) | Nosso |
-| Tailwind CSS | `tailwindcss.com/docs`; `llms.txt` não confirmado | Oficial (só a página) | Nosso |
+| Tailwind CSS | `tailwindcss.com/docs`; sem `llms.txt` (conferido em 2026-12-03) | Oficial (só a página) | Nosso |
 | Docker | `docs.docker.com/llms.txt` e páginas em `.md` | Oficial | Nosso, com o `llms.txt` |
-| HTTP, HTML, CSS, JS | MCP do MDN (experimental); RFCs no `rfc-editor.org` | Oficial | Nosso, com o MCP do MDN e as RFCs |
-| Git e GitHub | `git-scm.com/docs` e `docs.github.com`; canal para IA não verificado | Oficial (só a página) | Nosso |
+| HTTP, HTML, CSS, JS | MCP remoto do MDN (`mcp.mdn.mozilla.net`, experimental: guarda as consultas e aceita um cabeçalho que desliga a análise de uso); RFCs no `rfc-editor.org` | Oficial | Nosso, com o MCP do MDN (no `.mcp.json`) e as RFCs |
+| Git e GitHub | `git-scm.com/docs` (sem `llms.txt`) e `docs.github.com/llms.txt` | Oficial | Nosso, com o `llms.txt` do GitHub |
 | AWS (pleno) | AWS Documentation MCP Server (awslabs) ou AWS Knowledge MCP (remoto) | Oficial | Nosso, com o MCP da AWS |
 
 ## Alternativas consideradas
@@ -63,6 +63,6 @@ O problema do projeto é estudar com IA sem saber se ela ensina certo. O modelo 
 
 ## Consequências
 - Cada agente tem o próprio formato de comando e de configuração de MCP (o Claude Code lê `.mcp.json` na raiz; o Cursor, `.cursor/mcp.json`). A US-07 confere o formato de cada um ao criar os atalhos.
-- O Laravel Boost é dependência de desenvolvimento de cada app Laravel: fica dentro de `labs/laravel/`, não no Atlas.
+- O Laravel Boost é dependência de desenvolvimento de cada app Laravel: fica dentro do app, em `labs/php/projects/j1/`, não no Atlas. A guideline de tutoria a copiar para `.ai/guidelines/` está em `tutors/laravel-boost-guideline.md`.
 - O MCP do MDN é experimental e pode sair do ar, e os canais mudam rápido. Cada tutor ganha uma pergunta de teste (US-07.AC-13), repetida ao trocar de versão.
 - Exercícios e provas criados pelo tutor ficam em `labs/`, fora do git: o histórico do estudo fica só na máquina, e o progresso público fica no README.

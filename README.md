@@ -65,9 +65,9 @@ npm install
 npm run dev
 ```
 
-Os testes da página rodam com `npm test`, e `npm run build` confere os tipos e gera a versão final, tudo dentro de `app/`. Os labs rodam na minha máquina, com Docker, em `labs/<ferramenta>/`. Para estudar um assunto, abro o agente de IA no Atlas e rodo `/tutor <assunto>` (a criar, US-07). Os testes de fumaça de cada história estão em [`docs/plan.md`](docs/plan.md).
+Os testes da página rodam com `npm test`, e `npm run build` confere os tipos e gera a versão final, tudo dentro de `app/`. Os labs rodam na minha máquina, com Docker, em `labs/<ferramenta>/`. Para estudar um assunto, abro o agente de IA no Atlas e rodo `/tutor <assunto>`; para a prova da etapa, `/tutor <assunto> prova` ([tutores](tutors/README.md)). Os testes de fumaça de cada história estão em [`docs/plan.md`](docs/plan.md).
 
 ## Status
-Fase 0, estrutura mínima; a página principal (US-08) está pronta, com o mapa de exemplo. Próximas histórias: US-05 (regras de tutoria) e US-03 (o mapa de verdade). Tarefas em [`docs/tasks.md`](docs/tasks.md), especificação em [`docs/spec.md`](docs/spec.md) e resumo em [`docs/dashboard.md`](docs/dashboard.md).
+Fase 0, estrutura mínima: a página principal (US-08), o protocolo de tutoria (US-05) e o comando `/tutor` com os tutores (US-07) estão prontos; falta testar o `/tutor` num agente (T-15 e T-03). Próxima história: US-03 (o mapa de verdade, que troca o exemplo). Tarefas em [`docs/tasks.md`](docs/tasks.md), especificação em [`docs/spec.md`](docs/spec.md) e resumo em [`docs/dashboard.md`](docs/dashboard.md).
 
 Criado com a [Forja](https://github.com/daniel0052/forja).

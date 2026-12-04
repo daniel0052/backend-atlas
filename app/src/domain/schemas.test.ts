@@ -36,7 +36,7 @@ describe('roadmap.json (US-03, US-08)', () => {
     expect(junior.find((t) => t.track_id === 'node')?.tutor).toBe('node')
     // o framework vem depois da linguagem, do HTTP e do banco de dados
     const laravel = junior.findIndex((t) => t.tutor === 'laravel')
-    expect(junior.slice(0, laravel).map((t) => t.tutor)).toEqual(['php', 'http', 'sql'])
+    expect(junior.slice(0, laravel).map((t) => t.tutor)).toEqual(['php', 'http', 'mysql'])
   })
 
   // US-08.AC-11 (negativo): o mapa diz o que entra no projeto em uma linha; não traz aulas

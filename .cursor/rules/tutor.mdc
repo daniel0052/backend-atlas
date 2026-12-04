@@ -1,0 +1,5 @@
+---
+description: Tutor - use when the user asks for /tutor, to activate the tutor of a tool or topic (php, laravel, node, express, sql, mysql, postgresql, react, typescript, tailwind, docker, git, http), or for a stage exam (prova)
+alwaysApply: false
+---
+Read `AGENTS.md`, sections "Protocolo de tutoria" and "Tutor", and follow them for the topic the user asked for.

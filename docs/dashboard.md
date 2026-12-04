@@ -13,10 +13,10 @@ updated: 2026-12-03
 | Estudo | Duas trilhas, uma por vez (PHP → Laravel, depois Node → Express), construindo o mesmo J1, que cresce a cada etapa; prova por etapa com o tutor (`/tutor <assunto> prova`) e vídeo opcional; pastas `labs/<ferramenta>/` com `exercises/`, `projects/` e `exams/`, fora do git; custo zero |
 | Requisitos | 17 FR · 12 NFR · 12 NFR-SEC · 35 BR |
 | Histórias | 8 (US-01 a US-08), nenhuma bloqueada |
-| Tarefas | 21 (T-01 a T-21), 7 feitas (T-02: `labs/` no `.gitignore`; T-20: tokens e prévia; T-16 a T-19 e T-21: a página principal, com as trilhas e a prova) |
+| Tarefas | 21 (T-01 a T-21), 11 feitas (T-01: protocolo de tutoria; T-02: `labs/` no `.gitignore`; T-12 a T-14: canais, tutores e `/tutor`; T-16 a T-21: a página principal) |
 | ADRs | 5, todos aceitos menos o ADR-0003 (`proposed`) |
 | Dúvidas abertas | 1 (Q-12, não bloqueia) · 9 suposições menores |
 | Fase | 0 · estrutura mínima; da fase 2, a página está pronta (US-08), com o `data/roadmap.json` de exemplo |
-| Próximas histórias | US-05 (tutoria), US-07 (`/tutor`) e US-03 (o mapa de verdade, que troca o exemplo) |
+| Próximas histórias | US-05 e US-07 (testar o `/tutor` num agente: T-15 e T-03) e US-03 (o mapa de verdade, que troca o exemplo) |
 
 Documentos: [spec](spec.md) · [histórias](stories/) · [perguntas](questions.md) · [ADRs](adr/) · [modelo de dados](data-model.md) · [plano](plan.md) · [segurança](security.md) · [tarefas](tasks.md)

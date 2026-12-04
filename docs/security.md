@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Segurança
@@ -45,7 +45,7 @@ Trilha `low`, tipo `api`, `risk_factors: []`, OWASP ASVS nível 1 como conteúdo
 | Controle | Atlas | Labs | J1 |
 |---|:---:|:---:|:---:|
 | `labs/` no `.gitignore`: nada da pasta de estudo vai para o GitHub | ✔ | — | — |
-| `.mcp.json` sem segredo (vai para o GitHub público) | ☐ | — | ☐ |
+| `.mcp.json` sem segredo (vai para o GitHub público) | ✔ (só o MCP público do MDN, sem segredo) | — | ☐ |
 | Tinker do Laravel Boost desligada; só busca na documentação e ferramentas de leitura | — | ☐ | ☐ |
 | Canal de terceiro (Context7, pg-aiguide) só para buscar texto; a citação é a página oficial | ☐ | ☐ | ☐ |
 
