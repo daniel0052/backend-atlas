@@ -16,14 +16,14 @@ O estudante quer uma página principal com um caderno de anotações, a estrada 
 1. **Stack:** React + Vite + TypeScript + Tailwind CSS, em `app/`, com testes em Vitest (o executor de testes do Vite). Roda com `npm run dev`; sem GitHub Pages nem CI na primeira versão.
 2. **Conteúdo-base:** `data/roadmap.json`, mantido pela IA (US-03). O app importa o arquivo direto da pasta `data/`; no Vite, isso pede liberar a pasta pai em `server.fs.allow`.
 3. **Estado do estudante:** fica no localStorage, em três chaves com a versão do formato no nome. Nada vai para servidor.
-   - `atlas:v1:progress`: status, colunas Laravel e Express, datas, notas, leitura e projetos;
+   - `atlas:v1:progress`: status, prova da etapa (incremento, prova com o tutor, vídeo), datas, notas e leitura dos livros;
    - `atlas:v1:notebook`: o caderno;
    - `atlas:v1:meta`: a data do último export.
 4. **Exportar e importar:** dois botões e dois arquivos, cada um com `formatVersion`.
    - **Progresso** (`progress.json`): o estudante salva em `data/progress.json` e commita. O tutor e o README leem dele.
    - **Caderno** (`notebook.json`): o estudante salva em `labs/`, fora do git. Nunca vai para o repositório.
    - Importar valida o arquivo pelo esquema (com zod) antes de tocar no localStorage. Arquivo inválido é recusado, com o motivo.
-5. **Regras na interface:** só um tema "estudando" por vez (BR-19); num tema comum, "feito" só com Laravel e Express marcados (BR-30). As regras ficam em funções puras, testadas antes da interface.
+5. **Regras na interface:** só uma etapa "estudando" por vez (BR-19); "feita" só com o incremento no projeto, a prova com o tutor e a nota (BR-06); o projeto real fica pronto quando todas as etapas do nível estão feitas (BR-12). As regras ficam em funções puras, testadas antes da interface.
 6. **Aviso de backup:** se o último export de progresso tem mais de 7 dias, a página mostra um aviso discreto, porque o navegador pode apagar o localStorage.
 7. **Visual:** design inovador e criativo, com animações e modo claro e escuro (BR-34). Direção (R-39): uma **estrada em serpentina**, também chamada de linha do tempo em serpentina ou *boustrophedon*. Ela começa à esquerda, vai para a direita, faz a curva e desce alternando. A estrada é só o conceito: na tela ela é **uma linha**, sem asfalto, faixa, borda ou qualquer desenho (R-40).
    - **Etapas:** cada ponto da estrada é uma etapa, numerada e em ordem (*learning path*). Feita é um ponto cheio com a cor do nível; a atual tem o marcador "você está aqui" pulsando; a fazer é um ponto escuro. Os projetos reais (J1, P1, S1) são marcos maiores.
@@ -36,6 +36,10 @@ O estudante quer uma página principal com um caderno de anotações, a estrada 
    - **Tema:** o Tailwind lê os tokens como variáveis CSS. O modo segue o sistema e pode ser trocado na página, com a escolha salva.
    - **Animações:** em CSS (e SVG, na estrada), curtas, desligadas com `prefers-reduced-motion`. Uma biblioteca de animação para React só entra se o CSS não der conta.
    - **Fontes:** empacotadas no app; nada é carregado de fora.
+   - **Etapa em modal (2026-12-03):** clicar num ponto abre a etapa num modal (`<dialog>` nativo), com a etapa anterior e a próxima, em vez de descer a página.
+   - **Trilhas na linha:** um rótulo na entrada de cada trilha (PHP → Laravel, Node → Express), como o rótulo de nível.
+   - **Blueprint no que é de lab e do projeto (R-48):** o incremento da etapa, a prova e a planta do projeto real usam o visual de planta técnica (papel azul quadriculado, fonte mono), com tokens próprios em `design/tokens.json` e o mesmo contraste AA. O resto da página segue a linha em serpentina.
+   - **Estante (R-47):** livros (com status de leitura) e referências (documentação oficial e RFCs) em partes separadas, cada uma com o próprio visual.
 8. **Escrita:** a IA escreve a primeira versão (BR-31), com testes primeiro, porque a página não é lab. O estudante pode reescrevê-la depois como exercício de React.
 
 ## Alternativas consideradas

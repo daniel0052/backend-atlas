@@ -21,6 +21,8 @@
     --here: #C27A12; --here-bg: #FBEFD9; --here-text: #7A4A06;
     --success-text: #1C6B3A; --success-bg: #E3F3E8; --warning-text: #7A4E00; --warning-bg: #FFF2D6;
     --danger-text: #A11F2A; --danger-bg: #FDE7E9;
+    --blueprint: #17426F; --blueprint-grid: #FFFFFF14; --blueprint-line: #FFFFFF33;
+    --blueprint-text: #EEF5FF; --blueprint-muted: #B9CFEA; --blueprint-accent: #8CD6FF;
   }
   [data-theme="dark"] {
     --bg: #141413; --surface: #1D1D1B; --border: #33322F; --text: #F2F1EC; --muted: #A9A7A0;
@@ -30,6 +32,8 @@
     --here: #F2B950; --here-bg: #4A3108; --here-text: #F9E2B5;
     --success-text: #7FD8A0; --success-bg: #0F2E1F; --warning-text: #F5C26B; --warning-bg: #33260A;
     --danger-text: #FF9AA2; --danger-bg: #3A1418;
+    --blueprint: #0F2A4A; --blueprint-grid: #FFFFFF12; --blueprint-line: #FFFFFF2E;
+    --blueprint-text: #DDEBFF; --blueprint-muted: #A3BEDF; --blueprint-accent: #7CCBF7;
   }
   :root {
     --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -118,6 +122,13 @@
   .alert-danger { background: var(--danger-bg); color: var(--danger-text); }
 
   footer { font-size: 12px; color: var(--muted); }
+
+  /* Blueprint (R-48): só no que é de lab e do projeto */
+  .blueprint { color: var(--blueprint-text); background-color: var(--blueprint); border: 1px solid var(--blueprint-line); border-radius: var(--r-card); padding: 20px 24px;
+    background-image: linear-gradient(var(--blueprint-line) 1px, transparent 1px), linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px), linear-gradient(var(--blueprint-grid) 1px, transparent 1px), linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; background-position: -1px -1px; }
+  .bp-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blueprint-accent); }
+  .bp-muted { color: var(--blueprint-muted); font-size: 12px; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -229,6 +240,16 @@
         <tr><td>Título do livro · Autor</td><td>cap. 1</td><td>Testes</td><td><span class="tag tag-todo">a ler</span></td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="blueprint" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="bp-label">J1 · incremento 03</span><span class="bp-muted mono">labs/php/projects/j1/</span></div>
+    <p style="margin:8px 0 0">A API grava produtos e pedidos no MySQL, com SQL escrito à mão e PDO.</p>
+    <div style="border-top:1px dashed var(--blueprint-line);margin:16px 0"></div>
+    <span class="bp-label">Prova da etapa</span>
+    <div style="margin-top:8px">☑ Incremento no projeto funcionando, com testes passando</div>
+    <div>☐ Prova com o tutor feita <span class="bp-muted">· <span class="mono" style="color:var(--blueprint-accent)">/tutor sql prova</span></span></div>
+    <div>☐ Vídeo explicando a etapa (opcional)</div>
   </div>
 
   <div class="panel">

@@ -1,0 +1,308 @@
+@import 'tailwindcss';
+
+/* Tokens de design/tokens.json (BR-34). Os dois modos têm os mesmos nomes; o <html> diz qual vale. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --border: #E4E2DA;
+  --text: #1F1F1D;
+  --muted: #5C5B57;
+  --junior: #168C6A;
+  --junior-bg: #E3F4EE;
+  --junior-text: #0A5A43;
+  --mid: #6A61D6;
+  --mid-bg: #EEEDFC;
+  --mid-text: #3A3290;
+  --senior: #CC5428;
+  --senior-bg: #FBEDE7;
+  --senior-text: #7A2C10;
+  --here: #C27A12;
+  --here-bg: #FBEFD9;
+  --here-text: #7A4A06;
+  --success-text: #1C6B3A;
+  --success-bg: #E3F3E8;
+  --warning-text: #7A4E00;
+  --warning-bg: #FFF2D6;
+  --danger-text: #A11F2A;
+  --danger-bg: #FDE7E9;
+  --blueprint: #17426F;
+  --blueprint-grid: #FFFFFF14;
+  --blueprint-line: #FFFFFF33;
+  --blueprint-text: #EEF5FF;
+  --blueprint-muted: #B9CFEA;
+  --blueprint-accent: #8CD6FF;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141413;
+  --surface: #1D1D1B;
+  --border: #33322F;
+  --text: #F2F1EC;
+  --muted: #A9A7A0;
+  --junior: #4FC79E;
+  --junior-bg: #0E3A2D;
+  --junior-text: #BFEBDA;
+  --mid: #A49DF0;
+  --mid-bg: #2C2865;
+  --mid-text: #E1DEFC;
+  --senior: #EE906B;
+  --senior-bg: #4A2112;
+  --senior-text: #F9D9CB;
+  --here: #F2B950;
+  --here-bg: #4A3108;
+  --here-text: #F9E2B5;
+  --success-text: #7FD8A0;
+  --success-bg: #0F2E1F;
+  --warning-text: #F5C26B;
+  --warning-bg: #33260A;
+  --danger-text: #FF9AA2;
+  --danger-bg: #3A1418;
+  --blueprint: #0F2A4A;
+  --blueprint-grid: #FFFFFF12;
+  --blueprint-line: #FFFFFF2E;
+  --blueprint-text: #DDEBFF;
+  --blueprint-muted: #A3BEDF;
+  --blueprint-accent: #7CCBF7;
+}
+
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --motion-segment: 350ms;
+  --motion-pulse: 1800ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Só os tokens: a paleta, a escala de texto e os raios padrão do Tailwind ficam desligados. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --ease-*: initial;
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-h3: 18px;
+  --text-h3--line-height: 1.4;
+  --text-h2: 22px;
+  --text-h2--line-height: 1.3;
+  --text-h1: 30px;
+  --text-h1--line-height: 1.2;
+
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --ease-atlas: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-junior: var(--junior);
+  --color-junior-bg: var(--junior-bg);
+  --color-junior-text: var(--junior-text);
+  --color-mid: var(--mid);
+  --color-mid-bg: var(--mid-bg);
+  --color-mid-text: var(--mid-text);
+  --color-senior: var(--senior);
+  --color-senior-bg: var(--senior-bg);
+  --color-senior-text: var(--senior-text);
+  --color-here: var(--here);
+  --color-here-bg: var(--here-bg);
+  --color-here-text: var(--here-text);
+  --color-success-text: var(--success-text);
+  --color-success-bg: var(--success-bg);
+  --color-warning-text: var(--warning-text);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger-text: var(--danger-text);
+  --color-danger-bg: var(--danger-bg);
+  --color-blueprint: var(--blueprint);
+  --color-blueprint-grid: var(--blueprint-grid);
+  --color-blueprint-line: var(--blueprint-line);
+  --color-blueprint-text: var(--blueprint-text);
+  --color-blueprint-muted: var(--blueprint-muted);
+  --color-blueprint-accent: var(--blueprint-accent);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--here);
+    outline-offset: 2px;
+  }
+}
+
+/* A linha em serpentina (SVG). Geometria em src/domain/serpentine.ts. */
+@layer components {
+  .atlas-road text {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    fill: var(--muted);
+  }
+  .atlas-road .t-strong {
+    fill: var(--text);
+  }
+  .atlas-road .t-current {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .atlas-road .t-here {
+    fill: var(--here-text);
+    font-weight: 500;
+  }
+  .atlas-road .t-level {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+  .atlas-road .t-code {
+    font-weight: 500;
+  }
+  .atlas-road .t-track {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--muted);
+  }
+
+  .atlas-track {
+    fill: none;
+    stroke-width: 3;
+    opacity: 0.35;
+  }
+  .atlas-route {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: atlas-draw var(--motion-segment) linear forwards;
+  }
+  .atlas-pulse {
+    fill: none;
+    stroke: var(--here);
+    stroke-width: 2.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: atlas-pulse var(--motion-pulse) ease-out infinite;
+  }
+
+  /* Blueprint (R-48): papel de planta técnica, só no que é de lab e do projeto. */
+  .atlas-blueprint {
+    color: var(--blueprint-text);
+    background-color: var(--blueprint);
+    background-image:
+      linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
+      linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    background-position: -1px -1px;
+    border: 1px solid var(--blueprint-line);
+  }
+  .atlas-blueprint-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blueprint-accent);
+  }
+
+  .atlas-node {
+    cursor: pointer;
+    outline: none;
+  }
+  .atlas-node .atlas-ring {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 2;
+    transition: stroke var(--motion-fast) var(--motion-ease);
+  }
+  .atlas-node:hover .atlas-ring {
+    stroke: var(--border);
+  }
+  .atlas-node .atlas-ring.is-selected {
+    stroke: var(--muted);
+    stroke-dasharray: 3 4;
+  }
+  .atlas-node:focus-visible .atlas-ring {
+    stroke: var(--here);
+    stroke-dasharray: none;
+  }
+}
+
+/* O modal da etapa entra com um leve deslize; o fundo esmaece. */
+.atlas-dialog[open] {
+  animation: atlas-dialog-in var(--motion-base) var(--motion-ease);
+}
+.atlas-dialog[open]::backdrop {
+  animation: atlas-fade-in var(--motion-base) var(--motion-ease);
+}
+
+@keyframes atlas-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes atlas-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes atlas-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atlas-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* NFR-12: com movimento reduzido, nada se mexe; a linha já aparece pronta. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .atlas-route { stroke-dashoffset: 0; }
+  .atlas-pulse { opacity: 0; }
+}

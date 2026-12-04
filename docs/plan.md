@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Plano
@@ -78,10 +78,10 @@ Sem datas (BR-18). Cada fase termina num estado verificável.
 | 0. Estrutura mínima | Regras de tutoria no `AGENTS.md`, `labs/` ignorada, tutores e comando `/tutor`, seção de regras no README | US-05, US-07, US-03 (regras) | T-01, T-02 ✔, T-03, T-06, T-12 a T-15 | O roteiro de tutoria passa, um arquivo em `labs/` não aparece no `git status` e cada tutor responde com URL oficial e versão |
 | 1. Pesquisa | Relatório em `research/` e ADR-0001 conferido | US-01, US-02 | T-04, T-05 | Relatório publicado em até 1 semana, e ADR-0001 com os números da pesquisa formal ao lado dos da prévia |
 | 2. Página e mapa | Página principal, com o roadmap como linha em serpentina e zonas de nível (Q-33) e modo claro e escuro; `data/roadmap.json` do júnior completo; pleno e sênior só com temas e fontes; export e resumo no README | US-08, US-03, US-04 | T-16 a T-20, T-07 a T-10 | A página abre com a estrada do júnior, o progresso exporta e importa igual, e o README mostra o resumo |
-| 3. Estudo | Um tema por vez, com progresso, nota e caderno | US-04 | — (uso) | Todos os temas do júnior estão "feito" (sem data) |
-| 4. Projeto real J1 | Repositório próprio, deploy, CI | US-06 | T-11 | J1 publicado, com CI verde, e link no `data/roadmap.json` |
+| 3. Estudo e J1 | Uma etapa por vez, com o J1 crescendo a cada etapa, prova com o tutor, nota e caderno; primeiro a trilha PHP, depois a Node | US-04, US-06 | T-11 (criar o J1 na primeira etapa de cada trilha) | Todas as etapas do júnior "feitas" (sem data) |
+| 4. Publicação do J1 | README com demo, documentação da API e CI verde nas duas trilhas, em hospedagem gratuita | US-06 | — | J1 publicado nas duas stacks, com os links no `data/roadmap.json` |
 
-A fase 0, a página (T-16 a T-19) e o começo do mapa (T-07: HTTP, SQL, testes e Docker) não dependem da pesquisa e podem correr junto com a fase 1.
+A fase 0, a página (T-16 a T-19) e o começo do mapa (T-07: a trilha PHP) não dependem da pesquisa e podem correr junto com a fase 1.
 
 ## Riscos técnicos
 | Risco | Efeito | Mitigação |
@@ -99,7 +99,8 @@ A fase 0, a página (T-16 a T-19) e o começo do mapa (T-07: HTTP, SQL, testes e
 | O plano gratuito de nuvem mudar ou acabar | J1 sem deploy | Provedor escolhido no ADR do J1, na hora; Docker Compose facilita trocar |
 | Um canal de documentação mudar, sair do ar ou ser de terceiro (MCP do MDN experimental, Context7, pg-aiguide) | Tutor sem resposta ou com fonte errada | Ordem de preferência do ADR-0004; citação sempre na página oficial (BR-27); pergunta de teste por ferramenta (T-15) |
 | As guidelines do Laravel Boost levarem o agente a escrever o código do lab | Fere a BR-01 | Regra de tutoria em `.ai/guidelines` de cada app Laravel (US-07.AC-11) |
-| Duas stacks dobrarem o tempo de cada tema | Temas estouram o limite de 1 a 3 semanas | Só os temas comuns vão para as duas (BR-30); o segundo exercício, em Express, é na stack que o estudante já conhece; o limite vale para o tema inteiro |
+| Duas trilhas alongarem o júnior | O J1 demora a ficar pronto | Uma trilha por vez (BR-30): a trilha Node refaz o J1 já com os conceitos conhecidos, então anda mais rápido; o limite de 1 a 3 semanas vale por etapa |
+| O J1 não impressionar quem recruta | O portfólio passa despercebido | A spec do J1 define um diferencial que aparece na demo (US-06.AC-9), e cada etapa entrega algo visível no projeto |
 | O comando `/tutor` funcionar diferente em cada agente | O tutor não carrega num agente | Arquivo neutro em `tutors/` e atalhos finos, como os do `/forja`; seção "Tutor" no `AGENTS.md` para quem não tem comando; teste por agente (T-15) |
 | Muitos temas estourarem o limite | O projeto real do júnior não começa | Pela BR-07, o tema volta para "a fazer" com o que faltou; retomar antes do J1 |
 
@@ -111,7 +112,7 @@ Testes de fumaça por história. A página principal é código, então ganha ta
 | US-01 | O relatório tem data, fontes com link, amostra, período, termos, limites e as contagens júnior + pleno | Leitura com os critérios da US-01 |
 | US-02 | ADR-0001 com os números da pesquisa formal ao lado dos da prévia, e a data em `checked` | Leitura |
 | US-03 | `data/roadmap.json` passa na validação do esquema; todo tema do júnior tem o que praticar, stack e pelo menos uma fonte; os links abrem; nenhum vídeo, curso ou artigo | Teste do esquema (Vitest) e abrir cada link |
-| US-04 | Um tema "estudando" por vez; "feito" num tema comum só com Laravel e Express; exportar e importar devolve o mesmo estado; o export não leva o caderno; o README mostra o resumo | Vitest nas regras e no ciclo de export; leitura do README |
+| US-04 | Uma etapa "estudando" por vez; "feita" só com o incremento no projeto, a prova com o tutor e a nota; exportar e importar devolve o mesmo estado; o export não leva o caderno; o README mostra o resumo | Vitest nas regras e no ciclo de export; leitura do README |
 | US-05 | Roteiro: um pedido para cada critério (US-05.AC-1 a AC-15) em pelo menos um agente; `git check-ignore -v labs/probe.txt` mostra a regra `labs/` | Manual |
 | US-06 | No repositório do J1: testes unitários e de integração no CI, deploy por HTTPS, OpenAPI validado | CI do J1 |
 | US-07 | `/tutor php` e `/tutor laravel` em pelo menos um agente: o tutor carrega, lê a versão e o `data/progress.json`, cita a URL oficial, cria um exercício em `exercises/` e uma prova em `exams/` | Manual |

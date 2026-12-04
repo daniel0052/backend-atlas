@@ -21,7 +21,7 @@ A tabela Técnico deixa arquitetura e padrões "não definidos: o agente propõe
 - segredos só em variável de ambiente, com `.env.example` sem valores reais (NFR-SEC-01);
 - consultas parametrizadas e validação de entrada (NFR-SEC-02).
 
-**No projeto real J1** (proposta, na stack escolhida ao fim do júnior, BR-30; a decisão final vai para o ADR do próprio J1, S-11):
+**No projeto real J1** (proposta, nas duas trilhas, primeiro em Laravel e depois em Express, BR-30; a decisão final vai para o ADR do próprio J1, S-11):
 - **Monólito em camadas:** rotas/controllers → serviços (regras de negócio) → acesso a dados. Um processo, um banco (MySQL em Laravel, PostgreSQL em Express), Docker Compose para rodar local. Em Laravel, o Eloquent pode fazer o papel do repositório; o ADR do J1 decide.
 - **API REST** com as convenções da Forja: versão `/v1`, erros no formato RFC 9457 (Problem Details), paginação, datas em ISO 8601 com fuso. Contrato OpenAPI escrito pelo estudante, revisado pela IA e validado no CI do projeto (BR-22).
 - **Autenticação:** o padrão fica para o ADR do J1, como pede a segurança da Forja para APIs (NFR-SEC-04).

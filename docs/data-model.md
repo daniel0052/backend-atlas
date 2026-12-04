@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Modelo de dados
@@ -9,7 +9,7 @@ O Atlas não tem banco. Os dados da página principal vivem em quatro lugares ([
 
 | Onde | O que guarda | Quem escreve | Público? |
 |---|---|---|---|
-| `data/roadmap.json` | Conteúdo-base: níveis, temas, fontes, estante, projetos reais | A IA (US-03) | Sim |
+| `data/roadmap.json` | Conteúdo-base: níveis, trilhas, etapas, fontes (livros e referências) e projetos reais | A IA (US-03) | Sim |
 | localStorage (`atlas:v1:*`) | Estado do estudante: progresso, caderno, leitura, data do último export | A página, pelo uso do estudante | Não: só no navegador |
 | `data/progress.json` | O progresso exportado, sem o caderno | O export da página, commitado pelo estudante | Sim |
 | `labs/notebook.json` | O caderno exportado | O export da página | Não: `labs/` fica fora do git |
@@ -19,6 +19,7 @@ Os labs e os projetos reais têm os próprios modelos de dados, no código do es
 ```mermaid
 erDiagram
     LEVEL ||--|{ THEME : "agrupa"
+    TRACK ||--o{ THEME : "ordena"
     THEME }o--|{ SOURCE : "validada por"
     THEME }o--o{ TOOL : "usa"
     TOOL ||--|| TUTOR : "tem"
@@ -37,14 +38,22 @@ erDiagram
         string level_id
         int order "posição na estrada"
         string name "ex.: HTTP"
-        string practice "o que praticar; vazio no pleno e no sênior até o nível começar (BR-24)"
-        string stacks "both, laravel ou express (BR-30)"
-        bool has_frontend "só para os temas da BR-15"
+        string track_id "php ou node (BR-30); vazio no pleno e no sênior até o nível começar"
+        string project_step "o que entra no projeto real nesta etapa; vazio no pleno e no sênior até o nível começar (BR-24)"
+        string tutor "assunto do /tutor da prova (ex.: laravel)"
+        bool has_frontend "etapa de front-end de apoio (BR-15)"
         string order_note "motivo quando diverge do roadmap.sh (BR-20)"
+        string[] source_ids "fontes da estante; no júnior, ao menos uma (FR-06)"
+    }
+    TRACK {
+        string id "php ou node"
+        string name "ex.: PHP"
+        string path "ex.: PHP → Laravel"
+        string lab_dir "ex.: labs/php"
     }
     SOURCE {
         string id "item da estante"
-        string kind "docs, rfc ou book"
+        string kind "book (livro) ou docs, rfc, spec (referência)"
         string title
         string author "autor ou editor"
         string chapters "capítulos ou seções"
@@ -64,14 +73,16 @@ erDiagram
     REAL_PROJECT {
         string code "ex.: J1"
         string level_id
-        string repo_url
-        string deploy_url
+        string name "ex.: estoque e pedidos de uma distribuidora"
+        string pitch "o que impressiona quem recruta"
+        string links "repositório e deploy de cada trilha"
     }
     THEME_PROGRESS {
         string theme_id
         string status "todo, studying, done"
-        bool laravel_done "vazio se o tema não usa Laravel"
-        bool express_done "vazio se o tema não usa Express"
+        bool project_done "incremento funcionando no projeto, com testes"
+        bool exam_done "prova com o tutor feita"
+        bool video_done "vídeo explicando a etapa (opcional)"
         date since "quando virou estudando (S-15)"
         string note "uma linha: o que aprendi ou divergência da IA"
     }
@@ -81,7 +92,7 @@ erDiagram
         string text "anotação livre; privada"
     }
     READING {
-        string source_id
+        string source_id "só livros"
         string status "to_read, reading, read"
     }
     MARKET_REPORT {
@@ -101,8 +112,8 @@ erDiagram
 ```
 
 ## Arquivos e versões
-- `roadmap.json`: `{ formatVersion, levels[], themes[], sources[], realProjects[] }`.
-- `progress.json`: `{ formatVersion, exportedAt, themes[] (THEME_PROGRESS), reading[] (READING), realProjects[] (code, status) }`. Nunca leva o caderno.
+- `roadmap.json`: `{ formatVersion, note?, levels[], tracks[], themes[], sources[], realProjects[] }`. Cada item de `themes` é uma etapa. Links só em https.
+- `progress.json`: `{ formatVersion, exportedAt, themes[] (THEME_PROGRESS), reading[] (READING, só livros) }`. Nunca leva o caderno. O status do projeto real não é guardado: vem das etapas do nível.
 - `notebook.json`: `{ formatVersion, exportedAt, notes[] (NOTE) }`.
 - Todo arquivo importado passa pela validação do esquema antes de entrar no localStorage (NFR-SEC-12). Uma versão diferente só é aceita com migração.
 
@@ -119,6 +130,6 @@ Nenhum campo é sensível no sentido da LGPD (art. 5º, II).
 ## Regras de integridade
 - No máximo um `THEME_PROGRESS` com status "studying" por vez (BR-19).
 - `since` só é preenchido enquanto o status é "studying".
-- Num tema com `stacks = both`, o status só vira "done" com `laravel_done` e `express_done` marcados (BR-30).
-- Um `REAL_PROJECT` só sai de "todo" quando todos os temas do nível estão "done" (BR-12).
+- Uma etapa só vira "done" com `project_done` e `exam_done` marcados e a nota escrita (BR-06).
+- O projeto real fica pronto quando todas as etapas do nível estão "done"; antes disso, está em construção (BR-12).
 - Todo `THEME` do júnior tem ao menos uma `SOURCE` (FR-06).

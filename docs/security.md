@@ -29,9 +29,9 @@ Trilha `low`, tipo `api`, `risk_factors: []`, OWASP ASVS nível 1 como conteúdo
 |---|:---:|:---:|:---:|
 | Segredos só em variáveis de ambiente; `.env` no `.gitignore` | ✔ (`.gitignore` já tem `.env`) | ☐ | ☐ |
 | Validação de entrada no servidor; consultas parametrizadas | — | ☐ | ☐ |
-| Saída escapada no front; cabeçalhos de segurança | ☐ (`app/`: saída escapada; sem cabeçalhos, porque não é publicada) | ☐ (temas com front-end) | ☐ |
+| Saída escapada no front; cabeçalhos de segurança | ✔ (`app/`: saída sempre como texto; sem cabeçalhos, porque não é publicada) | ☐ (temas com front-end) | ☐ |
 | Senhas com Argon2id ou bcrypt | — | ☐ (temas de autenticação) | ☐ |
-| Dependências fixadas; verificação de vulnerabilidades no CI | ☐ (`app/`: lockfile e `npm audit` local; sem CI) | — (sem CI, BR-05) | ☐ |
+| Dependências fixadas; verificação de vulnerabilidades no CI | ✔ (`app/`: versões fixadas no `package.json` e no `package-lock.json`; `npm audit` local, 0 vulnerabilidades em 2026-12-03; sem CI) | — (sem CI, BR-05) | ☐ |
 | HTTPS em todo ambiente publicado | — | — | ☐ |
 
 ### Tipo `api` (sempre)
@@ -52,11 +52,11 @@ Trilha `low`, tipo `api`, `risk_factors: []`, OWASP ASVS nível 1 como conteúdo
 ### Página principal
 | Controle | Atlas (`app/`) |
 |---|:---:|
-| Nenhuma requisição de rede para dados; nada sai da máquina sem o export | ☐ |
-| JSON importado validado pelo esquema antes de entrar no localStorage | ☐ |
-| Saída sempre como texto (React), sem `dangerouslySetInnerHTML` | ☐ |
-| Export de progresso sem o caderno; caderno exportado para `labs/` | ☐ |
-| Dependências com versão fixada (`package-lock.json`) e `npm audit` antes de cada atualização | ☐ |
+| Nenhuma requisição de rede para dados; nada sai da máquina sem o export | ✔ (teste `static.test.ts` e conferido no navegador) |
+| JSON importado validado pelo esquema antes de entrar no localStorage | ✔ (zod, com testes do US-08.AC-7) |
+| Saída sempre como texto (React), sem `dangerouslySetInnerHTML` | ✔ (teste do US-08.AC-9) |
+| Export de progresso sem o caderno; caderno exportado para `labs/` | ✔ (testes do US-04.AC-10 e do US-08.AC-6) |
+| Dependências com versão fixada (`package-lock.json`) e `npm audit` antes de cada atualização | ✔ (versões exatas; 0 vulnerabilidades em 2026-12-03) |
 
 ### Fatores de risco
 Nenhum marcado em `risk_factors`.
