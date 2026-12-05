@@ -413,7 +413,7 @@
     {
       "id": "sql-antipatterns",
       "kind": "book",
-      "title": "SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming",
+      "title": "SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (2022, só em inglês)",
       "author": "Bill Karwin",
       "chapters": "Jaywalking, ID Required, Keyless Entry, Index Shotgun e SQL Injection",
       "url": "https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/"
@@ -421,7 +421,7 @@
     {
       "id": "refactoring",
       "kind": "book",
-      "title": "Refactoring (2ª edição)",
+      "title": "Refactoring (2ª edição) · em PT-BR: Refatoração (Novatec, 2021)",
       "author": "Martin Fowler",
       "chapters": "",
       "url": "https://martinfowler.com/books/refactoring.html"
@@ -429,15 +429,15 @@
     {
       "id": "gof-design-patterns",
       "kind": "book",
-      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "title": "Design Patterns (1994) · em PT-BR: Padrões de Projeto (Bookman) · para consulta",
       "author": "Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides",
-      "chapters": "",
+      "chapters": "use como consulta: leia o padrão quando precisar dele",
       "url": null
     },
     {
       "id": "clean-architecture",
       "kind": "book",
-      "title": "Clean Architecture",
+      "title": "Clean Architecture · em PT-BR: Arquitetura Limpa (Alta Books, 2019)",
       "author": "Robert C. Martin",
       "chapters": "",
       "url": null
@@ -445,7 +445,7 @@
     {
       "id": "ddd-evans",
       "kind": "book",
-      "title": "Domain-Driven Design",
+      "title": "Domain-Driven Design (2003) · em PT-BR: Atacando as Complexidades no Coração do Software (Alta Books) · para consulta",
       "author": "Eric Evans",
       "chapters": "",
       "url": "https://www.domainlanguage.com/ddd/"
@@ -453,10 +453,10 @@
     {
       "id": "ddia",
       "kind": "book",
-      "title": "Designing Data-Intensive Applications",
-      "author": "Martin Kleppmann",
+      "title": "Designing Data-Intensive Applications (2ª edição, 2026, só em inglês; a tradução é da 1ª edição, superada)",
+      "author": "Martin Kleppmann e Chris Riccomini",
       "chapters": "",
-      "url": "https://dataintensive.net/"
+      "url": "https://www.oreilly.com/library/view/designing-data-intensive/9781098119058/"
     },
     {
       "id": "php-manual",
@@ -679,8 +679,8 @@
       "kind": "book",
       "title": "Pro Git (2ª edição)",
       "author": "Scott Chacon e Ben Straub",
-      "chapters": "cap. 1 (Getting Started), 2 (Git Basics) e 3 (Git Branching)",
-      "url": "https://git-scm.com/book/en/v2"
+      "chapters": "cap. 1 (Primeiros passos), 2 (Fundamentos do Git) e 3 (Branches no Git); em PT-BR, grátis",
+      "url": "https://git-scm.com/book/pt-br/v2"
     },
     {
       "id": "git-docs",

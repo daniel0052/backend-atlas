@@ -220,7 +220,7 @@ describe('página principal (US-08)', () => {
   it('separa a estante em livros, com status de leitura, e referências', async () => {
     const { user } = setup()
     const books = screen.getByRole('region', { name: 'Livros' })
-    const title = 'SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming'
+    const title = 'SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (2022, só em inglês)'
     const book = within(books).getByRole('listitem', { name: title })
     expect(within(book).getByText('Bill Karwin')).toBeTruthy()
     expect(within(book).getByText(/Banco de dados/)).toBeTruthy()
