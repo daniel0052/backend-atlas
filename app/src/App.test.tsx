@@ -130,7 +130,7 @@ describe('página principal (US-08)', () => {
 
     detail = await openStage(user, /^3\. Banco de dados/)
     const books = within(detail).getByRole('list', { name: 'Livros' })
-    expect(within(books).getByRole('link', { name: /^SQL Antipatterns, Volume 1/ })).toBeTruthy()
+    expect(within(books).getByRole('link', { name: /^SQL – Guia Prático/ })).toBeTruthy()
     const references = within(detail).getByRole('list', { name: 'Referências' })
     expect(within(references).getByRole('link', { name: /MySQL 8.4 Reference Manual/ })).toBeTruthy()
   })
@@ -220,14 +220,14 @@ describe('página principal (US-08)', () => {
   it('separa a estante em livros, com status de leitura, e referências', async () => {
     const { user } = setup()
     const books = screen.getByRole('region', { name: 'Livros' })
-    const title = 'SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (2022, só em inglês)'
+    const title = 'SQL – Guia Prático (4ª edição, Novatec, 2023)'
     const book = within(books).getByRole('listitem', { name: title })
-    expect(within(book).getByText('Bill Karwin')).toBeTruthy()
+    expect(within(book).getByText('Alice Zhao')).toBeTruthy()
     expect(within(book).getByText(/Banco de dados/)).toBeTruthy()
-    expect(within(book).getByRole('link', { name: title }).getAttribute('href')).toBe('https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/')
+    expect(within(book).getByRole('link', { name: title }).getAttribute('href')).toBe('https://www.martinsfontespaulista.com.br/sql---guia-pratico-1025273/p')
     await user.selectOptions(within(book).getByLabelText(`Leitura: ${title}`), 'read')
     const progress = stored(KEYS.progress) as { reading: Array<{ source_id: string; status: string }> }
-    expect(progress.reading).toContainEqual({ source_id: 'sql-antipatterns', status: 'read' })
+    expect(progress.reading).toContainEqual({ source_id: 'sql-guia-pratico', status: 'read' })
 
     const references = screen.getByRole('region', { name: 'Referências' })
     const rfc = within(references).getByRole('row', { name: /RFC 9110: HTTP Semantics/ })

@@ -25,7 +25,7 @@ Sem `llms.txt` oficial.
 ## Fontes da estante
 - PostgreSQL Documentation (PostgreSQL Global Development Group): <https://www.postgresql.org/docs/current/>
 - node-postgres (Brian Carlson): <https://node-postgres.com/>
-- Livro: SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (Bill Karwin): <https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/>
+- Livro: SQL – Guia Prático, 4ª edição (Alice Zhao, Novatec, 2023), em PT-BR: <https://www.martinsfontespaulista.com.br/sql---guia-pratico-1025273/p>
 - Docker Docs: Learn (Docker): <https://docs.docker.com/learn/>
 
 ## O que a prova cobre

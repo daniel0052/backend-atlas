@@ -69,7 +69,7 @@
       "source_ids": [
         "mysql-manual",
         "php-pdo",
-        "sql-antipatterns",
+        "sql-guia-pratico",
         "docker-docs"
       ],
       "order_note": "O roadmap.sh põe bancos antes de APIs e containers bem depois; aqui o J1 vira API primeiro, e o banco já sobe num container, porque metade das vagas de entrada pede Docker (T-04)."
@@ -208,7 +208,7 @@
       "source_ids": [
         "postgresql-docs",
         "node-postgres",
-        "sql-antipatterns",
+        "sql-guia-pratico",
         "docker-docs"
       ]
     },
@@ -411,12 +411,12 @@
   ],
   "sources": [
     {
-      "id": "sql-antipatterns",
+      "id": "sql-guia-pratico",
       "kind": "book",
-      "title": "SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (2022, só em inglês)",
-      "author": "Bill Karwin",
-      "chapters": "Jaywalking, ID Required, Keyless Entry, Index Shotgun e SQL Injection",
-      "url": "https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/"
+      "title": "SQL – Guia Prático (4ª edição, Novatec, 2023)",
+      "author": "Alice Zhao",
+      "chapters": "consulte por assunto: consultas (SELECT), junções (JOIN), criação de tabelas e índices",
+      "url": "https://www.martinsfontespaulista.com.br/sql---guia-pratico-1025273/p"
     },
     {
       "id": "refactoring",

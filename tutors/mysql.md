@@ -24,7 +24,7 @@ Sem canal para IA. O site recusa acesso automatizado (403 em 2026-12-03): se o a
 ## Fontes da estante
 - MySQL 8.4 Reference Manual (Oracle): <https://dev.mysql.com/doc/refman/8.4/en/>
 - PHP Manual: PDO (The PHP Group): <https://www.php.net/manual/en/book.pdo.php>
-- Livro: SQL Antipatterns, Volume 1: Avoiding the Pitfalls of Database Programming (Bill Karwin): <https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/>
+- Livro: SQL – Guia Prático, 4ª edição (Alice Zhao, Novatec, 2023), em PT-BR: <https://www.martinsfontespaulista.com.br/sql---guia-pratico-1025273/p>
 - Docker Docs: Learn (Docker): <https://docs.docker.com/learn/>
 
 ## O que a prova cobre
