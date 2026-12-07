@@ -1,24 +1,51 @@
-import type { Level, LevelId } from '../domain/schemas'
+import type { Level, LevelId, Track, TrackId } from '../domain/schemas'
 import type { Stage } from '../domain/serpentine'
 import { Button, LEVEL_PILL } from './ui'
 import { Serpentine } from './Serpentine'
 
 interface Props {
   levels: Level[]
+  tracks: Track[]
+  activeTrack: TrackId
+  onSelectTrack: (track: TrackId) => void
   stages: Stage[]
   summary: { where: string; counter: string; levelId: LevelId | null }
   selectedKey: string | null
   onSelect: (key: string) => void
 }
 
-/** Onde estou: o resumo, o stepper de nível, a linha em serpentina e a legenda (US-08.AC-2). */
-export function RoadSection({ levels, stages, summary, selectedKey, onSelect }: Props) {
+/** Onde estou: o seletor de trilha, o resumo, o stepper de nível, a linha em serpentina e a legenda (US-08.AC-2). */
+export function RoadSection({ levels, tracks, activeTrack, onSelectTrack, stages, summary, selectedKey, onSelect }: Props) {
   const here = stages.find((s) => s.here)
   return (
     <section aria-labelledby="road-title">
       <h2 id="road-title" className="sr-only">
         Onde estou no roadmap
       </h2>
+      {tracks.length > 0 ? (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="text-caption text-muted">Trilha do júnior:</span>
+          <div role="group" aria-label="Trilha do júnior" className="inline-flex flex-wrap gap-1.5">
+            {tracks.map((track) => {
+              const active = track.id === activeTrack
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onSelectTrack(track.id)}
+                  className={`cursor-pointer rounded-pill border px-3 py-1 text-small font-medium transition-colors duration-150 ease-atlas ${
+                    active ? 'border-junior bg-junior-bg text-junior-text' : 'border-border bg-surface text-muted hover:text-text'
+                  }`}
+                >
+                  {track.name} <span className="font-mono text-caption opacity-80">({track.path})</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : null}
+
       <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-caption text-muted">Você está em</div>

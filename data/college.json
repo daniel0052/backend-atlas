@@ -1,0 +1,321 @@
+{
+  "formatVersion": 1,
+  "course": "Sistemas para Internet",
+  "semesters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "subjects": [
+    {
+      "id": "html-css",
+      "semester": 1,
+      "name": "Desenvolvimento de Páginas Web com HTML e CSS",
+      "hours": "4h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "sistemas-computacionais",
+      "semester": 1,
+      "name": "Fundamentos de Sistemas Computacionais",
+      "hours": "4h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "pensamento-computacional",
+      "semester": 1,
+      "name": "Pensamento Computacional e Linguagem de Programação Visual",
+      "hours": "6h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "introducao-computacao",
+      "semester": 1,
+      "name": "Introdução à Computação",
+      "hours": "2h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "comunicacao-linguistica",
+      "semester": 1,
+      "name": "Comunicação linguística",
+      "hours": "2h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "projeto-de-software",
+      "semester": 2,
+      "name": "Projeto de software",
+      "hours": "4h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "web-framework-css",
+      "semester": 2,
+      "name": "Desenvolvimento de Páginas Web com Framework e CSS",
+      "hours": "4h",
+      "tag": "js",
+      "prerequisites": [
+        "html-css"
+      ]
+    },
+    {
+      "id": "servidores-web",
+      "semester": 2,
+      "name": "Servidores Web",
+      "hours": "4h",
+      "tag": "core",
+      "prerequisites": [
+        "sistemas-computacionais"
+      ]
+    },
+    {
+      "id": "fundamentos-programacao",
+      "semester": 2,
+      "name": "Fundamentos de Programação",
+      "hours": "4h, 2h",
+      "tag": "js",
+      "prerequisites": [
+        "pensamento-computacional"
+      ]
+    },
+    {
+      "id": "optativa-humanidades",
+      "semester": 2,
+      "name": "Optativa de humanidades",
+      "hours": "2h",
+      "tag": "core",
+      "prerequisites": [
+        "comunicacao-linguistica"
+      ]
+    },
+    {
+      "id": "frontend-frameworks",
+      "semester": 3,
+      "name": "Desenvolvimento de Aplicações Frontend Web com Frameworks e Componentes",
+      "hours": "2h, 2h",
+      "tag": "js",
+      "prerequisites": [
+        "projeto-de-software",
+        "web-framework-css"
+      ]
+    },
+    {
+      "id": "dev-operacoes-web",
+      "semester": 3,
+      "name": "Desenvolvimento e Operações na Web",
+      "hours": "2h, 2h",
+      "tag": "core",
+      "prerequisites": [
+        "servidores-web"
+      ]
+    },
+    {
+      "id": "poo",
+      "semester": 3,
+      "name": "Programação Orientada a Objetos",
+      "hours": "4h",
+      "tag": "js",
+      "prerequisites": [
+        "fundamentos-programacao"
+      ]
+    },
+    {
+      "id": "bd-relacional",
+      "semester": 3,
+      "name": "Banco de Dados Relacional",
+      "hours": "4h, 2h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "lingua-inglesa",
+      "semester": 3,
+      "name": "Língua Inglesa",
+      "hours": "2h",
+      "tag": "core",
+      "prerequisites": [
+        "optativa-humanidades"
+      ]
+    },
+    {
+      "id": "mobile",
+      "semester": 4,
+      "name": "Programação para Dispositivos Móveis",
+      "hours": "4h",
+      "tag": "js",
+      "prerequisites": []
+    },
+    {
+      "id": "certificadora-1",
+      "semester": 4,
+      "name": "Resolução de problemas / Certificadora 1",
+      "hours": "4h, 2h",
+      "tag": "extension",
+      "prerequisites": []
+    },
+    {
+      "id": "projetos-extensao",
+      "semester": 4,
+      "name": "Projetos de Extensão",
+      "hours": "2h, 4h",
+      "tag": "extension",
+      "prerequisites": [
+        "dev-operacoes-web"
+      ]
+    },
+    {
+      "id": "backend",
+      "semester": 4,
+      "name": "Desenvolvimento de Aplicações Backend",
+      "hours": "4h, 2h",
+      "tag": "php",
+      "prerequisites": [
+        "dev-operacoes-web",
+        "poo"
+      ]
+    },
+    {
+      "id": "bd-nosql",
+      "semester": 4,
+      "name": "Banco de Dados NoSQL",
+      "hours": "2h, 2h",
+      "tag": "core",
+      "prerequisites": [
+        "bd-relacional"
+      ]
+    },
+    {
+      "id": "ingles-ti",
+      "semester": 4,
+      "name": "Língua Inglesa no Contexto de Tecnologia da Informação",
+      "hours": "2h",
+      "tag": "core",
+      "prerequisites": [
+        "lingua-inglesa"
+      ]
+    },
+    {
+      "id": "projetos-mobile",
+      "semester": 5,
+      "name": "Desenvolvimento de Projetos para Dispositivos Móveis",
+      "hours": "0h, 4h",
+      "tag": "core",
+      "prerequisites": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "empreendedorismo",
+      "semester": 5,
+      "name": "Empreendedorismo",
+      "hours": "2h, 2h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "dev-operacoes-nuvem",
+      "semester": 5,
+      "name": "Desenvolvimento e Operações em Nuvem",
+      "hours": "2h, 2h",
+      "tag": "core",
+      "prerequisites": [
+        "dev-operacoes-web",
+        "projetos-extensao"
+      ]
+    },
+    {
+      "id": "backend-framework",
+      "semester": 5,
+      "name": "Desenvolvimento de Aplicações Backend com Framework",
+      "hours": "0h, 4h",
+      "tag": "php",
+      "prerequisites": [
+        "backend"
+      ]
+    },
+    {
+      "id": "certificadora-2",
+      "semester": 5,
+      "name": "Projetos de Extensão Colaborativos / Certificadora 2",
+      "hours": "2h, 8h",
+      "tag": "extension",
+      "prerequisites": []
+    },
+    {
+      "id": "tcc-1",
+      "semester": 5,
+      "name": "TCC 1",
+      "hours": "2h, 2h",
+      "tag": "core",
+      "prerequisites": [
+        "ingles-ti"
+      ]
+    },
+    {
+      "id": "topicos-especiais",
+      "semester": 6,
+      "name": "Tópicos especiais",
+      "hours": "0h, 2h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "gestao-startups",
+      "semester": 6,
+      "name": "Gestão de Startups",
+      "hours": "0h, 4h",
+      "tag": "core",
+      "prerequisites": [
+        "empreendedorismo"
+      ]
+    },
+    {
+      "id": "computacao-nuvem",
+      "semester": 6,
+      "name": "Computação em Nuvem",
+      "hours": "0h, 4h",
+      "tag": "core",
+      "prerequisites": [
+        "dev-operacoes-nuvem"
+      ]
+    },
+    {
+      "id": "arquitetura-sistemas-web",
+      "semester": 6,
+      "name": "Arquitetura de Sistemas Web",
+      "hours": "0h, 4h",
+      "tag": "core",
+      "prerequisites": [
+        "backend-framework"
+      ]
+    },
+    {
+      "id": "informatica-sociedade",
+      "semester": 6,
+      "name": "Informática na sociedade",
+      "hours": "0h, 2h",
+      "tag": "core",
+      "prerequisites": []
+    },
+    {
+      "id": "tcc-2",
+      "semester": 6,
+      "name": "TCC 2",
+      "hours": "0h, 4h",
+      "tag": "core",
+      "prerequisites": [
+        "tcc-1"
+      ]
+    }
+  ]
+}

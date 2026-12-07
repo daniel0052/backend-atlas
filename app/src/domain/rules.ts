@@ -216,10 +216,11 @@ export function projectProgress(
   state: ProgressState,
   roadmap: Roadmap,
   code: string,
+  activeTrack?: TrackId,
 ): { done: number; total: number; status: ProjectStatus } {
   const level = roadmap.realProjects.find((p) => p.code === code)?.level_id
   const entries = roadmap.themes
-    .filter((t) => t.level_id === level)
+    .filter((t) => t.level_id === level && (!activeTrack || t.track_id === null || t.track_id === activeTrack))
     .map((t) => findThemeProgress(state, t.id))
   const done = entries.filter((e) => e?.status === 'done').length
   const started = entries.some((e) => e && (e.status !== 'todo' || e.project_done))

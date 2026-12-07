@@ -62,22 +62,38 @@ afterEach(() => cleanup())
 
 describe('página principal (US-08)', () => {
   // US-08.AC-2
-  it('mostra a linha em serpentina com as etapas numeradas, as trilhas, os projetos, o stepper e o contador', () => {
+  it('mostra a linha em serpentina com as etapas numeradas, o seletor de trilha, os projetos, o stepper e o contador', () => {
     const { fetchSpy } = setup()
     const road = screen.getByRole('group', { name: /Linha do roadmap/ })
-    expect(within(road).getAllByRole('button', { name: /^\d+\. / })).toHaveLength(30)
+    expect(within(road).getAllByRole('button', { name: /^\d+\. / })).toHaveLength(24)
     expect(within(road).getByRole('button', { name: /^J1, projeto real/ })).toBeTruthy()
     expect(within(road).getByRole('button', { name: /^1\. PHP \(Júnior, trilha PHP\): a fazer, você está aqui/ })).toBeTruthy()
     expect(within(road).getByText('JÚNIOR')).toBeTruthy()
     expect(within(road).getByText('PLENO')).toBeTruthy()
     expect(within(road).getByText('PHP → Laravel')).toBeTruthy()
-    expect(within(road).getByText('Node.js → Express')).toBeTruthy()
+    expect(within(road).queryByText('JS/TS → Node.js → Express')).toBeNull()
+
+    const selector = screen.getByRole('group', { name: 'Trilha do júnior' })
+    expect(within(selector).getByRole('button', { name: /PHP/ }).getAttribute('aria-pressed')).toBe('true')
+    expect(within(selector).getByRole('button', { name: /JS\/TS/ }).getAttribute('aria-pressed')).toBe('false')
 
     const stepper = screen.getByRole('navigation', { name: 'Níveis' })
     expect(within(stepper).getByText('Júnior').getAttribute('aria-current')).toBe('step')
-    expect(screen.getByText('Etapa 1 · 0 de 21 feitas no júnior')).toBeTruthy()
+    expect(screen.getByText('Etapa 1 · 0 de 12 feitas no júnior')).toBeTruthy()
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('troca a trilha do júnior entre PHP e JS/TS e salva a escolha', async () => {
+    const { user } = setup()
+    const selector = screen.getByRole('group', { name: 'Trilha do júnior' })
+    await user.click(within(selector).getByRole('button', { name: /JS\/TS/ }))
+    expect(localStorage.getItem(KEYS.track)).toBe('node')
+
+    const road = screen.getByRole('group', { name: /Linha do roadmap/ })
+    expect(within(road).getByRole('button', { name: /^1\. Node\.js/ })).toBeTruthy()
+    expect(within(road).getByText('JS/TS → Node.js → Express')).toBeTruthy()
+    expect(within(road).queryByText('PHP → Laravel')).toBeNull()
   })
 
   // US-08.AC-3: a etapa abre num modal, sem descer a página
@@ -174,15 +190,15 @@ describe('página principal (US-08)', () => {
   })
 
   // US-04.AC-7, US-06.AC-1 (BR-12): a planta do projeto real, em blueprint
-  it('abre a planta do J1 com o incremento de cada etapa nas duas trilhas', async () => {
+  it('abre a planta do J1 com o incremento de cada etapa da trilha selecionada', async () => {
     const { user } = setup()
     const detail = await openStage(user, /^J1, projeto real/)
     const plan = within(detail).getByRole('group', { name: 'Planta do projeto J1' })
     expect(plan.className).toContain('atlas-blueprint')
     expect(within(plan).getByRole('heading', { name: 'J1 · Estoque e pedidos de uma distribuidora' })).toBeTruthy()
-    expect(within(plan).getByText(/Ainda não começou · 0 de 20 etapas feitas/)).toBeTruthy()
+    expect(within(plan).getByText(/Ainda não começou · 0 de 11 etapas feitas/)).toBeTruthy()
     expect(within(plan).getByRole('list', { name: 'PHP → Laravel' })).toBeTruthy()
-    expect(within(plan).getByRole('list', { name: 'Node.js → Express' })).toBeTruthy()
+    expect(within(plan).queryByRole('list', { name: 'JS/TS → Node.js → Express' })).toBeNull()
     expect(within(plan).getByText(/A API grava produtos e pedidos no MySQL/)).toBeTruthy()
   })
 
@@ -342,5 +358,43 @@ describe('página principal (US-08)', () => {
     await user.click(screen.getByRole('button', { name: 'Exportar progresso' }))
     expect(fetchSpy).not.toHaveBeenCalled()
     expect(xhrSpy).not.toHaveBeenCalled()
+  })
+
+  it('abre a aba Faculdade, marca matérias, salva aprendizados e dificuldades e persiste ao recarregar', async () => {
+    const { user, unmount } = setup()
+    await user.click(screen.getByRole('tab', { name: 'Faculdade' }))
+
+    expect(screen.getByRole('heading', { name: 'Sistemas para Internet' })).toBeTruthy()
+    expect(screen.getByText(/0 concluídas · 0 fazendo · 33 a fazer/)).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: /4h, 2h Desenvolvimento de Aplicações Backend\b/ }))
+    const dialog = screen.getByRole('dialog', { name: /Matéria selecionada: Desenvolvimento de Aplicações Backend/ })
+    await user.click(within(dialog).getByRole('button', { name: 'Fazendo' }))
+    await user.type(within(dialog).getByLabelText('O que aprendi'), 'Rotas REST e PDO.')
+    await user.type(within(dialog).getByLabelText('Maior dificuldade'), 'Tratamento de erros HTTP.')
+    await user.click(within(dialog).getByRole('button', { name: 'Fechar' }))
+
+    expect(screen.getByText(/0 concluídas · 1 fazendo · 32 a fazer/)).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: /4h, 2h Banco de Dados Relacional/ }))
+    const dialog2 = screen.getByRole('dialog', { name: /Matéria selecionada: Banco de Dados Relacional/ })
+    await user.click(within(dialog2).getByRole('button', { name: 'Concluída' }))
+    await user.click(within(dialog2).getByRole('button', { name: 'Fechar' }))
+
+    expect(screen.getByText(/1 concluídas · 1 fazendo · 31 a fazer/)).toBeTruthy()
+
+    // Filtra apenas por matérias em andamento
+    await user.click(within(screen.getByRole('group', { name: 'Filtrar por status' })).getByRole('button', { name: 'Fazendo' }))
+    expect(screen.getByRole('button', { name: /4h, 2h Desenvolvimento de Aplicações Backend\b/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /4h, 2h Banco de Dados Relacional/ })).toBeNull()
+
+    unmount()
+    const again = setup()
+    await again.user.click(screen.getByRole('tab', { name: 'Faculdade' }))
+    expect(screen.getByText(/1 concluídas · 1 fazendo · 31 a fazer/)).toBeTruthy()
+    await again.user.click(screen.getByRole('button', { name: /4h, 2h Desenvolvimento de Aplicações Backend\b/ }))
+    const reopened = screen.getByRole('dialog')
+    expect((within(reopened).getByLabelText('O que aprendi') as HTMLTextAreaElement).value).toBe('Rotas REST e PDO.')
+    expect((within(reopened).getByLabelText('Maior dificuldade') as HTMLTextAreaElement).value).toBe('Tratamento de erros HTTP.')
   })
 })

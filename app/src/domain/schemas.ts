@@ -231,6 +231,76 @@ export type Meta = z.infer<typeof MetaSchema>
 export const ThemePrefSchema = z.enum(['light', 'dark'])
 export type ThemePref = z.infer<typeof ThemePrefSchema>
 
+// ---------- faculdade (Matriz Sistemas para Internet): data/college.json e atlas:v1:college ----------
+
+export const COLLEGE_TEXT_MAX_LENGTH = 10_000
+
+export const SubjectTagSchema = z.enum(['php', 'js', 'extension', 'core'])
+export type SubjectTag = z.infer<typeof SubjectTagSchema>
+
+export const SubjectSchema = z.object({
+  id: slug,
+  semester: z.number().int().min(1).max(12),
+  name: z.string().min(1),
+  hours: z.string().min(1),
+  tag: SubjectTagSchema,
+  prerequisites: z.array(slug).default([]),
+})
+export type Subject = z.infer<typeof SubjectSchema>
+
+export const CollegeCurriculumSchema = z
+  .object({
+    formatVersion: z.literal(FORMAT_VERSION),
+    course: z.string().min(1),
+    semesters: z.array(z.number().int().min(1)).min(1),
+    subjects: z.array(SubjectSchema).min(1),
+  })
+  .superRefine((curriculum, ctx) => {
+    const issue = (message: string, path: Array<string | number>) => ctx.addIssue({ code: 'custom', message, path })
+    const semesterSet = new Set(curriculum.semesters)
+    const subjectIds = new Set(curriculum.subjects.map((s) => s.id))
+    for (const id of duplicates(curriculum.subjects.map((s) => s.id))) {
+      issue(`matéria repetida: ${id}`, ['subjects'])
+    }
+    curriculum.subjects.forEach((subject, i) => {
+      if (!semesterSet.has(subject.semester)) {
+        issue(`a matéria ${subject.id} está num período fora de semesters`, ['subjects', i, 'semester'])
+      }
+      for (const prereq of subject.prerequisites) {
+        if (!subjectIds.has(prereq)) {
+          issue(`a matéria ${subject.id} cita um pré-requisito inexistente: ${prereq}`, ['subjects', i, 'prerequisites'])
+        }
+      }
+    })
+  })
+export type CollegeCurriculum = z.infer<typeof CollegeCurriculumSchema>
+
+export const SubjectStatusSchema = z.enum(['todo', 'doing', 'done'])
+export type SubjectStatus = z.infer<typeof SubjectStatusSchema>
+
+export const SubjectProgressSchema = z.strictObject({
+  subject_id: slug,
+  status: SubjectStatusSchema,
+  learned: z.string().max(COLLEGE_TEXT_MAX_LENGTH),
+  difficulty: z.string().max(COLLEGE_TEXT_MAX_LENGTH),
+  notes: z.string().max(COLLEGE_TEXT_MAX_LENGTH),
+  updated_at: isoDateTime.nullable(),
+})
+export type SubjectProgress = z.infer<typeof SubjectProgressSchema>
+
+export const CollegeStateSchema = z.strictObject({
+  formatVersion: z.literal(FORMAT_VERSION),
+  subjects: z.array(SubjectProgressSchema),
+})
+export type CollegeState = z.infer<typeof CollegeStateSchema>
+
+export const CollegeFileSchema = z.strictObject({
+  formatVersion: z.literal(FORMAT_VERSION),
+  exportedAt: isoDateTime,
+  subjects: z.array(SubjectProgressSchema),
+})
+export type CollegeFile = z.infer<typeof CollegeFileSchema>
+
 // ---------- leitura e mensagens ----------
 
 /** Transforma os problemas do zod em frases curtas, com o caminho do campo. */
@@ -248,5 +318,10 @@ export type ParseResult<T> = { ok: true; value: T } | { ok: false; issues: strin
 
 export function parseRoadmap(input: unknown): ParseResult<Roadmap> {
   const result = RoadmapSchema.safeParse(input)
+  return result.success ? { ok: true, value: result.data } : { ok: false, issues: formatIssues(result.error, 10) }
+}
+
+export function parseCollege(input: unknown): ParseResult<CollegeCurriculum> {
+  const result = CollegeCurriculumSchema.safeParse(input)
   return result.success ? { ok: true, value: result.data } : { ok: false, issues: formatIssues(result.error, 10) }
 }

@@ -14,6 +14,8 @@ describe('armazenamento no navegador (ADR-0005)', () => {
       notebook: 'atlas:v1:notebook',
       meta: 'atlas:v1:meta',
       theme: 'atlas:v1:theme',
+      track: 'atlas:v1:track',
+      college: 'atlas:v1:college',
     })
   })
 
@@ -59,5 +61,14 @@ describe('armazenamento no navegador (ADR-0005)', () => {
     expect(createStore(localStorage).loadThemePref()).toBe('dark')
     localStorage.setItem(KEYS.theme, 'roxo')
     expect(createStore(localStorage).loadThemePref()).toBeNull()
+  })
+
+  it('guarda a trilha escolhida e usa php como padrão', () => {
+    const store = createStore(localStorage)
+    expect(store.loadTrackPref()).toBe('php')
+    store.saveTrackPref('node')
+    expect(createStore(localStorage).loadTrackPref()).toBe('node')
+    localStorage.setItem(KEYS.track, 'python')
+    expect(createStore(localStorage).loadTrackPref()).toBe('php')
   })
 })

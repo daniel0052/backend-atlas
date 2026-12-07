@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "note": "Júnior conferido em 2026-12-03 (T-07 e T-08): cada fonte foi aberta, os livros apontam para a página da editora ou do autor, e a ordem segue a pesquisa de vagas (research/2026-12-south-region.md), com o motivo de cada divergência do roadmap.sh. No pleno e no sênior, só etapas e fontes (BR-24, T-09).",
+  "note": "Júnior conferido em 2026-12-03 (T-07 e T-08) e atualizado em 2026-12-06 (R-56 a R-58): seletor de trilha (PHP ou JS/TS), JS/DOM/fetch antes de React, e pleno/sênior com banco avançado, observabilidade no pleno e Spec-Driven Dev / IA.",
   "levels": [
     {
       "id": "junior",
@@ -24,8 +24,8 @@
     },
     {
       "id": "node",
-      "name": "Node",
-      "path": "Node.js → Express",
+      "name": "JS/TS",
+      "path": "JS/TS → Node.js → Express",
       "lab_dir": "labs/node"
     }
   ],
@@ -116,26 +116,41 @@
       ]
     },
     {
-      "id": "php-frontend",
+      "id": "php-javascript",
       "level_id": "junior",
       "track_id": "php",
       "order": 7,
-      "name": "Front-end",
+      "name": "JavaScript no navegador",
+      "tutor": "javascript",
+      "has_frontend": true,
+      "project_step": "Uma tela simples em HTML, CSS e JavaScript puro (DOM e fetch) que faz login e acompanha o estoque pela API.",
+      "source_ids": [
+        "mdn-fetch",
+        "mdn-http"
+      ],
+      "order_note": "JavaScript puro no navegador (DOM, fetch e async/await) antes do React, seguindo a mesma regra de linguagem antes do framework (R-57)."
+    },
+    {
+      "id": "php-frontend",
+      "level_id": "junior",
+      "track_id": "php",
+      "order": 8,
+      "name": "React",
       "tutor": "react",
       "has_frontend": true,
-      "project_step": "Uma tela em React, TypeScript e Tailwind que faz login e acompanha o estoque pela API.",
+      "project_step": "A mesma tela refeita em React, TypeScript e Tailwind, com estados de carregamento e erro.",
       "source_ids": [
         "react-docs",
         "typescript-handbook",
         "tailwind-docs"
       ],
-      "order_note": "O roadmap.sh põe Frontend Basics antes da linguagem; aqui o front-end é apoio do J1 e entra quando a API já existe (BR-15)."
+      "order_note": "O roadmap.sh põe Frontend Basics antes da linguagem; aqui o React entra quando a API e o JS puro no navegador já existem (BR-15, R-57)."
     },
     {
       "id": "php-docker",
       "level_id": "junior",
       "track_id": "php",
-      "order": 8,
+      "order": 9,
       "name": "Docker",
       "tutor": "docker",
       "project_step": "O J1, o MySQL e a tela no Docker Compose, com um comando para subir tudo.",
@@ -148,7 +163,7 @@
       "id": "php-security",
       "level_id": "junior",
       "track_id": "php",
-      "order": 9,
+      "order": 10,
       "name": "Segurança",
       "tutor": "http",
       "project_step": "O J1 conferido contra o OWASP ASVS nível 1: entrada validada, erros sem detalhes internos e cabeçalhos.",
@@ -161,7 +176,7 @@
       "id": "php-deploy",
       "level_id": "junior",
       "track_id": "php",
-      "order": 10,
+      "order": 11,
       "name": "Deploy",
       "tutor": "docker",
       "project_step": "O J1 publicado num plano gratuito, com HTTPS, CI verde e README com demo.",
@@ -173,7 +188,7 @@
       "id": "node-language",
       "level_id": "junior",
       "track_id": "node",
-      "order": 11,
+      "order": 12,
       "name": "Node.js",
       "tutor": "node",
       "project_step": "O núcleo do J1 em TypeScript com Node.js, rodando no terminal, num repositório Git novo.",
@@ -182,13 +197,13 @@
         "typescript-handbook",
         "git-docs"
       ],
-      "order_note": "A trilha Node repete a ordem da trilha PHP e refaz o mesmo J1 (BR-30); os motivos de cada posição estão nas etapas da trilha PHP."
+      "order_note": "A trilha JS/TS segue a mesma progressão da trilha PHP para o J1 (BR-30); os motivos de cada posição estão nas etapas da trilha PHP."
     },
     {
       "id": "node-http",
       "level_id": "junior",
       "track_id": "node",
-      "order": 12,
+      "order": 13,
       "name": "HTTP",
       "tutor": "http",
       "project_step": "A API JSON com o módulo http do Node, sem framework.",
@@ -201,7 +216,7 @@
       "id": "node-database",
       "level_id": "junior",
       "track_id": "node",
-      "order": 13,
+      "order": 14,
       "name": "Banco de dados",
       "tutor": "postgresql",
       "project_step": "A API grava no PostgreSQL, num container Docker, com SQL escrito à mão e o driver pg; a nota registra as diferenças que você achou em relação ao MySQL.",
@@ -216,7 +231,7 @@
       "id": "express",
       "level_id": "junior",
       "track_id": "node",
-      "order": 14,
+      "order": 15,
       "name": "Express",
       "tutor": "express",
       "project_step": "O mesmo J1 refeito em Express: rotas, middlewares e tratamento de erros.",
@@ -229,7 +244,7 @@
       "id": "node-tests",
       "level_id": "junior",
       "track_id": "node",
-      "order": 15,
+      "order": 16,
       "name": "Testes",
       "tutor": "node",
       "project_step": "Testes de unidade e de API, com o PostgreSQL num container.",
@@ -241,7 +256,7 @@
       "id": "node-auth",
       "level_id": "junior",
       "track_id": "node",
-      "order": 16,
+      "order": 17,
       "name": "Autenticação",
       "tutor": "express",
       "project_step": "Login com senha em hash e rotas protegidas por token na API em Express.",
@@ -250,23 +265,40 @@
       ]
     },
     {
+      "id": "node-javascript",
+      "level_id": "junior",
+      "track_id": "node",
+      "order": 18,
+      "name": "DOM e fetch",
+      "tutor": "javascript",
+      "has_frontend": true,
+      "project_step": "Uma tela simples em HTML, CSS e JS no navegador (DOM e fetch) consumindo a API em Express.",
+      "source_ids": [
+        "mdn-fetch",
+        "mdn-http"
+      ],
+      "order_note": "DOM e fetch sem framework antes de passar para React (R-57)."
+    },
+    {
       "id": "node-frontend",
       "level_id": "junior",
       "track_id": "node",
-      "order": 17,
-      "name": "Front-end",
+      "order": 19,
+      "name": "React",
       "tutor": "react",
       "has_frontend": true,
-      "project_step": "A mesma tela React, agora apontando para a API em Express.",
+      "project_step": "A mesma tela refeita em React, TypeScript e Tailwind apontando para a API em Express.",
       "source_ids": [
-        "react-docs"
+        "react-docs",
+        "typescript-handbook",
+        "tailwind-docs"
       ]
     },
     {
       "id": "node-docker",
       "level_id": "junior",
       "track_id": "node",
-      "order": 18,
+      "order": 20,
       "name": "Docker",
       "tutor": "docker",
       "project_step": "A API em Express, o PostgreSQL e a tela no Docker Compose.",
@@ -278,7 +310,7 @@
       "id": "node-security",
       "level_id": "junior",
       "track_id": "node",
-      "order": 19,
+      "order": 21,
       "name": "Segurança",
       "tutor": "http",
       "project_step": "A API em Express conferida contra o OWASP ASVS nível 1.",
@@ -290,7 +322,7 @@
       "id": "node-deploy",
       "level_id": "junior",
       "track_id": "node",
-      "order": 20,
+      "order": 22,
       "name": "Deploy",
       "tutor": "docker",
       "project_step": "O J1 em Express publicado num plano gratuito, com HTTPS, CI verde e README com demo.",
@@ -299,9 +331,23 @@
       ]
     },
     {
-      "id": "design-patterns",
+      "id": "database-advanced",
       "level_id": "mid",
       "order": 1,
+      "name": "Banco de dados avançado",
+      "project_step": "",
+      "source_ids": [
+        "postgresql-docs",
+        "mysql-manual",
+        "ddia"
+      ],
+      "tutor": "sql",
+      "order_note": "Índices, EXPLAIN, transações, isolamento e concorrência antes de escalar arquitetura e mensageria (R-58)."
+    },
+    {
+      "id": "design-patterns",
+      "level_id": "mid",
+      "order": 2,
       "name": "Padrões de projeto",
       "project_step": "",
       "source_ids": [
@@ -312,7 +358,7 @@
     {
       "id": "clean-architecture",
       "level_id": "mid",
-      "order": 2,
+      "order": 3,
       "name": "Clean Architecture",
       "project_step": "",
       "source_ids": [
@@ -323,7 +369,7 @@
     {
       "id": "messaging",
       "level_id": "mid",
-      "order": 3,
+      "order": 4,
       "name": "Mensageria",
       "project_step": "",
       "source_ids": [
@@ -334,7 +380,7 @@
     {
       "id": "cache",
       "level_id": "mid",
-      "order": 4,
+      "order": 5,
       "name": "Cache",
       "project_step": "",
       "source_ids": [
@@ -343,9 +389,21 @@
       "tutor": "cache"
     },
     {
+      "id": "observability",
+      "level_id": "mid",
+      "order": 6,
+      "name": "Observabilidade",
+      "project_step": "",
+      "source_ids": [
+        "opentelemetry-docs"
+      ],
+      "tutor": "observability",
+      "order_note": "Logs estruturados, métricas e traces básicos entram no pleno em vez de ficar só no fim do sênior (R-58)."
+    },
+    {
       "id": "ci-cd",
       "level_id": "mid",
-      "order": 5,
+      "order": 7,
       "name": "CI/CD",
       "project_step": "",
       "source_ids": [
@@ -356,13 +414,26 @@
     {
       "id": "aws",
       "level_id": "mid",
-      "order": 6,
+      "order": 8,
       "name": "AWS",
       "project_step": "",
       "source_ids": [
         "aws-docs"
       ],
       "tutor": "aws"
+    },
+    {
+      "id": "spec-driven-ai",
+      "level_id": "mid",
+      "order": 9,
+      "name": "Spec-Driven Dev e IA",
+      "project_step": "",
+      "source_ids": [
+        "owasp-llm-top-10",
+        "github-actions"
+      ],
+      "tutor": "ai-engineering",
+      "order_note": "Depois de construir base sem IA no júnior, o pleno introduz Spec-Driven Development, revisão crítica de código gerado por agentes e integração de APIs de IA (R-58)."
     },
     {
       "id": "ddd",
@@ -398,15 +469,17 @@
       "tutor": "kubernetes"
     },
     {
-      "id": "observability",
+      "id": "ai-systems",
       "level_id": "senior",
       "order": 4,
-      "name": "Observabilidade",
+      "name": "Sistemas com IA",
       "project_step": "",
       "source_ids": [
-        "opentelemetry-docs"
+        "owasp-llm-top-10",
+        "ddia"
       ],
-      "tutor": "observability"
+      "tutor": "ai-engineering",
+      "order_note": "Arquitetura de sistemas com LLMs em produção: RAG, evals, latência, controle de custo e segurança (R-58)."
     }
   ],
   "sources": [
@@ -689,6 +762,22 @@
       "author": "Git",
       "chapters": "",
       "url": "https://git-scm.com/docs"
+    },
+    {
+      "id": "mdn-fetch",
+      "kind": "docs",
+      "title": "MDN: Using the Fetch API",
+      "author": "Mozilla",
+      "chapters": "Fetch API, async/await e tratamento de respostas HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    {
+      "id": "owasp-llm-top-10",
+      "kind": "spec",
+      "title": "OWASP Top 10 for LLM Applications",
+      "author": "OWASP Foundation",
+      "chapters": "Prompt Injection, Sensitive Information Disclosure, Excessive Agency e Supply Chain",
+      "url": "https://genai.owasp.org/llm-top-10/"
     }
   ],
   "realProjects": [
@@ -696,7 +785,7 @@
       "code": "J1",
       "level_id": "junior",
       "name": "Estoque e pedidos de uma distribuidora",
-      "pitch": "API de estoque e pedidos de uma distribuidora fictícia, construída etapa por etapa, com tela, testes, CI e demo publicada em PHP com Laravel e em Node com Express. É a primeira fase do projeto que continua no P1 e no S1.",
+      "pitch": "API de estoque e pedidos de uma distribuidora fictícia, construída etapa por etapa, com tela, testes, CI e demo publicada na trilha escolhida (PHP com Laravel ou JS/TS com Node e Express). É a primeira fase do projeto que continua no P1 e no S1.",
       "links": []
     },
     {

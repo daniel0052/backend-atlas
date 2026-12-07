@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # Dashboard
@@ -9,14 +9,14 @@ updated: 2026-12-03
 |---|---|
 | Projeto | Backend Atlas · `api` · `medium` · trilha `low` · sem fatores de risco |
 | Stack | PHP + Laravel + MySQL · Node.js + Express + PostgreSQL · React + Vite + TypeScript + Tailwind CSS · Docker · AWS no pleno |
-| Página principal | App local em `app/` (React + Vite + TypeScript + Tailwind): estrada, mapa, progresso, caderno e estante; estado no localStorage; export para `data/progress.json` (público) e `labs/notebook.json` (privado); o roadmap como linha em serpentina com zonas de nível, sem desenho de estrada, com modo claro e escuro ([tokens](../design/tokens.json) e [prévia](../design/preview.html)) |
+| Página principal | App local em `app/` (React + Vite + TypeScript + Tailwind): aba **Roadmap** (seletor `PHP` / `JS/TS`, estrada em serpentina, progresso, caderno e estante) e aba **Faculdade** (matriz Sistemas para Internet com 33 matérias, status simultâneo e registros de aprendizado/dificuldade); estado no localStorage; export para `data/progress.json`, `labs/notebook.json` e `college.json`; modo claro e escuro ([tokens](../design/tokens.json) e [prévia](../design/preview.html)) |
 | Estudo | Duas trilhas, uma por vez (PHP → Laravel, depois Node → Express), construindo o mesmo J1, que cresce a cada etapa; prova por etapa com o tutor (`/tutor <assunto> prova`) e vídeo opcional; pastas `labs/<ferramenta>/` com `exercises/`, `projects/` e `exams/`, fora do git; custo zero |
 | Requisitos | 17 FR · 12 NFR · 12 NFR-SEC · 35 BR |
 | Histórias | 8 (US-01 a US-08), nenhuma bloqueada |
-| Tarefas | 21 (T-01 a T-21), 16 feitas (T-01: protocolo de tutoria; T-02: `labs/` no `.gitignore`; T-04 e T-05: pesquisa de vagas e conferência da stack; T-08: trilha Node e prioridade pela pesquisa; T-06: regras no README; T-07: trilha PHP do mapa conferida; T-12 a T-14: canais, tutores e `/tutor`; T-16 a T-21: a página principal) |
+| Tarefas | 23 (T-01 a T-23), 19 feitas (incluindo T-07, T-08, T-09, T-16 a T-23; faltam T-03, T-10, T-11 e T-15) |
 | ADRs | 5, todos aceitos menos o ADR-0003 (`proposed`) |
 | Dúvidas abertas | 1 (Q-12, não bloqueia) · 9 suposições menores |
-| Fase | 0 · estrutura mínima; da fase 2, a página está pronta (US-08), com o `data/roadmap.json` de exemplo |
+| Fase | 2 · página principal e mapa prontos (incluindo pleno/sênior, seletor de trilha e aba Faculdade) |
 | Próximos passos | Começar a etapa 1: criar o J1 (T-11) e usar o `/tutor php` (T-15 e T-03) |
 | Pesquisa | [`research/2026-12-south-region.md`](../research/2026-12-south-region.md): 97 vagas no Sul (32 júnior ou pleno); confirma PHP + Laravel, Node.js, React, PostgreSQL e MySQL, e AWS |
 

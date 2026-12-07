@@ -24,23 +24,23 @@ function sampleProgress(): ProgressState {
   return ok(setCheck(state, 'php-database', 'project_done', true))
 }
 
-const juniorIds = realRoadmap.themes.filter((t) => t.level_id === 'junior').map((t) => t.id)
+const phpJuniorIds = realRoadmap.themes.filter((t) => t.level_id === 'junior' && t.track_id === 'php').map((t) => t.id)
 
 describe('linha em serpentina (US-08.AC-2)', () => {
-  const stages = buildStages(realRoadmap, sampleProgress())
+  const stages = buildStages(realRoadmap, sampleProgress(), 'php')
 
   it('põe as etapas em ordem, numera as etapas e deixa os projetos reais como marcos', () => {
-    expect(stages.map((s) => s.code ?? s.name).slice(0, 8)).toEqual([
-      'PHP', 'HTTP', 'Banco de dados', 'Laravel', 'Testes', 'Autenticação', 'Front-end', 'Docker',
+    expect(stages.map((s) => s.code ?? s.name).slice(0, 9)).toEqual([
+      'PHP', 'HTTP', 'Banco de dados', 'Laravel', 'Testes', 'Autenticação', 'JavaScript no navegador', 'React', 'Docker',
     ])
-    expect(stages).toHaveLength(33)
+    expect(stages).toHaveLength(27)
     expect(stages.filter((s) => s.kind === 'theme').map((s) => s.number)).toEqual(
-      Array.from({ length: 30 }, (_, i) => i + 1),
+      Array.from({ length: 24 }, (_, i) => i + 1),
     )
     expect(stages.filter((s) => s.kind === 'project').map((s) => [s.code, s.number])).toEqual([
       ['J1', null], ['P1', null], ['S1', null],
     ])
-    expect(stages[20]!.code).toBe('J1')
+    expect(stages[11]!.code).toBe('J1')
   })
 
   it('marca feita, estudando e a fazer, e põe "você está aqui" na etapa estudando', () => {
@@ -51,17 +51,25 @@ describe('linha em serpentina (US-08.AC-2)', () => {
   })
 
   it('sem etapa estudando, "você está aqui" fica na primeira etapa que falta', () => {
-    const fresh = buildStages(realRoadmap, done(emptyProgress(realRoadmap), 'php-language'))
+    const fresh = buildStages(realRoadmap, done(emptyProgress(realRoadmap), 'php-language'), 'php')
     expect(fresh.filter((s) => s.here).map((s) => s.name)).toEqual(['HTTP'])
   })
 
   // US-04.AC-7, BR-12: o projeto real fica pronto quando todas as etapas do nível estão feitas
-  it('o J1 fica pronto quando as etapas do júnior estão feitas, e a linha segue para o pleno', () => {
-    const allJunior = juniorIds.reduce((state, id) => done(state, id), emptyProgress(realRoadmap))
-    const after = buildStages(realRoadmap, allJunior)
+  it('o J1 fica pronto quando as etapas da trilha escolhida estão feitas, e a linha segue para o pleno', () => {
+    const allPhpJunior = phpJuniorIds.reduce((state, id) => done(state, id), emptyProgress(realRoadmap))
+    const after = buildStages(realRoadmap, allPhpJunior, 'php')
     expect(after.find((s) => s.code === 'J1')?.status).toBe('done')
-    expect(after.filter((s) => s.here).map((s) => s.name)).toEqual(['Padrões de projeto'])
+    expect(after.filter((s) => s.here).map((s) => s.name)).toEqual(['Banco de dados avançado'])
     expect(stages.find((s) => s.code === 'J1')?.status).toBe('todo')
+  })
+
+  it('filtra o júnior pela trilha JS/TS quando selecionada', () => {
+    const nodeStages = buildStages(realRoadmap, emptyProgress(realRoadmap), 'node')
+    expect(nodeStages[0]?.name).toBe('Node.js')
+    expect(nodeStages[0]?.trackPath).toBe('JS/TS → Node.js → Express')
+    expect(nodeStages.some((s) => s.id === 'php-language')).toBe(false)
+    expect(nodeStages.some((s) => s.id === 'node-javascript')).toBe(true)
   })
 
   it('começa à esquerda, vai para a direita e desce alternando', () => {
@@ -87,7 +95,7 @@ describe('linha em serpentina (US-08.AC-2)', () => {
     const { segments } = layoutSerpentine(stages, REGULAR)
     expect(segments.slice(0, 3).map((s) => s.walked)).toEqual([true, true, false])
     expect(segments[0]!.level).toBe('junior')
-    expect(segments[20]!.level).toBe('mid')
+    expect(segments[11]!.level).toBe('mid')
     expect(segments.filter((s) => s.walked).map((s) => s.walkOrder)).toEqual([0, 1])
   })
 
@@ -95,12 +103,11 @@ describe('linha em serpentina (US-08.AC-2)', () => {
     const { points } = layoutSerpentine(stages, REGULAR)
     expect(points.filter((p) => p.levelLabel).map((p) => [p.stage.name, p.levelLabel])).toEqual([
       ['PHP', 'JÚNIOR'],
-      ['Padrões de projeto', 'PLENO'],
+      ['Banco de dados avançado', 'PLENO'],
       ['DDD', 'SÊNIOR'],
     ])
     expect(points.filter((p) => p.trackLabel).map((p) => [p.stage.name, p.trackLabel])).toEqual([
       ['PHP', 'PHP → Laravel'],
-      ['Node.js', 'Node.js → Express'],
     ])
   })
 
@@ -113,7 +120,7 @@ describe('linha em serpentina (US-08.AC-2)', () => {
   it('o resumo do topo diz a etapa e quantas estão feitas no nível', () => {
     const summary = summarize(stages, realRoadmap)
     expect(summary.where).toBe('Banco de dados')
-    expect(summary.counter).toBe('Etapa 3 · 2 de 21 feitas no júnior')
+    expect(summary.counter).toBe('Etapa 3 · 2 de 12 feitas no júnior')
     expect(summary.levelId).toBe('junior')
   })
 })

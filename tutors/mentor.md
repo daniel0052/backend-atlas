@@ -5,7 +5,7 @@ Ativado por `/tutor mentor`; a prova, por `/tutor mentor prova`. O protocolo (es
 | Item | Valor |
 |---|---|
 | Assunto | `mentor` |
-| Carrega junto | [`php`](php.md), [`laravel`](laravel.md), [`node`](node.md), [`express`](express.md), [`sql`](sql.md), [`mysql`](mysql.md), [`postgresql`](postgresql.md), [`react`](react.md), [`typescript`](typescript.md), [`tailwind`](tailwind.md), [`docker`](docker.md), [`git`](git.md), [`http`](http.md), [`design-patterns`](design-patterns.md), [`clean-architecture`](clean-architecture.md), [`messaging`](messaging.md), [`cache`](cache.md), [`ci-cd`](ci-cd.md), [`aws`](aws.md), [`ddd`](ddd.md), [`system-design`](system-design.md), [`kubernetes`](kubernetes.md), [`observability`](observability.md) |
+| Carrega junto | [`php`](php.md), [`laravel`](laravel.md), [`node`](node.md), [`express`](express.md), [`sql`](sql.md), [`mysql`](mysql.md), [`postgresql`](postgresql.md), [`javascript`](javascript.md), [`react`](react.md), [`typescript`](typescript.md), [`tailwind`](tailwind.md), [`docker`](docker.md), [`git`](git.md), [`http`](http.md), [`design-patterns`](design-patterns.md), [`clean-architecture`](clean-architecture.md), [`messaging`](messaging.md), [`cache`](cache.md), [`ci-cd`](ci-cd.md), [`aws`](aws.md), [`ai-engineering`](ai-engineering.md), [`ddd`](ddd.md), [`system-design`](system-design.md), [`kubernetes`](kubernetes.md), [`observability`](observability.md) |
 | Pasta de estudo | `labs/php/` e `labs/node/` (`theory/`, `exercises/`, `projects/` e `exams/`) |
 | Versão em uso | Lê a versão de cada ferramenta do projeto, como cada tutor descreve. |
 

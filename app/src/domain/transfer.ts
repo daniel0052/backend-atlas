@@ -35,11 +35,11 @@ export function exportNotebook(notebook: NotebookState, now: Date): NotebookFile
 }
 
 /** JSON legível (NFR-10), com quebra de linha no fim para o diff do git ficar limpo. */
-export function toJson(file: ProgressFile | NotebookFile): string {
+export function toJson(file: ProgressFile | NotebookFile | { formatVersion: number; exportedAt: string }): string {
   return `${JSON.stringify(file, null, 2)}\n`
 }
 
-function readVersioned(text: string): ImportResult<Record<string, unknown>> {
+export function readVersioned(text: string): ImportResult<Record<string, unknown>> {
   let data: unknown
   try {
     data = JSON.parse(text)

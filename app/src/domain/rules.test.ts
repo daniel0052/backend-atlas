@@ -171,6 +171,12 @@ describe('regras do progresso (US-04)', () => {
     expect(projectProgress(state, roadmap, 'J1')).toEqual({ done: 3, total: 3, status: 'done' })
   })
 
+  it('filtra o progresso do J1 pela trilha escolhida', () => {
+    const state = finish(finish(emptyProgress(roadmap), 'php-http'), 'php-database')
+    expect(projectProgress(state, roadmap, 'J1', 'php')).toEqual({ done: 2, total: 2, status: 'done' })
+    expect(projectProgress(state, roadmap, 'J1', 'node')).toEqual({ done: 0, total: 1, status: 'todo' })
+  })
+
   // US-08.AC-5 (FR-16, R-47): status de leitura só nos livros
   it('marca o status de leitura de um livro, e não de uma referência', () => {
     const state = ok(setReading(emptyProgress(roadmap), 'ddia', 'reading'))

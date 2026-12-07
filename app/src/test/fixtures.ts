@@ -1,8 +1,14 @@
-import { rawRoadmap } from '../data'
-import { parseRoadmap, type Roadmap } from '../domain/schemas'
+import { rawCollege, rawRoadmap } from '../data'
+import { parseCollege, parseRoadmap, type CollegeCurriculum, type Roadmap } from '../domain/schemas'
 
 export function mustParse(input: unknown): Roadmap {
   const result = parseRoadmap(input)
+  if (!result.ok) throw new Error(result.issues.join('\n'))
+  return result.value
+}
+
+export function mustParseCollege(input: unknown): CollegeCurriculum {
+  const result = parseCollege(input)
   if (!result.ok) throw new Error(result.issues.join('\n'))
   return result.value
 }
@@ -36,6 +42,9 @@ export const roadmap = mustParse(fixtureInput)
 
 /** O data/roadmap.json do repositório, o mesmo que a página abre. */
 export const realRoadmap = mustParse(rawRoadmap)
+
+/** O data/college.json do repositório, a matriz de Sistemas para Internet. */
+export const realCollege = mustParseCollege(rawCollege)
 
 /** Meio-dia no fuso local: a data local é sempre 2026-12-03. */
 export const NOW = new Date(2026, 11, 3, 12, 0, 0)

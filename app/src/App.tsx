@@ -1,11 +1,20 @@
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { BackupSection, type TransferKind, type TransferMessage } from './components/BackupSection'
+import { CollegeSection, type CollegeActions } from './components/CollegeSection'
 import { RoadSection } from './components/RoadSection'
 import { Shelf } from './components/Shelf'
 import { ProjectDetail, ThemeDetail, type NotebookActions, type PlanGroup, type ThemeActions } from './components/StageDetail'
 import { StageDialog } from './components/StageDialog'
 import { Alert, Button } from './components/ui'
+import { rawCollege } from './data'
 import { backupNotice } from './domain/backup'
+import {
+  COLLEGE_FILENAME,
+  exportCollege,
+  importCollege,
+  setSubjectStatus,
+  updateSubjectReflection,
+} from './domain/college'
 import { localDate } from './domain/dates'
 import { addNote, notesFor, removeNote } from './domain/notebook'
 import {
@@ -21,7 +30,17 @@ import {
   stopTheme,
   type RuleResult,
 } from './domain/rules'
-import { isBook, type NotebookState, type ProgressState, type Roadmap, type ThemePref } from './domain/schemas'
+import {
+  isBook,
+  parseCollege,
+  type CollegeCurriculum,
+  type CollegeState,
+  type NotebookState,
+  type ProgressState,
+  type Roadmap,
+  type ThemePref,
+  type TrackId,
+} from './domain/schemas'
 import { buildStages, summarize } from './domain/serpentine'
 import { nextTheme, resolveTheme } from './domain/theme'
 import {
@@ -39,31 +58,55 @@ import { createStore } from './storage'
 
 export interface AppProps {
   roadmap: Roadmap
+  college?: CollegeCurriculum
   storage: Storage
   now?: () => Date
   download?: (filename: string, text: string) => void
   systemPrefersDark?: boolean
 }
 
+type ActiveTab = 'roadmap' | 'college'
+
 const defaultNow = () => new Date()
 
-export function App({ roadmap, storage, now = defaultNow, download = downloadText, systemPrefersDark = false }: AppProps) {
+const defaultCollege: CollegeCurriculum = (() => {
+  const parsed = parseCollege(rawCollege)
+  if (!parsed.ok) throw new Error(parsed.issues.join('\n'))
+  return parsed.value
+})()
+
+export function App({
+  roadmap,
+  college = defaultCollege,
+  storage,
+  now = defaultNow,
+  download = downloadText,
+  systemPrefersDark = false,
+}: AppProps) {
   const store = useMemo(() => createStore(storage), [storage])
   const [initial] = useState(() => ({
     progress: store.loadProgress(roadmap),
     notebook: store.loadNotebook(),
+    collegeState: store.loadCollege(college),
     meta: store.loadMeta(),
     themePref: store.loadThemePref(),
+    trackPref: store.loadTrackPref(),
   }))
 
+  const [tab, setTab] = useState<ActiveTab>('roadmap')
+  const [activeTrack, setActiveTrack] = useState<TrackId>(initial.trackPref)
   const [progress, setProgress] = useState(initial.progress.value)
   const [notebook, setNotebook] = useState(initial.notebook.value)
+  const [collegeState, setCollegeState] = useState(initial.collegeState.value)
   const [meta, setMeta] = useState(initial.meta.value)
   const [problems, setProblems] = useState<string[]>(() =>
-    [initial.progress.problem, initial.notebook.problem, initial.meta.problem].filter((p): p is string => p !== null),
+    [initial.progress.problem, initial.notebook.problem, initial.collegeState.problem, initial.meta.problem].filter(
+      (p): p is string => p !== null,
+    ),
   )
   const [savedTheme, setSavedTheme] = useState<ThemePref | null>(initial.themePref)
   const [transfer, setTransfer] = useState<TransferMessage | null>(null)
+  const [collegeTransfer, setCollegeTransfer] = useState<TransferMessage | null>(null)
 
   // Tema: segue o sistema até o estudante escolher (NFR-11).
   const theme = resolveTheme(savedTheme, systemPrefersDark)
@@ -72,7 +115,7 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
   }, [theme])
 
   const today = localDate(now())
-  const stages = useMemo(() => buildStages(roadmap, progress), [roadmap, progress])
+  const stages = useMemo(() => buildStages(roadmap, progress, activeTrack), [roadmap, progress, activeTrack])
   const summary = useMemo(() => summarize(stages, roadmap), [stages, roadmap])
   const stageLabels = useMemo(
     () => new Map(stages.filter((s) => s.kind === 'theme').map((s) => [s.id, `${s.number}. ${s.name}`])),
@@ -100,6 +143,17 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
   function commitNotebook(next: NotebookState) {
     if (!store.saveNotebook(next)) reportSaveFailure()
     setNotebook(next)
+  }
+
+  function commitCollege(next: CollegeState) {
+    if (!store.saveCollege(next)) reportSaveFailure()
+    setCollegeState(next)
+  }
+
+  function selectTrack(track: TrackId) {
+    store.saveTrackPref(track)
+    setActiveTrack(track)
+    setSelectedKey(null)
   }
 
   function apply(result: RuleResult): RuleResult {
@@ -176,6 +230,30 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
     setTransfer({ kind: 'success', title: 'Caderno importado.', body: `${result.value.notes.length} anotações no caderno.` })
   }
 
+  const collegeActions: CollegeActions = {
+    setStatus: (subjectId, status) => commitCollege(setSubjectStatus(collegeState, subjectId, status, now())),
+    updateReflection: (subjectId, patch) => commitCollege(updateSubjectReflection(collegeState, subjectId, patch, now())),
+    exportFile() {
+      download(COLLEGE_FILENAME, toJson(exportCollege(collegeState, now())))
+      setCollegeTransfer({ kind: 'success', title: 'Faculdade exportada.', body: 'Arquivo college.json gerado com suas matérias e anotações.' })
+    },
+    async importFile(file) {
+      const refuse = (reason: string) =>
+        setCollegeTransfer({ kind: 'danger', title: 'Esse arquivo não pôde ser importado.', body: `${reason} Nada foi alterado.` })
+      if (file.size > MAX_IMPORT_BYTES) return refuse('O arquivo passa de 5 MB.')
+      let text: string
+      try {
+        text = await file.text()
+      } catch {
+        return refuse('Não deu para ler o arquivo.')
+      }
+      const result = importCollege(text, college)
+      if (!result.ok) return refuse(result.reason)
+      commitCollege(result.value)
+      setCollegeTransfer({ kind: 'success', title: 'Faculdade importada.', body: 'Matérias e anotações restauradas do arquivo.' })
+    },
+  }
+
   const reading = useMemo(() => new Map(progress.reading.map((r) => [r.source_id, r.status])), [progress.reading])
 
   function renderStage() {
@@ -220,7 +298,7 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
         key={selected.key}
         stage={selected}
         project={project}
-        progress={projectProgress(progress, roadmap, project.code)}
+        progress={projectProgress(progress, roadmap, project.code, activeTrack)}
         groups={groups}
       />
     )
@@ -228,7 +306,7 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
 
   return (
     <div className="mx-auto max-w-[1000px] px-5 pb-16 pt-8 sm:px-6">
-      <header className="mb-7 flex items-start justify-between gap-4">
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="m-0 text-h1 font-medium">Backend Atlas</h1>
           <p className="m-0 text-muted">Roadmap de back-end, do júnior ao sênior</p>
@@ -237,6 +315,31 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
           {theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
         </Button>
       </header>
+
+      <div role="tablist" aria-label="Seções do Atlas" className="mb-7 flex flex-wrap gap-2 border-b border-border pb-3">
+        {(
+          [
+            ['roadmap', 'Roadmap'],
+            ['college', 'Faculdade'],
+          ] as const
+        ).map(([id, label]) => {
+          const active = tab === id
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(id)}
+              className={`cursor-pointer rounded-pill border px-4 py-1.5 text-small font-medium transition-colors duration-150 ease-atlas ${
+                active ? 'border-text bg-text text-bg' : 'border-border bg-surface text-muted hover:text-text'
+              }`}
+            >
+              {label}
+            </button>
+          )
+        })}
+      </div>
 
       {problems.length > 0 || notice ? (
         <div className="mb-6 grid gap-2.5">
@@ -261,25 +364,40 @@ export function App({ roadmap, storage, now = defaultNow, download = downloadTex
         </div>
       ) : null}
 
-      <main className="grid gap-12">
-        <RoadSection levels={roadmap.levels} stages={stages} summary={summary} selectedKey={selected?.key ?? null} onSelect={setSelectedKey} />
+      {tab === 'roadmap' ? (
+        <main className="grid gap-12">
+          <RoadSection
+            levels={roadmap.levels}
+            tracks={roadmap.tracks}
+            activeTrack={activeTrack}
+            onSelectTrack={selectTrack}
+            stages={stages}
+            summary={summary}
+            selectedKey={selected?.key ?? null}
+            onSelect={setSelectedKey}
+          />
 
-        {selected ? (
-          <StageDialog
-            label={`Etapa selecionada: ${selected.kind === 'project' ? selected.code : selected.name}`}
-            prev={stages[selectedIndex - 1] ?? null}
-            next={stages[selectedIndex + 1] ?? null}
-            onNavigate={setSelectedKey}
-            onClose={closeStage}
-          >
-            {renderStage()}
-          </StageDialog>
-        ) : null}
+          {selected ? (
+            <StageDialog
+              label={`Etapa selecionada: ${selected.kind === 'project' ? selected.code : selected.name}`}
+              prev={stages[selectedIndex - 1] ?? null}
+              next={stages[selectedIndex + 1] ?? null}
+              onNavigate={setSelectedKey}
+              onClose={closeStage}
+            >
+              {renderStage()}
+            </StageDialog>
+          ) : null}
 
-        <Shelf roadmap={roadmap} reading={reading} stageLabels={stageLabels} onReading={(id, status) => apply(setReading(progress, id, status))} />
+          <Shelf roadmap={roadmap} reading={reading} stageLabels={stageLabels} onReading={(id, status) => apply(setReading(progress, id, status))} />
 
-        <BackupSection meta={meta} message={transfer} onExport={exportFile} onImport={(kind, file) => void importFile(kind, file)} />
-      </main>
+          <BackupSection meta={meta} message={transfer} onExport={exportFile} onImport={(kind, file) => void importFile(kind, file)} />
+        </main>
+      ) : (
+        <main>
+          <CollegeSection curriculum={college} state={collegeState} transfer={collegeTransfer} actions={collegeActions} />
+        </main>
+      )}
 
       <footer className="mt-12 text-caption text-muted">
         Os dados vêm de data/roadmap.json e deste navegador; nada sai da sua máquina sem o export. Sem aulas: o conteúdo está nas fontes.

@@ -1,19 +1,25 @@
 // Camada de armazenamento (ADR-0005, item 3): o estado do estudante fica no localStorage,
 // em chaves com a versão do formato no nome. Tudo o que é lido passa pelo esquema.
 import type { ZodType } from 'zod'
+import { emptyCollegeState, normalizeCollegeState } from './domain/college'
 import { emptyNotebook } from './domain/notebook'
 import { emptyProgress, normalizeProgress } from './domain/rules'
 import {
+  CollegeStateSchema,
   FORMAT_VERSION,
   MetaSchema,
   NotebookStateSchema,
   ProgressStateSchema,
   ThemePrefSchema,
+  TrackIdSchema,
+  type CollegeCurriculum,
+  type CollegeState,
   type Meta,
   type NotebookState,
   type ProgressState,
   type Roadmap,
   type ThemePref,
+  type TrackId,
 } from './domain/schemas'
 
 export const KEYS = {
@@ -21,6 +27,8 @@ export const KEYS = {
   notebook: 'atlas:v1:notebook',
   meta: 'atlas:v1:meta',
   theme: 'atlas:v1:theme',
+  track: 'atlas:v1:track',
+  college: 'atlas:v1:college',
 } as const
 
 export interface Loaded<T> {
@@ -100,6 +108,27 @@ export function createStore(storage: Storage) {
         return false
       }
     },
+    loadTrackPref(): TrackId {
+      try {
+        const result = TrackIdSchema.safeParse(storage.getItem(KEYS.track))
+        return result.success ? result.data : 'php'
+      } catch {
+        return 'php'
+      }
+    },
+    saveTrackPref(track: TrackId): boolean {
+      try {
+        storage.setItem(KEYS.track, track)
+        return true
+      } catch {
+        return false
+      }
+    },
+    loadCollege(curriculum: CollegeCurriculum): Loaded<CollegeState> {
+      const loaded = read(KEYS.college, CollegeStateSchema, () => emptyCollegeState(curriculum))
+      return { value: normalizeCollegeState(loaded.value, curriculum), problem: loaded.problem }
+    },
+    saveCollege: (state: CollegeState) => write(KEYS.college, state),
   }
 }
 

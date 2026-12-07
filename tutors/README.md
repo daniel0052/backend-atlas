@@ -11,6 +11,7 @@ Um arquivo por ferramenta ou conteúdo, ativado pelo comando `/tutor <assunto> [
 | [`sql`](sql.md) | — | Manual do banco em uso |
 | [`mysql`](mysql.md) | `sql` | Manual de referência, pela versão |
 | [`postgresql`](postgresql.md) | `sql` | Documentação, pela versão |
+| [`javascript`](javascript.md) | `http` | MDN Web Docs (Fetch API e HTTP) |
 | [`react`](react.md) | `typescript`, `tailwind` | `llms.txt` do React |
 | [`typescript`](typescript.md) | — | Handbook |
 | [`tailwind`](tailwind.md) | — | Documentação |
@@ -23,11 +24,12 @@ Um arquivo por ferramenta ou conteúdo, ativado pelo comando `/tutor <assunto> [
 | [`cache`](cache.md) | `docker` | `llms.txt` do Redis |
 | [`ci-cd`](ci-cd.md) | `git`, `docker` | `llms.txt` do GitHub Docs |
 | [`aws`](aws.md) | `docker` | `llms.txt` da documentação da AWS |
+| [`ai-engineering`](ai-engineering.md) | `http`, `ci-cd` | OWASP Top 10 for LLM Applications |
 | [`ddd`](ddd.md) | `clean-architecture` | Livro Domain-Driven Design, pelo capítulo |
 | [`system-design`](system-design.md) | `cache`, `messaging` | Livro Designing Data-Intensive Applications, pelo capítulo |
 | [`kubernetes`](kubernetes.md) | `docker` | Documentação do Kubernetes |
 | [`observability`](observability.md) | `docker` | `llms.txt` do OpenTelemetry |
-| [`mentor`](mentor.md) | `php`, `laravel`, `node`, `express`, `sql`, `mysql`, `postgresql`, `react`, `typescript`, `tailwind`, `docker`, `git`, `http`, `design-patterns`, `clean-architecture`, `messaging`, `cache`, `ci-cd`, `aws`, `ddd`, `system-design`, `kubernetes`, `observability` | Os canais de cada tutor que carrega |
+| [`mentor`](mentor.md) | `php`, `laravel`, `node`, `express`, `sql`, `mysql`, `postgresql`, `javascript`, `react`, `typescript`, `tailwind`, `docker`, `git`, `http`, `design-patterns`, `clean-architecture`, `messaging`, `cache`, `ci-cd`, `aws`, `ai-engineering`, `ddd`, `system-design`, `kubernetes`, `observability` | Os canais de cada tutor que carrega |
 
 Canais conferidos em 2026-12-03 (T-12). Eles mudam rápido: confira de novo ao trocar de versão, com a pergunta de teste de cada tutor.
 

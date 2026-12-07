@@ -33,9 +33,11 @@ function examDetail(entry: ThemeProgress): string {
   return `${project} · ${exam}`
 }
 
-export function buildStages(roadmap: Roadmap, progress: ProgressState): Stage[] {
+export function buildStages(roadmap: Roadmap, progress: ProgressState, activeTrack?: TrackId): Stage[] {
   const entries = new Map(progress.themes.map((t) => [t.theme_id, t]))
-  const themes = orderedThemes(roadmap)
+  const themes = orderedThemes(roadmap).filter(
+    (t) => !activeTrack || t.track_id === null || t.track_id === activeTrack,
+  )
   const stages: Stage[] = []
   let number = 0
 
@@ -63,7 +65,7 @@ export function buildStages(roadmap: Roadmap, progress: ProgressState): Stage[] 
     const project = roadmap.realProjects.find((p) => p.level_id === level.id)
     if (project) {
       // O projeto real fica pronto quando todas as etapas do nível estão feitas (BR-12).
-      const { status } = projectProgress(progress, roadmap, project.code)
+      const { status } = projectProgress(progress, roadmap, project.code, activeTrack)
       stages.push({
         key: `project:${project.code}`,
         kind: 'project',
