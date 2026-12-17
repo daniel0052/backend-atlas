@@ -43,6 +43,78 @@
         "pro-git",
         "git-docs"
       ],
+      "route": [
+        {
+          "id": "php-01-sintaxe",
+          "order": 1,
+          "title": "Sintaxe, strict_types, variáveis e saída CLI",
+          "level": "beginner",
+          "practice": "Script no terminal formatando variáveis e saída limpa com echo e PHP_EOL."
+        },
+        {
+          "id": "php-02-condicionais",
+          "order": 2,
+          "title": "Condicionais (if / elseif / match) e comparação estrita (===)",
+          "level": "beginner",
+          "practice": "Validador de regras usando match, if/elseif e === sem coerção implícita."
+        },
+        {
+          "id": "php-03-pesquisa-binaria",
+          "order": 3,
+          "title": "Arrays indexados, laços e funções tipadas (Pesquisa Binária)",
+          "level": "beginner",
+          "practice": "Implementar Pesquisa Binária em PHP (Entendendo Algoritmos Cap. 1) com retorno ?int."
+        },
+        {
+          "id": "php-04-ordenacao-selecao",
+          "order": 4,
+          "title": "Manipulação de arrays e decomposição em funções (Ordenação por Seleção)",
+          "level": "intermediate",
+          "practice": "Implementar Selection Sort (Entendendo Algoritmos Cap. 2) separando busca do menor e ordenação."
+        },
+        {
+          "id": "php-05-tabelas-hash",
+          "order": 5,
+          "title": "Arrays associativos e isset (Tabelas Hash)",
+          "level": "intermediate",
+          "practice": "Resolver problema de contagem/duplicatas com array associativo (Entendendo Algoritmos Cap. 5)."
+        },
+        {
+          "id": "php-06-classes-readonly",
+          "order": 6,
+          "title": "Classes, construtores, visibilidade e propriedades readonly",
+          "level": "intermediate",
+          "practice": "Modelar uma entidade tipada validando invariantes no construtor e métodos."
+        },
+        {
+          "id": "php-07-enum-excecoes",
+          "order": 7,
+          "title": "Interfaces, backed Enum e Exceções (try / catch)",
+          "level": "intermediate",
+          "practice": "Criar estados com Enum e capturar exceções de domínio sem quebrar a execução CLI."
+        },
+        {
+          "id": "php-08-composer-psr4",
+          "order": 8,
+          "title": "Composer, Namespaces e Autoload PSR-4",
+          "level": "advanced",
+          "practice": "Entregar a Issue #1 do distribuidora-platform via branch chore/ e PR para develop."
+        },
+        {
+          "id": "php-09-j1-nucleo",
+          "order": 9,
+          "title": "Núcleo do J1 — Domínio, Serviço e Demo CLI",
+          "level": "advanced",
+          "practice": "Entregar as Issues #2, #3, #4 e #5 do distribuidora-platform com Code Review aprovado."
+        },
+        {
+          "id": "php-10-prova-final",
+          "order": 10,
+          "title": "Prova prática e oral da Etapa 1",
+          "level": "advanced",
+          "practice": "Passar no /tutor php prova (nível avançado) e registrar a nota na página."
+        }
+      ],
       "order_note": "O roadmap.sh começa por Internet e Frontend Basics; aqui o J1 nasce no terminal, na linguagem, com Git desde o primeiro commit, e o HTTP vem logo depois (R-42; Git em 66% das vagas de entrada, T-04)."
     },
     {
@@ -786,7 +858,13 @@
       "level_id": "junior",
       "name": "Estoque e pedidos de uma distribuidora",
       "pitch": "API de estoque e pedidos de uma distribuidora fictícia, construída etapa por etapa, com tela, testes, CI e demo publicada na trilha escolhida (PHP com Laravel ou JS/TS com Node e Express). É a primeira fase do projeto que continua no P1 e no S1.",
-      "links": []
+      "links": [
+        {
+          "track_id": "php",
+          "repo_url": "https://github.com/daniel0052/distribuidora-platform",
+          "deploy_url": null
+        }
+      ]
     },
     {
       "code": "P1",

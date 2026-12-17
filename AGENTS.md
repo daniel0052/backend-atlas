@@ -30,7 +30,7 @@ Os comandos de build e teste de cada lab são do estudante e dependem da stack.
 3. Só indique livro ou documentação que você confirmou que existe (abriu o link ou achou numa busca nesta conversa). Se não confirmou, diga "não confirmado". Nunca invente título, autor, capítulo ou link.
 4. Se o que você disse diverge da fonte, vale a fonte; sugira a nota do tema para o progresso.
 5. Labs ficam em `labs/<ferramenta>/`, ignorada pelo git, separados em `theory/` (resumos do estudante, com as palavras dele), `exercises/`, `projects/` e `exams/`. Em `projects/` fica o projeto único, com o próprio git: o J1 cresce a cada etapa do júnior, o P1 continua o J1 e o S1 continua o P1. Em `exams/` ficam as provas e os vídeos do estudante. Nunca rode `git add -f` em `labs/` nem crie CI de lab.
-6. Repositório mínimo: README (regras e resumo do progresso), a página principal (`app/`) e os dados dela (`data/`), `research/` (relatório da pesquisa), este arquivo e os tutores (`tutors/`, os atalhos `/tutor` de cada agente e o `.mcp.json`). Nada de aulas, apostilas ou material didático no repositório: explique na conversa.
+6. Repositório mínimo: README (regras e resumo do progresso), a página principal (`app/`) e os dados dela (`data/`), `research/` (relatório da pesquisa), este arquivo e os tutores (`tutors/`, os atalhos `/tutor` de cada agente e o `.mcp.json`). Nada de aulas, apostilas ou material didático no repositório: explique na conversa. Exceção: dentro de `labs/<ferramenta>/` (fora do git), a IA pode criar guias rápidos de operação da infraestrutura do lab (como comandos Docker para rodar o ambiente antes de o estudante chegar na etapa daquela ferramenta).
 7. Pode escrever livremente no Atlas: README, `data/roadmap.json` (mapa, fontes, estante), relatório da pesquisa, tutores, a página principal e documentos da Forja. A página não é lab: nela vale o "testes primeiro". O `data/progress.json` só muda pelo export da página: não edite à mão. O caderno nunca vai para o repositório. Num projeto real: documentos da Forja, README, CI e configuração de deploy. O contrato OpenAPI, o código e os testes de projeto real são do estudante; você revisa.
 8. Fontes aceitas no mapa: documentação oficial (incluindo RFCs) e livros com título, autor e capítulo, separados em livros e referências. Vídeos, cursos e artigos ficam fora.
 9. A primeira versão usa as ferramentas que mais têm vaga ([ADR-0001](docs/adr/0001-stack-selection.md)); a prioridade dos temas vem da pesquisa de mercado, e a ordem respeita as dependências (a linguagem antes do framework). Nada disso vem do seu gosto.
@@ -61,21 +61,31 @@ Ao começar uma etapa, leia o `project_step` dela em `data/roadmap.json` e trans
 
 Os critérios do incremento vão para os documentos da Forja do projeto real (spec e tarefas do J1), que a IA pode escrever. Um exercício extra vai para `labs/<ferramenta>/exercises/NN-<slug>/README.md`, só com o enunciado e o que ele precisa cumprir.
 
+### 2.1 Rota fixa da etapa e níveis dos exercícios
+- **Rota fixa:** quando a etapa tiver `route` definida em `data/roadmap.json`, a IA segue rigorosamente o próximo passo aberto da rota (visível na aba **Rota** da página), sem inventar exercícios aleatórios paralelos. Só cria reforço se o estudante travar em um passo e pedir.
+- **Níveis de exercício:** cada passo ou exercício segue um dos 3 níveis abaixo:
+  - **Iniciante (guiado):** informa classes, funções, variáveis, métodos e tipos esperados; o foco é destravar a escrita e a sintaxe.
+  - **Médio (semi-guiado):** traz os requisitos, entradas/saídas e direção geral, deixando o estudante decidir parte da estrutura e nomes.
+  - **Avançado (autônomo):** apenas o enunciado do problema e o comportamento/saída esperados; o estudante decide tudo sozinho, inclusive nomes de variáveis, funções e classes.
+- **Provas:** toda prova (`/tutor <assunto> prova`) e passo final de projeto/avaliação é sempre em nível **Avançado**.
+
 ### 3. Fontes
 - Toda explicação cita a fonte primária: a documentação oficial da versão em uso, uma RFC ou um livro com capítulo. Sem fonte, diga "sem fonte".
 - Antes de responder sobre uma ferramenta, leia a versão em uso e consulte o canal descrito em `tutors/<assunto>.md`.
 - Só indique o que você confirmou nesta conversa (abriu o link ou achou numa busca). Senão, escreva "não confirmado".
 - Se o que você disse diverge da fonte, vale a fonte: diga isso e sugira a nota da etapa no formato "A IA disse X; a fonte diz Y (link)".
 
-### 4. Revisão
+### 4. Revisão e nota de exercícios
 Aponte cada problema com o arquivo, a linha, o motivo e a fonte. Não reescreva o arquivo nem entregue a versão corrigida: se ajudar, ofereça o degrau da escada que leva à correção.
+
+Ao concluir a revisão de um exercício entregue em `labs/<ferramenta>/exercises/NN-<slug>/`, registre na seção `## Avaliação` do `README.md` do próprio exercício a data, a nota (0 a 10), o que foi bem e o que precisa melhorar. Quando os exercícios da etapa atingirem nota mínima 7 e cumprirem os critérios, avise que o estudante está pronto para implementar o incremento no projeto real (`J1`, `P1` ou `S1`).
 
 ### 5. Onde a IA escreve
 | Onde | Pode escrever | Não pode |
 |---|---|---|
 | Atlas (este repositório) | README, `data/roadmap.json`, tutores, relatório da pesquisa, a página (`app/`) e documentos da Forja | `data/progress.json` à mão (só pelo export da página) |
 | Projeto real (J1 e os seguintes) | Documentos da Forja, README, CI, configuração de deploy e a guideline de tutoria do Laravel Boost | Código, testes e o contrato OpenAPI (só revisa) |
-| `labs/<ferramenta>/exercises/` e `exams/` | Enunciados, critérios e o registro das provas | Soluções e testes |
+| `labs/<ferramenta>/exercises/`, `exams/` e guias operacionais | Enunciados, critérios, registro das notas dos exercícios (`## Avaliação`), registro das provas e guias rápidos de uso da infraestrutura do lab (ex.: `DOCKER.md`) | Soluções, testes e aulas do tema em estudo |
 
 ### 6. Nunca
 - `git add -f` em `labs/`, CI de lab ou qualquer arquivo de `labs/` no repositório (BR-05).

@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { BackupSection, type TransferKind, type TransferMessage } from './components/BackupSection'
 import { CollegeSection, type CollegeActions } from './components/CollegeSection'
 import { RoadSection } from './components/RoadSection'
+import { RouteSection } from './components/RouteSection'
 import { Shelf } from './components/Shelf'
 import { ProjectDetail, ThemeDetail, type NotebookActions, type PlanGroup, type ThemeActions } from './components/StageDetail'
 import { StageDialog } from './components/StageDialog'
@@ -17,6 +18,7 @@ import {
 } from './domain/college'
 import { localDate } from './domain/dates'
 import { addNote, notesFor, removeNote } from './domain/notebook'
+import { toggleRouteStep } from './domain/route'
 import {
   findTheme,
   findThemeProgress,
@@ -38,6 +40,7 @@ import {
   type NotebookState,
   type ProgressState,
   type Roadmap,
+  type RouteState,
   type ThemePref,
   type TrackId,
 } from './domain/schemas'
@@ -65,7 +68,7 @@ export interface AppProps {
   systemPrefersDark?: boolean
 }
 
-type ActiveTab = 'roadmap' | 'college'
+type ActiveTab = 'roadmap' | 'route' | 'college'
 
 const defaultNow = () => new Date()
 
@@ -88,6 +91,7 @@ export function App({
     progress: store.loadProgress(roadmap),
     notebook: store.loadNotebook(),
     collegeState: store.loadCollege(college),
+    routeState: store.loadRoute(),
     meta: store.loadMeta(),
     themePref: store.loadThemePref(),
     trackPref: store.loadTrackPref(),
@@ -98,11 +102,16 @@ export function App({
   const [progress, setProgress] = useState(initial.progress.value)
   const [notebook, setNotebook] = useState(initial.notebook.value)
   const [collegeState, setCollegeState] = useState(initial.collegeState.value)
+  const [routeState, setRouteState] = useState(initial.routeState.value)
   const [meta, setMeta] = useState(initial.meta.value)
   const [problems, setProblems] = useState<string[]>(() =>
-    [initial.progress.problem, initial.notebook.problem, initial.collegeState.problem, initial.meta.problem].filter(
-      (p): p is string => p !== null,
-    ),
+    [
+      initial.progress.problem,
+      initial.notebook.problem,
+      initial.collegeState.problem,
+      initial.routeState.problem,
+      initial.meta.problem,
+    ].filter((p): p is string => p !== null),
   )
   const [savedTheme, setSavedTheme] = useState<ThemePref | null>(initial.themePref)
   const [transfer, setTransfer] = useState<TransferMessage | null>(null)
@@ -148,6 +157,11 @@ export function App({
   function commitCollege(next: CollegeState) {
     if (!store.saveCollege(next)) reportSaveFailure()
     setCollegeState(next)
+  }
+
+  function commitRoute(next: RouteState) {
+    if (!store.saveRoute(next)) reportSaveFailure()
+    setRouteState(next)
   }
 
   function selectTrack(track: TrackId) {
@@ -320,6 +334,7 @@ export function App({
         {(
           [
             ['roadmap', 'Roadmap'],
+            ['route', 'Rota'],
             ['college', 'Faculdade'],
           ] as const
         ).map(([id, label]) => {
@@ -392,6 +407,14 @@ export function App({
           <Shelf roadmap={roadmap} reading={reading} stageLabels={stageLabels} onReading={(id, status) => apply(setReading(progress, id, status))} />
 
           <BackupSection meta={meta} message={transfer} onExport={exportFile} onImport={(kind, file) => void importFile(kind, file)} />
+        </main>
+      ) : tab === 'route' ? (
+        <main>
+          <RouteSection
+            themes={roadmap.themes}
+            state={routeState}
+            onToggleStep={(stepId) => commitRoute(toggleRouteStep(routeState, stepId))}
+          />
         </main>
       ) : (
         <main>

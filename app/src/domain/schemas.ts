@@ -53,6 +53,18 @@ export const TrackSchema = z.object({
 })
 export type Track = z.infer<typeof TrackSchema>
 
+export const RouteLevelSchema = z.enum(['beginner', 'intermediate', 'advanced'])
+export type RouteLevel = z.infer<typeof RouteLevelSchema>
+
+export const RouteStepSchema = z.object({
+  id: slug,
+  order: z.number().int().min(1),
+  title: z.string().min(1),
+  level: RouteLevelSchema,
+  practice: z.string().min(1),
+})
+export type RouteStep = z.infer<typeof RouteStepSchema>
+
 /** Uma etapa da estrada. O nome `themes` segue o modelo de dados (THEME). */
 export const ThemeSchema = z.object({
   id: slug,
@@ -67,6 +79,7 @@ export const ThemeSchema = z.object({
   has_frontend: z.boolean().default(false),
   order_note: z.string().default(''),
   source_ids: z.array(slug).default([]),
+  route: z.array(RouteStepSchema).default([]),
 })
 export type Theme = z.infer<typeof ThemeSchema>
 
@@ -300,6 +313,14 @@ export const CollegeFileSchema = z.strictObject({
   subjects: z.array(SubjectProgressSchema),
 })
 export type CollegeFile = z.infer<typeof CollegeFileSchema>
+
+// ---------- rota da etapa (cronograma passo a passo): atlas:v1:route ----------
+
+export const RouteStateSchema = z.strictObject({
+  formatVersion: z.literal(FORMAT_VERSION),
+  completed: z.array(slug),
+})
+export type RouteState = z.infer<typeof RouteStateSchema>
 
 // ---------- leitura e mensagens ----------
 

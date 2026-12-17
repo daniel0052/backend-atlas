@@ -16,6 +16,7 @@ describe('armazenamento no navegador (ADR-0005)', () => {
       theme: 'atlas:v1:theme',
       track: 'atlas:v1:track',
       college: 'atlas:v1:college',
+      route: 'atlas:v1:route',
     })
   })
 

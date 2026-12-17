@@ -397,4 +397,22 @@ describe('página principal (US-08)', () => {
     expect((within(reopened).getByLabelText('O que aprendi') as HTMLTextAreaElement).value).toBe('Rotas REST e PDO.')
     expect((within(reopened).getByLabelText('Maior dificuldade') as HTMLTextAreaElement).value).toBe('Tratamento de erros HTTP.')
   })
+
+  it('abre a aba Rota, mostra os 10 passos do PHP com níveis e persiste passos concluídos', async () => {
+    const { user, unmount } = setup()
+    await user.click(screen.getByRole('tab', { name: 'Rota' }))
+
+    expect(screen.getByRole('heading', { name: 'PHP' })).toBeTruthy()
+    expect(screen.getByText('0 de 10 passos concluídos')).toBeTruthy()
+    expect(screen.getByText(/1\. Sintaxe, strict_types, variáveis e saída CLI/)).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: 'Concluir passo 1' }))
+    expect(screen.getByText('1 de 10 passos concluídos')).toBeTruthy()
+    expect(screen.getByText(/2\. Condicionais \(if \/ elseif \/ match\)/)).toBeTruthy()
+
+    unmount()
+    const again = setup()
+    await again.user.click(screen.getByRole('tab', { name: 'Rota' }))
+    expect(screen.getByText('1 de 10 passos concluídos')).toBeTruthy()
+  })
 })

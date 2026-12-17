@@ -3,6 +3,7 @@
 import type { ZodType } from 'zod'
 import { emptyCollegeState, normalizeCollegeState } from './domain/college'
 import { emptyNotebook } from './domain/notebook'
+import { emptyRouteState } from './domain/route'
 import { emptyProgress, normalizeProgress } from './domain/rules'
 import {
   CollegeStateSchema,
@@ -10,6 +11,7 @@ import {
   MetaSchema,
   NotebookStateSchema,
   ProgressStateSchema,
+  RouteStateSchema,
   ThemePrefSchema,
   TrackIdSchema,
   type CollegeCurriculum,
@@ -18,6 +20,7 @@ import {
   type NotebookState,
   type ProgressState,
   type Roadmap,
+  type RouteState,
   type ThemePref,
   type TrackId,
 } from './domain/schemas'
@@ -29,6 +32,7 @@ export const KEYS = {
   theme: 'atlas:v1:theme',
   track: 'atlas:v1:track',
   college: 'atlas:v1:college',
+  route: 'atlas:v1:route',
 } as const
 
 export interface Loaded<T> {
@@ -129,6 +133,8 @@ export function createStore(storage: Storage) {
       return { value: normalizeCollegeState(loaded.value, curriculum), problem: loaded.problem }
     },
     saveCollege: (state: CollegeState) => write(KEYS.college, state),
+    loadRoute: (): Loaded<RouteState> => read(KEYS.route, RouteStateSchema, emptyRouteState),
+    saveRoute: (state: RouteState) => write(KEYS.route, state),
   }
 }
 
